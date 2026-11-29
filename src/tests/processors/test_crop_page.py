@@ -11,9 +11,9 @@ import numpy as np
 import pytest
 from dotmap import DotMap
 
-from src.defaults import CONFIG_DEFAULTS
 from src.processors.CropPage import CropPage
 from src.processors.exceptions import SheetDetectionError
+from src.schemas.defaults import CONFIG_DEFAULTS
 from src.utils.debug_images import DebugImages
 
 

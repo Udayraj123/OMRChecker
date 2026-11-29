@@ -11,8 +11,9 @@ import pandas as pd
 from deepmerge.merger import Merger
 from dotmap import DotMap
 
-from src.defaults import CONFIG_DEFAULTS, TEMPLATE_DEFAULTS
 from src.schemas.constants import FIELD_STRING_REGEX_GROUPS
+from src.schemas.defaults import CONFIG_DEFAULTS, TEMPLATE_DEFAULTS
+from src.schemas.defaults.evaluation import EVALUATION_CONFIG_DEFAULTS
 from src.utils.constants import FIELD_LABEL_NUMBER_REGEX, SUPPORTED_PROCESSOR_NAMES
 from src.utils.exceptions import InputConfigurationError
 from src.utils.file import load_json
@@ -21,8 +22,6 @@ from src.utils.validations import (
     validate_evaluation_json,
     validate_template_json,
 )
-
-EVALUATION_CONFIG_DEFAULTS: dict[str, Any] = {}
 
 OVERRIDE_MERGER = Merger(
     # pass in a list of tuples,with the
