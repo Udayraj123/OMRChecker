@@ -1,14 +1,35 @@
-# Any directory starting with a dot
 **/\.*/
-# Except .github
-!.github/
-
-# Everything in inputs/ and outputs/
-inputs/*
-outputs/*
-
-# Misc
+# Any directory starting with a dot
+.coverage
+.coverage.*
+htmlcov/
+!.devcontainer/
+**/dist/
+!docs/overrides/.icons
+docs/site
 **/.DS_Store
-**/__pycache__
-venv/
+# Everything in inputs/ and outputs/
+# Exceptions for dot directories -
+# Frontend (Node.js)
+!.github/
+**/__ignore__
+inputs/*
+# Misc
+# mkdocs generated site
+**/node_modules/
 OMRChecker.wiki/
+outputs/*
+**/__pycache__
+# pytest
+.pytest_cache
+pytestdebug.log
+# ruff
+.ruff_cache
+site/
+.venv/
+venv/
+**/.vite/
+!.vscode/
+# Trained weights (prefer outputs/; ignore if dropped elsewhere)
+*.pt
+*.pth
