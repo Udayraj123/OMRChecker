@@ -1,0 +1,1394 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Udayraj123/OMRChecker/tree/master/src/schemas/template-schema.json",
+  "$defs": {
+    "positive_integer": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "zero_to_one_number": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "two_integers": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "maxItems": 2,
+      "minItems": 2
+    },
+    "array_of_strings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "field_string_type": {
+      "type": "string",
+      "pattern": "^([^\\.]+|[^\\.\\d]+\\d+\\.{2,3}\\d+)$"
+    },
+    "odd_integer": {
+      "type": "integer",
+      "minimum": 1,
+      "not": {
+        "multipleOf": 2
+      }
+    },
+    "two_positive_numbers": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/positive_number"
+        },
+        {
+          "$ref": "#/$defs/positive_number"
+        }
+      ],
+      "maxItems": 2,
+      "minItems": 2
+    },
+    "two_odd_integers": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/odd_integer"
+        },
+        {
+          "$ref": "#/$defs/odd_integer"
+        }
+      ],
+      "maxItems": 2,
+      "minItems": 2
+    },
+    "positive_number": {
+      "type": "number",
+      "minimum": 0
+    },
+    "two_positive_integers": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/positive_integer"
+        },
+        {
+          "$ref": "#/$defs/positive_integer"
+        }
+      ],
+      "maxItems": 2,
+      "minItems": 2
+    },
+    "marker_zone_description": {
+      "description": "The detailed description of a patch zone for a custom marker",
+      "type": "object",
+      "required": [
+        "origin",
+        "margins"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/two_positive_integers"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/two_positive_integers"
+        },
+        "margins": {
+          "$ref": "#/$defs/margins_schema"
+        },
+        "selector": {
+          "type": "string",
+          "enum": [
+            "SELECT_TOP_LEFT",
+            "SELECT_TOP_RIGHT",
+            "SELECT_BOTTOM_RIGHT",
+            "SELECT_BOTTOM_LEFT",
+            "SELECT_CENTER",
+            "LINE_INNER_EDGE",
+            "LINE_OUTER_EDGE"
+          ]
+        },
+        "customOptions": {
+          "description": "Custom options for the scannerType TEMPLATE_MATCH",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "markerDimensions": {
+              "$ref": "#/$defs/two_positive_numbers",
+              "description": "The dimensions of the omr marker"
+            },
+            "referenceImage": {
+              "description": "The relative path to reference image of the omr marker",
+              "type": "string"
+            },
+            "markerBlurKernel": {
+              "$ref": "#/$defs/two_odd_integers",
+              "description": "The size of the kernel to use for blurring the extracted marker"
+            }
+          }
+        }
+      }
+    },
+    "crop_on_markers_tuning_options": {
+      "description": "Custom tuning options for the CropOnMarkers pre-processor",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "warpMethod": {
+          "type": "string",
+          "enum": [
+            "PERSPECTIVE_TRANSFORM",
+            "HOMOGRAPHY",
+            "REMAP_GRIDDATA",
+            "DOC_REFINE",
+            "WARP_AFFINE"
+          ]
+        },
+        "warpMethodFlag": {
+          "type": "string",
+          "enum": [
+            "INTER_LINEAR",
+            "INTER_CUBIC",
+            "INTER_NEAREST"
+          ]
+        },
+        "dotBlurKernel": {
+          "$ref": "#/$defs/two_odd_integers",
+          "description": "The size of the kernel to use for blurring in each dot's scanZone"
+        },
+        "lineBlurKernel": {
+          "$ref": "#/$defs/two_odd_integers",
+          "description": "The size of the kernel to use for blurring in each line's scanZone"
+        },
+        "dotKernel": {
+          "$ref": "#/$defs/two_positive_integers",
+          "description": "The size of the morph kernel to use for smudging each dot"
+        },
+        "lineKernel": {
+          "$ref": "#/$defs/two_positive_integers",
+          "description": "The size of the morph kernel to use for smudging each line"
+        },
+        "dotThreshold": {
+          "$ref": "#/$defs/positive_number",
+          "description": "The threshold to apply for clearing out the noise near a dot after smudging"
+        },
+        "lineThreshold": {
+          "$ref": "#/$defs/positive_number",
+          "description": "The threshold to apply for clearing out the noise near a line after smudging"
+        },
+        "apply_erode_subtract": {
+          "description": "A boolean to enable erosion for (sometimes) better marker detection",
+          "type": "boolean"
+        },
+        "marker_rescale_range": {
+          "$ref": "#/$defs/two_positive_numbers",
+          "description": "The range of rescaling in percentage"
+        },
+        "marker_rescale_steps": {
+          "$ref": "#/$defs/positive_integer",
+          "description": "The number of rescaling steps"
+        },
+        "min_matching_threshold": {
+          "description": "The threshold for template matching",
+          "type": "number"
+        }
+      }
+    },
+    "scan_zones_array": {
+      "description": "The schema of a scanZone",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "zonePreset"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "zonePreset": {
+            "description": "The ready-made template to use to prefill description of a scanZone",
+            "type": "string",
+            "enum": [
+              "CUSTOM",
+              "topLeftDot",
+              "topRightDot",
+              "bottomRightDot",
+              "bottomLeftDot",
+              "topLeftMarker",
+              "topRightMarker",
+              "bottomRightMarker",
+              "bottomLeftMarker",
+              "topLine",
+              "leftLine",
+              "bottomLine",
+              "rightLine"
+            ]
+          },
+          "zoneDescription": {
+            "description": "The detailed description of a scanZone's coordinates and purpose",
+            "type": "object",
+            "required": [
+              "origin",
+              "dimensions",
+              "margins"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "origin": {
+                "$ref": "#/$defs/two_positive_integers"
+              },
+              "dimensions": {
+                "$ref": "#/$defs/two_positive_integers"
+              },
+              "margins": {
+                "$ref": "#/$defs/margins_schema"
+              },
+              "selector": {
+                "type": "string",
+                "enum": [
+                  "SELECT_TOP_LEFT",
+                  "SELECT_TOP_RIGHT",
+                  "SELECT_BOTTOM_RIGHT",
+                  "SELECT_BOTTOM_LEFT",
+                  "SELECT_CENTER",
+                  "LINE_INNER_EDGE",
+                  "LINE_OUTER_EDGE"
+                ]
+              },
+              "label": {
+                "description": "The label to use for the scanZone",
+                "type": "string"
+              },
+              "selectorMargins": {
+                "$ref": "#/$defs/margins_schema",
+                "description": "The margins around the scanZone's box at provided origin"
+              },
+              "scannerType": {
+                "description": "The scanner type to use in the given scan zone",
+                "type": "string",
+                "enum": [
+                  "PATCH_DOT",
+                  "PATCH_LINE",
+                  "TEMPLATE_MATCH"
+                ]
+              },
+              "maxPoints": {
+                "$ref": "#/$defs/positive_integer",
+                "description": "The maximum points to pick from the given scanZone"
+              }
+            }
+          },
+          "customOptions": {
+            "description": "Custom options based on the scannerType",
+            "type": "object"
+          }
+        }
+      }
+    },
+    "margins_schema": {
+      "description": "The margins to use around a box",
+      "type": "object",
+      "required": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "top": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "right": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "bottom": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "left": {
+          "$ref": "#/$defs/positive_integer"
+        }
+      }
+    },
+    "point_selector_patch_zone": {
+      "description": "The detailed description of a patch zone with an optional point selector",
+      "type": "object",
+      "required": [
+        "origin",
+        "dimensions",
+        "margins"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/two_positive_integers"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/two_positive_integers"
+        },
+        "margins": {
+          "$ref": "#/$defs/margins_schema"
+        },
+        "selector": {
+          "type": "string",
+          "enum": [
+            "SELECT_TOP_LEFT",
+            "SELECT_TOP_RIGHT",
+            "SELECT_BOTTOM_RIGHT",
+            "SELECT_BOTTOM_LEFT",
+            "SELECT_CENTER",
+            "LINE_INNER_EDGE",
+            "LINE_OUTER_EDGE"
+          ]
+        }
+      }
+    },
+    "many_field_blocks_description": {
+      "description": "Each fieldBlock denotes a small group of adjacent fields",
+      "type": "object",
+      "patternProperties": {
+        "^.*$": {
+          "description": "The key is a unique name for the field block",
+          "type": "object",
+          "required": [
+            "fieldDetectionType"
+          ],
+          "properties": {
+            "emptyValue": {
+              "description": "The custom empty bubble value to use in this field block",
+              "type": "string"
+            },
+            "allowMultiMarked": {
+              "description": "When false, a multi-marked field in this block is treated as an identifier validation error (e.g. roll number). Default true.",
+              "type": "boolean"
+            },
+            "fieldDetectionType": {
+              "description": "The detection type to use for reading the fields in the block",
+              "enum": [
+                "BUBBLES_THRESHOLD",
+                "OCR",
+                "BARCODE_QR"
+              ]
+            },
+            "alignment": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "margins": {
+                  "$ref": "#/$defs/margins_schema"
+                },
+                "maxDisplacement": {
+                  "$ref": "#/$defs/positive_integer"
+                }
+              }
+            },
+            "fieldLabels": {
+              "description": "The ordered array of labels to use for given fields in this field block",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/field_string_type"
+              }
+            },
+            "labelsGap": {
+              "$ref": "#/$defs/positive_number",
+              "description": "The gap between two labels(top-left to top-left) in the current field block"
+            },
+            "origin": {
+              "$ref": "#/$defs/two_positive_numbers",
+              "description": "The top left point of the first bubble in this field block"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "fieldDetectionType"
+                ],
+                "properties": {
+                  "fieldDetectionType": {
+                    "const": "BUBBLES_THRESHOLD"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "origin",
+                  "bubbleFieldType",
+                  "bubblesGap",
+                  "labelsGap",
+                  "fieldLabels"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "emptyValue": {
+                    "description": "The custom empty bubble value to use in this field block",
+                    "type": "string"
+                  },
+                  "allowMultiMarked": {
+                    "description": "When false, a multi-marked field in this block is treated as an identifier validation error (e.g. roll number). Default true.",
+                    "type": "boolean"
+                  },
+                  "fieldDetectionType": {
+                    "description": "The detection type to use for reading the fields in the block",
+                    "enum": [
+                      "BUBBLES_THRESHOLD",
+                      "OCR",
+                      "BARCODE_QR"
+                    ]
+                  },
+                  "alignment": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "margins": {
+                        "$ref": "#/$defs/margins_schema"
+                      },
+                      "maxDisplacement": {
+                        "$ref": "#/$defs/positive_integer"
+                      }
+                    }
+                  },
+                  "fieldLabels": {
+                    "description": "The ordered array of labels to use for given fields in this field block",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/field_string_type"
+                    }
+                  },
+                  "labelsGap": {
+                    "$ref": "#/$defs/positive_number",
+                    "description": "The gap between two labels(top-left to top-left) in the current field block"
+                  },
+                  "origin": {
+                    "$ref": "#/$defs/two_positive_numbers",
+                    "description": "The top left point of the first bubble in this field block"
+                  },
+                  "bubbleFieldType": {
+                    "description": "The bubble field type to use from a list of ready-made types as well as the custom type",
+                    "oneOf": [
+                      {
+                        "enum": [
+                          "QTYPE_INT",
+                          "QTYPE_INT_FROM_1",
+                          "QTYPE_MCQ4",
+                          "QTYPE_MCQ5",
+                          "QTYPE_MCQ4_RTL",
+                          "QTYPE_MCQ5_RTL"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^CUSTOM_.*$"
+                      }
+                    ]
+                  },
+                  "bubbleDimensions": {
+                    "$ref": "#/$defs/two_positive_numbers",
+                    "description": "The custom dimensions for the bubbles in the current field block: [width, height]"
+                  },
+                  "bubblesGap": {
+                    "$ref": "#/$defs/positive_number",
+                    "description": "The gap between two bubbles(top-left to top-left) in the current field block"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "fieldDetectionType"
+                ],
+                "properties": {
+                  "fieldDetectionType": {
+                    "enum": [
+                      "OCR",
+                      "BARCODE_QR"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "origin",
+                  "scanZone",
+                  "fieldLabels"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "emptyValue": {
+                    "description": "The custom empty bubble value to use in this field block",
+                    "type": "string"
+                  },
+                  "allowMultiMarked": {
+                    "description": "When false, a multi-marked field in this block is treated as an identifier validation error (e.g. roll number). Default true.",
+                    "type": "boolean"
+                  },
+                  "fieldDetectionType": {
+                    "description": "The detection type to use for reading the fields in the block",
+                    "enum": [
+                      "BUBBLES_THRESHOLD",
+                      "OCR",
+                      "BARCODE_QR"
+                    ]
+                  },
+                  "alignment": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "margins": {
+                        "$ref": "#/$defs/margins_schema"
+                      },
+                      "maxDisplacement": {
+                        "$ref": "#/$defs/positive_integer"
+                      }
+                    }
+                  },
+                  "fieldLabels": {
+                    "description": "The ordered array of labels to use for given fields in this field block",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/field_string_type"
+                    }
+                  },
+                  "labelsGap": {
+                    "$ref": "#/$defs/positive_number",
+                    "description": "The gap between two labels(top-left to top-left) in the current field block"
+                  },
+                  "origin": {
+                    "$ref": "#/$defs/two_positive_numbers",
+                    "description": "The top left point of the first bubble in this field block"
+                  },
+                  "scanZone": {
+                    "description": "The description of a box zone on the image",
+                    "type": "object",
+                    "required": [
+                      "dimensions",
+                      "margins"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "origin": {
+                        "$ref": "#/$defs/two_positive_integers"
+                      },
+                      "dimensions": {
+                        "$ref": "#/$defs/two_positive_integers"
+                      },
+                      "margins": {
+                        "$ref": "#/$defs/margins_schema"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "title": "Template Validation Schema",
+  "description": "OMRChecker input template schema",
+  "type": "object",
+  "required": [
+    "bubbleDimensions",
+    "templateDimensions",
+    "processingImageShape",
+    "preProcessors",
+    "fieldBlocks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "output": {
+      "type": "boolean"
+    },
+    "alignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "referenceImage": {
+          "description": "The relative path to reference image",
+          "type": "string"
+        },
+        "margins": {
+          "$ref": "#/$defs/margins_schema"
+        },
+        "maxDisplacement": {
+          "$ref": "#/$defs/positive_integer"
+        }
+      }
+    },
+    "bubbleDimensions": {
+      "$ref": "#/$defs/two_positive_numbers",
+      "description": "The default dimensions for the bubbles in the template overlay: [width, height]"
+    },
+    "customLabels": {
+      "description": "The customLabels contain fields that need to be joined together before generating the results sheet",
+      "type": "object",
+      "patternProperties": {
+        "^.*$": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field_string_type"
+          }
+        }
+      }
+    },
+    "emptyValue": {
+      "description": "The value to be used in case of empty bubble detected at global level.",
+      "type": "string"
+    },
+    "outputColumns": {
+      "type": "object",
+      "properties": {
+        "customOrder": {
+          "description": "The ordered list of columns to be contained in the output csv",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field_string_type"
+          }
+        },
+        "sortType": {
+          "description": "The type of sorting to apply to the output columns",
+          "type": "string",
+          "enum": [
+            "ALPHABETICAL",
+            "ALPHANUMERIC",
+            "CUSTOM"
+          ]
+        },
+        "sortOrder": {
+          "description": "The order of sorting to apply to the output columns",
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC"
+          ]
+        }
+      }
+    },
+    "templateDimensions": {
+      "$ref": "#/$defs/two_positive_numbers",
+      "description": "The dimensions(width, height) to which the page will be resized to before applying template"
+    },
+    "processingImageShape": {
+      "$ref": "#/$defs/two_positive_numbers",
+      "description": "Shape of the processing image after all the pre-processors are applied: [height, width]"
+    },
+    "outputImageShape": {
+      "$ref": "#/$defs/two_positive_numbers",
+      "description": "Shape of the final output image: [height, width]"
+    },
+    "preProcessors": {
+      "description": "Custom configuration values to use in the template's directory",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "options"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "The name of the pre-processor to use",
+            "type": "string",
+            "enum": [
+              "AutoRotate",
+              "Contrast",
+              "CropOnMarkers",
+              "CropPage",
+              "FeatureBasedAlignment",
+              "GaussianBlur",
+              "Levels",
+              "MedianBlur"
+            ]
+          },
+          "options": {
+            "description": "The options to pass to the pre-processor",
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "processingImageShape": {
+                "$ref": "#/$defs/two_positive_numbers",
+                "description": "Shape of the processing image for the current pre-processors: [height, width]"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "CropPage"
+                }
+              },
+              "required": [
+                "name",
+                "options"
+              ]
+            },
+            "then": {
+              "properties": {
+                "options": {
+                  "description": "Options for the CropPage pre-processor",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "processingImageShape": true,
+                    "tuningOptions": true,
+                    "morphKernel": {
+                      "$ref": "#/$defs/two_positive_numbers",
+                      "description": "The size of the morph kernel used for smudging the page"
+                    },
+                    "useColoredCanny": {
+                      "description": "Whether to separate 'white' from other colors during page detection. Requires config.colored_outputs_enabled == True",
+                      "type": "boolean"
+                    },
+                    "shouldFailIfPageNotFound": {
+                      "description": "When false, CropPage returns the input image unchanged if the page boundary is not found (default true).",
+                      "type": "boolean"
+                    },
+                    "maxPointsPerEdge": {
+                      "$ref": "#/$defs/two_positive_numbers",
+                      "description": "Max number of control points to use in one edge"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "FeatureBasedAlignment"
+                }
+              },
+              "required": [
+                "name",
+                "options"
+              ]
+            },
+            "then": {
+              "properties": {
+                "options": {
+                  "description": "Options for the FeatureBasedAlignment pre-processor",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "processingImageShape": true,
+                    "2d": {
+                      "description": "Uses warpAffine if True, otherwise uses warpPerspective",
+                      "type": "boolean"
+                    },
+                    "goodMatchPercent": {
+                      "description": "Threshold for the match percentage",
+                      "type": "number"
+                    },
+                    "maxFeatures": {
+                      "description": "Maximum number of matched features to consider",
+                      "type": "integer"
+                    },
+                    "reference": {
+                      "description": "Relative path to the reference image",
+                      "type": "string"
+                    },
+                    "matcherType": {
+                      "description": "Type of the matcher to use",
+                      "type": "string",
+                      "enum": [
+                        "BRUTEFORCE_HAMMING",
+                        "NORM_HAMMING"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "reference"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "GaussianBlur"
+                }
+              },
+              "required": [
+                "name",
+                "options"
+              ]
+            },
+            "then": {
+              "properties": {
+                "options": {
+                  "description": "Options for the GaussianBlur pre-processor",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "processingImageShape": true,
+                    "kSize": {
+                      "$ref": "#/$defs/two_positive_numbers",
+                      "description": "Size of the kernel"
+                    },
+                    "sigmaX": {
+                      "description": "Value of sigmaX in fraction",
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "Levels"
+                }
+              },
+              "required": [
+                "name",
+                "options"
+              ]
+            },
+            "then": {
+              "properties": {
+                "options": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "processingImageShape": true,
+                    "gamma": {
+                      "$ref": "#/$defs/zero_to_one_number",
+                      "description": "The value for gamma parameter"
+                    },
+                    "high": {
+                      "$ref": "#/$defs/zero_to_one_number",
+                      "description": "The value for high parameter"
+                    },
+                    "low": {
+                      "$ref": "#/$defs/zero_to_one_number",
+                      "description": "The value for low parameter"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "MedianBlur"
+                }
+              },
+              "required": [
+                "name",
+                "options"
+              ]
+            },
+            "then": {
+              "properties": {
+                "options": {
+                  "description": "Options for the MedianBlur pre-processor",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "processingImageShape": true,
+                    "kSize": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "AutoRotate"
+                }
+              },
+              "required": [
+                "name",
+                "options"
+              ]
+            },
+            "then": {
+              "properties": {
+                "options": {
+                  "description": "Options for the AutoRotate pre-processor",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "referenceImage"
+                  ],
+                  "properties": {
+                    "referenceImage": {
+                      "description": "The relative path to reference image",
+                      "type": "string"
+                    },
+                    "markerDimensions": {
+                      "description": "Dimensions of the reference image",
+                      "$ref": "#/$defs/two_positive_numbers"
+                    },
+                    "threshold": {
+                      "description": "Threshold for the match score below it will throw error/warning",
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "value",
+                        "passthrough"
+                      ],
+                      "properties": {
+                        "value": {
+                          "type": "number"
+                        },
+                        "passthrough": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "Contrast"
+                }
+              },
+              "required": [
+                "name",
+                "options"
+              ]
+            },
+            "then": {
+              "properties": {
+                "options": {
+                  "description": "Options for the Contrast pre-processor",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "processingImageShape": true,
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "auto"
+                      ]
+                    },
+                    "alpha": {
+                      "type": "number"
+                    },
+                    "beta": {
+                      "type": "number"
+                    },
+                    "clipPercentage": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "name": {
+                  "const": "CropOnMarkers"
+                }
+              },
+              "required": [
+                "name",
+                "options"
+              ]
+            },
+            "then": {
+              "properties": {
+                "options": {
+                  "description": "Options for the CropOnMarkers pre-processor",
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": true,
+                  "properties": {
+                    "processingImageShape": true,
+                    "enableCropping": {
+                      "description": "Whether to crop the image to a bounding box of the given anchor points",
+                      "type": "boolean"
+                    },
+                    "scanZones": {
+                      "$ref": "#/$defs/scan_zones_array"
+                    },
+                    "defaultSelector": {
+                      "description": "The default points selector for the given scanZones",
+                      "type": "string",
+                      "enum": [
+                        "CENTERS",
+                        "INNER_WIDTHS",
+                        "INNER_HEIGHTS",
+                        "INNER_CORNERS",
+                        "OUTER_CORNERS"
+                      ]
+                    },
+                    "tuningOptions": true,
+                    "type": {
+                      "description": "The type of the Cropping instance to use",
+                      "type": "string",
+                      "enum": [
+                        "FOUR_MARKERS",
+                        "ONE_LINE_TWO_DOTS",
+                        "TWO_DOTS_ONE_LINE",
+                        "TWO_LINES",
+                        "TWO_LINES_HORIZONTAL",
+                        "FOUR_DOTS"
+                      ]
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "const": "FOUR_MARKERS"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "referenceImage",
+                          "markerDimensions"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "processingImageShape": true,
+                          "enableCropping": true,
+                          "scanZones": true,
+                          "defaultSelector": true,
+                          "tuningOptions": {
+                            "$ref": "#/$defs/crop_on_markers_tuning_options"
+                          },
+                          "type": true,
+                          "markerDimensions": {
+                            "$ref": "#/$defs/two_positive_numbers",
+                            "description": "The dimensions of the omr marker"
+                          },
+                          "referenceImage": {
+                            "description": "The relative path to reference image of the omr marker",
+                            "type": "string"
+                          },
+                          "topLeftMarker": {
+                            "$ref": "#/$defs/marker_zone_description"
+                          },
+                          "topRightMarker": {
+                            "$ref": "#/$defs/marker_zone_description"
+                          },
+                          "bottomRightMarker": {
+                            "$ref": "#/$defs/marker_zone_description"
+                          },
+                          "bottomLeftMarker": {
+                            "$ref": "#/$defs/marker_zone_description"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "const": "ONE_LINE_TWO_DOTS"
+                          }
+                        }
+                      },
+                      "then": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "scanZones"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "topRightDot",
+                              "bottomRightDot",
+                              "leftLine"
+                            ]
+                          }
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "processingImageShape": true,
+                          "enableCropping": true,
+                          "scanZones": true,
+                          "defaultSelector": true,
+                          "tuningOptions": {
+                            "$ref": "#/$defs/crop_on_markers_tuning_options"
+                          },
+                          "type": true,
+                          "topRightDot": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          },
+                          "bottomRightDot": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          },
+                          "leftLine": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "const": "TWO_DOTS_ONE_LINE"
+                          }
+                        }
+                      },
+                      "then": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "scanZones"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "rightLine",
+                              "topLeftDot",
+                              "bottomLeftDot"
+                            ]
+                          }
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "processingImageShape": true,
+                          "enableCropping": true,
+                          "scanZones": true,
+                          "defaultSelector": true,
+                          "tuningOptions": {
+                            "$ref": "#/$defs/crop_on_markers_tuning_options"
+                          },
+                          "type": true,
+                          "rightLine": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          },
+                          "topLeftDot": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          },
+                          "bottomLeftDot": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "const": "TWO_LINES"
+                          }
+                        }
+                      },
+                      "then": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "scanZones"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "leftLine",
+                              "rightLine"
+                            ]
+                          }
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "processingImageShape": true,
+                          "enableCropping": true,
+                          "scanZones": true,
+                          "defaultSelector": true,
+                          "tuningOptions": {
+                            "$ref": "#/$defs/crop_on_markers_tuning_options"
+                          },
+                          "type": true,
+                          "leftLine": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          },
+                          "rightLine": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "const": "TWO_LINES_HORIZONTAL"
+                          }
+                        }
+                      },
+                      "then": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "scanZones"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "topLine",
+                              "bottomLine"
+                            ]
+                          }
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "processingImageShape": true,
+                          "enableCropping": true,
+                          "scanZones": true,
+                          "defaultSelector": true,
+                          "tuningOptions": {
+                            "$ref": "#/$defs/crop_on_markers_tuning_options"
+                          },
+                          "type": true,
+                          "topLine": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          },
+                          "bottomLine": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "const": "FOUR_DOTS"
+                          }
+                        }
+                      },
+                      "then": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "scanZones"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "topLeftDot",
+                              "topRightDot",
+                              "bottomRightDot",
+                              "bottomLeftDot"
+                            ]
+                          }
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "processingImageShape": true,
+                          "enableCropping": true,
+                          "scanZones": true,
+                          "defaultSelector": true,
+                          "tuningOptions": {
+                            "$ref": "#/$defs/crop_on_markers_tuning_options"
+                          },
+                          "type": true,
+                          "topLeftDot": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          },
+                          "topRightDot": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          },
+                          "bottomRightDot": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          },
+                          "bottomLeftDot": {
+                            "$ref": "#/$defs/point_selector_patch_zone"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "customBubbleFieldTypes": {
+      "type": "object",
+      "patternProperties": {
+        "^CUSTOM_.*$": {
+          "description": "The key is a unique name for the custom bubble field type. It can override built-in field types as well.",
+          "type": "object",
+          "required": [
+            "bubbleValues",
+            "direction"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "bubbleValues": {
+              "$ref": "#/$defs/array_of_strings",
+              "description": "The ordered array of values to use for given bubbles per field in this field block"
+            },
+            "direction": {
+              "description": "The direction of expanding the bubbles layout in this field block",
+              "type": "string",
+              "enum": [
+                "horizontal",
+                "vertical"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "fieldBlocksOffset": {
+      "$ref": "#/$defs/two_integers",
+      "description": "The offset to apply for each field block. This makes changing pointsSelectors convenient on a ready template"
+    },
+    "fieldBlocks": {
+      "$ref": "#/$defs/many_field_blocks_description",
+      "description": "The default field block to apply and read before applying any matcher on the fields response."
+    }
+  }
+}
