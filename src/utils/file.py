@@ -1,16 +1,11 @@
 # Copyright (c) 2024-present Udayraj Deshmukh and other contributors
 # SPDX-License-Identifier: MIT
 
-import argparse
 import json
 import os
 import string
-from csv import QUOTE_NONNUMERIC
 from pathlib import Path, PureWindowsPath
-from time import localtime, strftime
 from typing import Any, ClassVar
-
-import pandas as pd
 
 from src.utils.exceptions import InputConfigurationError
 from src.utils.logger import logger
@@ -27,66 +22,6 @@ def load_json(path, **rest) -> dict[str, Any]:
         raise InputConfigurationError(msg) from None
 
     return loaded
-
-
-class Paths:
-    def __init__(self, output_dir):
-        self.output_dir = output_dir
-        self.save_marked_dir = output_dir.joinpath("CheckedOMRs")
-        self.results_dir = output_dir.joinpath("Results")
-        self.manual_dir = output_dir.joinpath("Manual")
-        self.evaluation_dir = output_dir.joinpath("Evaluation")
-        self.errors_dir = self.manual_dir.joinpath("ErrorFiles")
-        self.multi_marked_dir = self.manual_dir.joinpath("MultiMarkedFiles")
-
-
-def setup_dirs_for_paths(paths):
-    for save_output_dir in [paths.save_marked_dir]:
-        if not os.path.exists(save_output_dir):
-            os.makedirs(save_output_dir)
-            os.mkdir(save_output_dir.joinpath("stack"))
-            os.mkdir(save_output_dir.joinpath("_MULTI_"))
-            os.mkdir(save_output_dir.joinpath("_MULTI_", "stack"))
-    for save_output_dir in [paths.manual_dir, paths.results_dir, paths.evaluation_dir]:
-        if not os.path.exists(save_output_dir):
-            os.makedirs(save_output_dir)
-    for save_output_dir in [paths.multi_marked_dir, paths.errors_dir]:
-        if not os.path.exists(save_output_dir):
-            os.makedirs(save_output_dir)
-
-
-def setup_outputs_for_template(paths, template):
-    output_namespace = argparse.Namespace()
-    output_namespace.paths = paths
-    output_namespace.empty_resp = [""] * len(template.output_columns)
-    output_namespace.sheetCols = [
-        "file_id",
-        "input_path",
-        "output_path",
-        "score",
-        *template.output_columns,
-    ]
-    output_namespace.OUTPUT_SET = []
-    output_namespace.files_obj = {}
-    time_now_hours = strftime("%I%p", localtime())
-    output_namespace.filesMap = {
-        "Results": os.path.join(
-            paths.results_dir, f"Results_{time_now_hours}.csv"
-        ),
-        "MultiMarked": os.path.join(paths.manual_dir, "MultiMarkedFiles.csv"),
-        "Errors": os.path.join(paths.manual_dir, "ErrorFiles.csv"),
-    }
-    for file_key, file_name in output_namespace.filesMap.items():
-        output_namespace.files_obj[file_key] = file_name
-        if not os.path.exists(file_name):
-            pd.DataFrame([output_namespace.sheetCols], dtype=str).to_csv(
-                file_name,
-                mode="a",
-                quoting=QUOTE_NONNUMERIC,
-                header=False,
-                index=False,
-            )
-    return output_namespace
 
 
 class PathUtils:

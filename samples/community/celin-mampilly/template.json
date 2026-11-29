@@ -1,5 +1,5 @@
 {
-  "pageDimensions": [
+  "templateDimensions": [
     1011,
     502
   ],
@@ -7,13 +7,24 @@
     16,
     16
   ],
+  "customBubbleFieldTypes": {
+    "CUSTOM_MCQ4_VERTICAL": {
+      "bubbleValues": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "direction": "vertical"
+    }
+  },
   "fieldBlocks": {
     "MCQ_Block_Q1": {
-      "fieldType": "QTYPE_MCQ4",
+      "fieldDetectionType": "BUBBLES_THRESHOLD",
+      "bubbleFieldType": "CUSTOM_MCQ4_VERTICAL",
       "fieldLabels": [
         "q1..10"
       ],
-      "direction": "vertical",
       "bubblesGap": 20,
       "labelsGap": 78,
       "origin": [
@@ -22,11 +33,11 @@
       ]
     },
     "MCQ_Block_Q11": {
-      "fieldType": "QTYPE_MCQ4",
+      "fieldDetectionType": "BUBBLES_THRESHOLD",
+      "bubbleFieldType": "CUSTOM_MCQ4_VERTICAL",
       "fieldLabels": [
         "q11..20"
       ],
-      "direction": "vertical",
       "bubblesGap": 20,
       "labelsGap": 78,
       "origin": [

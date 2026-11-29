@@ -37,17 +37,6 @@ OVERRIDE_MERGER = Merger(
 )
 
 
-def get_concatenated_response(omr_response, template):
-    concatenated_response = {}
-    for field_label, concatenate_keys in template.custom_labels.items():
-        concatenated_response[field_label] = "".join(
-            omr_response[key] for key in concatenate_keys
-        )
-    for field_label in template.non_custom_labels:
-        concatenated_response[field_label] = omr_response[field_label]
-    return concatenated_response
-
-
 def open_config_with_defaults(config_path, args) -> DotMap:
     output_mode = args["outputMode"]
     debug_mode = args["debug"]
@@ -98,12 +87,6 @@ def open_evaluation_with_defaults(evaluation_path) -> dict[str, Any]:
     return user_evaluation_config
 
 
-def open_evaluation_with_validation(evaluation_path) -> dict[str, Any]:
-    user_evaluation_config = load_json(evaluation_path)
-    validate_evaluation_json(user_evaluation_config, evaluation_path)
-    return user_evaluation_config
-
-
 def parse_fields(key, fields):
     parsed_fields = []
     fields_set = set()
@@ -136,11 +119,6 @@ def parse_field_string(field_string) -> list[str]:
 def alphanumerical_sort_key(field_label):
     label_prefix, label_suffix = re.findall(FIELD_LABEL_NUMBER_REGEX, field_label)[0]
     return [label_prefix, int(label_suffix) if len(label_suffix) > 0 else 0, 0]
-
-
-def custom_sort_output_columns(field_label):
-    label_prefix, label_suffix = re.findall(FIELD_LABEL_NUMBER_REGEX, field_label)[0]
-    return [label_prefix, int(label_suffix) if len(label_suffix) > 0 else 0]
 
 
 def parse_float_or_fraction(result) -> float:

@@ -11,7 +11,6 @@ DEFAULT_SECTION_KEY = "DEFAULT"
 DEFAULT_SET_NAME = "DEFAULT_SET"
 
 BONUS_SECTION_PREFIX = "BONUS"
-MARKING_VERDICT_TYPES = ["correct", "incorrect", "unmarked"]
 
 Verdict = DotMap(
     {

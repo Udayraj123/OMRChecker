@@ -14,11 +14,6 @@ from src.utils.image import ImageUtils
 from src.utils.logger import logger
 
 
-class Stats:
-    files_moved = 0
-    files_not_moved = 0
-
-
 @dataclass
 class ImageMetrics:
     # TODO: fix window metrics doesn't account for the doc/taskbar on macos

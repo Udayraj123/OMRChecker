@@ -22,8 +22,6 @@ from src.utils.math import MathUtils
 
 plt.rcParams["figure.figsize"] = (10.0, 8.0)
 
-CLAHE_HELPER = cv2.createCLAHE(clipLimit=5.0, tileGridSize=(8, 8))
-
 
 class ImageReadError(OSError):
     """OpenCV could not decode the image file."""
