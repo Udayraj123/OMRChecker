@@ -4,11 +4,11 @@
 import json
 import os
 import shutil
-from collections.abc import Callable
 from contextlib import chdir
 from copy import deepcopy
 from datetime import timedelta
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
 from freezegun import freeze_time
@@ -16,6 +16,9 @@ from freezegun import freeze_time
 from main import entry_point_for_args
 from src.tests.constants import FROZEN_TIMESTAMP, IMAGE_SNAPSHOTS_PATH
 from src.utils.file import PathUtils
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 def setup_mocker_patches(mocker) -> None:
