@@ -33,7 +33,7 @@ exclude = [
 line-length = 88
 indent-width = 4
 
-target-version = "py311"
+target-version = "py314"
 
 [lint]
 

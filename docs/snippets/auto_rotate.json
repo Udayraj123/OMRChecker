@@ -1,0 +1,6 @@
+{
+  "name": "AutoRotate",
+  "options": {
+    "referenceImage": "reference.jpg"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "pythonVersion": "3.11",
+  "pythonVersion": "3.14",
   "pythonPlatform": "All",
   "venvPath": ".",
   "venv": ".venv",
@@ -24,7 +24,9 @@
   "executionEnvironments": [
     {
       "root": "src/core",
-      "extraPaths": ["."],
+      "extraPaths": [
+        "."
+      ],
       "reportMissingParameterType": "error",
       "reportUnknownParameterType": "error",
       "reportMissingTypeArgument": "error",
@@ -36,7 +38,9 @@
     },
     {
       "root": "src/server",
-      "extraPaths": ["."],
+      "extraPaths": [
+        "."
+      ],
       "reportMissingParameterType": "error",
       "reportUnknownParameterType": "error",
       "reportMissingTypeArgument": "error",

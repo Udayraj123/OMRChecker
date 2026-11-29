@@ -9,7 +9,7 @@ repos:
       - id: uv-lock
         fail_fast: true
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.3 # Note: this version should match with that of ruff in pyproject.toml to avoid unknown rules
+    rev: v0.17.6 # Note: this version should match with that of ruff in pyproject.toml to avoid unknown rules
     hooks:
       - id: ruff
         name: Ruff check
@@ -80,7 +80,8 @@ repos:
         stages: [pre-commit]
       - id: pretty-format-json
         args: ["--autofix", "--no-sort-keys"]
-        exclude: ^.*(devcontainer.json)$
+        # JSONC (comments) is not valid JSON; the hook still runs on pre-push.
+        exclude: (devcontainer.json|src/frontend/tsconfig.json)$
         fail_fast: true
 
   - repo: local
@@ -98,6 +99,29 @@ repos:
       - id: pyright-on-push
         name: Type checking with pyright
         entry: uv run pyright
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+  - repo: local
+    hooks:
+      - id: ts-eslint
+        name: ESLint for the TS port (ts/eslint.config.mjs)
+        entry: bash -c 'cd ts && npx --no-install eslint .'
+        language: system
+        pass_filenames: false
+        files: ^ts/.*\.(ts|mjs)$
+      - id: ts-prettier
+        name: Prettier check for the TS port (ts/.prettierrc.json)
+        entry: bash -c 'cd ts && npx --no-install prettier --check .'
+        language: system
+        pass_filenames: false
+        files: ^ts/.*\.(ts|mjs|json)$
+  - repo: local
+    hooks:
+      - id: ts-port-up-to-date
+        name: TS port generated code matches Python (see ts/PORTING.md)
+        entry: node ts/scripts/generate.mjs --check
         language: system
         pass_filenames: false
         always_run: true
