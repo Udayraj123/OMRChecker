@@ -3,8 +3,12 @@ name = "OMRChecker"
 version = "1.0.0"
 description = "Evaluate OMR sheets fast and accurately using a scanner 🖨 or your phone 🤳."
 
-authors = [{ name = "udayraj123", email = "udayrajdeshmukh7@gmail.com" }]
-maintainers = [{ name = "udayraj123", email = "udayrajdeshmukh7@gmail.com" }]
+authors = [
+    { name = "Udayraj123", email = "16881051+Udayraj123@users.noreply.github.com" },
+]
+maintainers = [
+    { name = "Udayraj123", email = "16881051+Udayraj123@users.noreply.github.com" },
+]
 
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -21,6 +25,7 @@ dependencies = [
     "opencv-contrib-python==4.12.0.88",
     "opencv-python==4.12.0.88",
     "pandas==2.3.1",
+    "Pillow>=10.0.0,<12.0.0",
     "pydantic>=2.0.0,<3.0.0",
     "PyMuPDF>=1.23.0",
     "pyzbar==0.1.9",
@@ -46,7 +51,6 @@ dev = [
     "freezegun>=1.4.0",
     "httpx>=0.27",
     "mkdocs-material==9.6.18",
-    "Pillow==11.1.0",
     "pre-commit>=4.3.0",
     "pyright>=1.1.392.post0",
     "pytest-cov>=6.0.0",

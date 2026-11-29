@@ -24,7 +24,9 @@
   "executionEnvironments": [
     {
       "root": "src/core",
-      "extraPaths": ["."],
+      "extraPaths": [
+        "."
+      ],
       "reportMissingParameterType": "error",
       "reportUnknownParameterType": "error",
       "reportMissingTypeArgument": "error",
@@ -36,7 +38,9 @@
     },
     {
       "root": "src/server",
-      "extraPaths": ["."],
+      "extraPaths": [
+        "."
+      ],
       "reportMissingParameterType": "error",
       "reportUnknownParameterType": "error",
       "reportMissingTypeArgument": "error",

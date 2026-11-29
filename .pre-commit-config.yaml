@@ -80,7 +80,8 @@ repos:
         stages: [pre-commit]
       - id: pretty-format-json
         args: ["--autofix", "--no-sort-keys"]
-        exclude: ^.*(devcontainer.json)$
+        # JSONC (comments) is not valid JSON; the hook still runs on pre-push.
+        exclude: (devcontainer.json|src/frontend/tsconfig.json)$
         fail_fast: true
 
   - repo: local
