@@ -16,14 +16,14 @@ Also, try to use commits with [conventional messages](https://www.conventionalco
 
 # Code Formatting
 Before committing your code, make sure to run the following command to format your code according to the PEP8 style guide:
-```.sh
-pip install -r requirements.dev.txt && pre-commit install
+```sh
+uv sync && uv run pre-commit install --hook-type pre-commit --hook-type pre-push
 ```
 
 Run `pre-commit` before committing your changes:
-```.sh
+```sh
 git add .
-pre-commit run -a
+uv run pre-commit run -a
 ```
 
 # Where to contribute from

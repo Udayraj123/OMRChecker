@@ -1,0 +1,36 @@
+name: omrchecker-demo
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      OMR_CHECKER_CONTAINER: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./samples:/app/samples:ro
+      - ./outputs:/app/outputs
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 20s
+    init: true
+
+  editor:
+    build:
+      context: .
+      dockerfile: Dockerfile.editor
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "5173:5173"
+    init: true

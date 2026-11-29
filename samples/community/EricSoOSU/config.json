@@ -1,0 +1,22 @@
+{
+  "outputs": {
+    "show_image_level": 0,
+    "watermark": {
+      "enabled": true,
+      "text": "RTL sample \u00b7 QTYPE_MCQ4_RTL",
+      "position": "bottom-right",
+      "opacity": 0.55,
+      "font_scale": 0.7,
+      "color": [
+        0,
+        90,
+        160
+      ]
+    },
+    "share_gif": {
+      "enabled": true,
+      "sample_count": 3,
+      "end_card_count": 1
+    }
+  }
+}
