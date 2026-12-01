@@ -33,7 +33,7 @@ class AnswerMatcher:
     def is_a_marking_score(answer_element):
         # Note: strict type checking is already done at schema validation level,
         # Here we focus on overall struct type
-        return type(answer_element) is str or type(answer_element) is int
+        return type(answer_element) in (str, int, float)
 
     @staticmethod
     def is_standard_answer(answer_element):
