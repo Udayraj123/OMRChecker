@@ -158,3 +158,96 @@ def test_blank_answers_in_answer_key_image_are_rejected(mocker, tmp_path):
             ),
             {"q1": "A"},
         )
+
+
+def get_two_block_template(first_empty_val, second_empty_val):
+    # Q1 is made up of q1 and q2, which belong to different field blocks
+    blocks = [("First", "q1", first_empty_val), ("Second", "q2", second_empty_val)]
+    return {
+        "pageDimensions": [500, 700],
+        "bubbleDimensions": [BUBBLE_SIZE, BUBBLE_SIZE],
+        "customLabels": {"Q1": ["q1", "q2"]},
+        "fieldBlocks": {
+            name: {
+                "fieldType": "QTYPE_MCQ4",
+                "bubblesGap": BUBBLES_GAP,
+                "labelsGap": LABELS_GAP,
+                "origin": [MCQ_ORIGIN[0], MCQ_ORIGIN[1] + row * LABELS_GAP],
+                "fieldLabels": [label],
+                "emptyValue": empty_val,
+            }
+            for row, (name, label, empty_val) in enumerate(blocks)
+        },
+    }
+
+
+@pytest.mark.parametrize(
+    "answer_item",
+    ["ABC", ["ABC", "D"], [["ABC", 1], ["D", 2]]],
+    ids=["standard", "multiple-correct", "multiple-correct-weighted"],
+)
+def test_marked_fields_matching_joined_empty_values_are_scored(
+    mocker, tmp_path, answer_item
+):
+    # "A" + "BC" is marked, the empty values are "AB" + "C"
+    result = run_evaluation(
+        mocker,
+        tmp_path,
+        get_two_block_template("AB", "C"),
+        get_evaluation(
+            "custom",
+            {"questions_in_order": ["Q1"], "answers_in_order": [answer_item]},
+        ),
+        {"q1": "A", "q2": "BC"},
+    )
+
+    assert result["Q1"] == "ABC"
+    assert float(result["score"]) == 1
+
+
+def run_with_answer_key_image(mocker, tmp_path, template, responses):
+    (tmp_path / "inputs").mkdir()
+    write_sheet(tmp_path / "inputs" / "key.png", responses)
+    options = {
+        "answer_key_csv_path": "missing.csv",
+        "answer_key_image_path": "key.png",
+        "questions_in_order": ["Q1"],
+    }
+    evaluation = get_evaluation("csv", options)
+    return run_evaluation(mocker, tmp_path, template, evaluation, responses)
+
+
+@pytest.mark.parametrize(
+    "empty_values, responses, answer",
+    [
+        # The empty value of q1 is marked in q2
+        (("D", ""), {"q1": "A", "q2": "D"}, "AD"),
+        # The empty value of q1 is part of a multi-marked answer in q1
+        (("D", ""), {"q1": "AD", "q2": "B"}, "ADB"),
+        # A field with "" as its empty value may be left blank, e.g. leading digits
+        (("", ""), {"q2": "B"}, "B"),
+    ],
+)
+def test_answer_key_image_with_marked_answers_is_accepted(
+    mocker, tmp_path, empty_values, responses, answer
+):
+    result = run_with_answer_key_image(
+        mocker, tmp_path, get_two_block_template(*empty_values), responses
+    )
+
+    assert result["Q1"] == answer
+    assert float(result["score"]) == 1
+
+
+@pytest.mark.parametrize(
+    "empty_values, responses",
+    [(("", "NR"), {"q1": "A"}), (("", ""), {})],
+    ids=["one-field-blank", "all-fields-blank"],
+)
+def test_answer_key_image_with_blank_fields_is_rejected(
+    mocker, tmp_path, empty_values, responses
+):
+    with pytest.raises(Exception, match="Found empty answers in file"):
+        run_with_answer_key_image(
+            mocker, tmp_path, get_two_block_template(*empty_values), responses
+        )

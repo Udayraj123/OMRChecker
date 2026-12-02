@@ -22,9 +22,8 @@ from src.utils.parsing import (
 
 
 class AnswerMatcher:
-    def __init__(self, answer_item, section_marking_scheme, empty_val):
+    def __init__(self, answer_item, section_marking_scheme):
         self.section_marking_scheme = section_marking_scheme
-        self.empty_val = empty_val
         self.answer_item = answer_item
         self.answer_type = self.validate_and_get_answer_type(answer_item)
         self.set_defaults_from_scheme(section_marking_scheme)
@@ -101,10 +100,12 @@ class AnswerMatcher:
         elif answer_type == "multiple-correct-weighted":
             return f"Custom: {self.marking}"
 
-    def get_verdict_marking(self, marked_answer):
+    def get_verdict_marking(self, marked_answer, is_unmarked):
         answer_type = self.answer_type
         question_verdict = "incorrect"
-        if answer_type == "standard":
+        if is_unmarked:
+            question_verdict = "unmarked"
+        elif answer_type == "standard":
             question_verdict = self.get_standard_verdict(marked_answer)
         elif answer_type == "multiple-correct":
             question_verdict = self.get_multiple_correct_verdict(marked_answer)
@@ -114,18 +115,14 @@ class AnswerMatcher:
 
     def get_standard_verdict(self, marked_answer):
         allowed_answer = self.answer_item
-        if marked_answer == self.empty_val:
-            return "unmarked"
-        elif marked_answer == allowed_answer:
+        if marked_answer == allowed_answer:
             return "correct"
         else:
             return "incorrect"
 
     def get_multiple_correct_verdict(self, marked_answer):
         allowed_answers = self.answer_item
-        if marked_answer == self.empty_val:
-            return "unmarked"
-        elif marked_answer in allowed_answers:
+        if marked_answer in allowed_answers:
             return f"correct-{marked_answer}"
         else:
             return "incorrect"
@@ -134,9 +131,7 @@ class AnswerMatcher:
         allowed_answers = [
             allowed_answer for allowed_answer, _answer_score in self.answer_item
         ]
-        if marked_answer == self.empty_val:
-            return "unmarked"
-        elif marked_answer in allowed_answers:
+        if marked_answer in allowed_answers:
             return f"correct-{marked_answer}"
         else:
             return "incorrect"
@@ -175,9 +170,9 @@ class SectionMarkingScheme:
 
         return parsed_marking
 
-    def match_answer(self, marked_answer, answer_matcher):
+    def match_answer(self, marked_answer, answer_matcher, is_unmarked):
         question_verdict, verdict_marking = answer_matcher.get_verdict_marking(
-            marked_answer
+            marked_answer, is_unmarked
         )
 
         return verdict_marking, question_verdict
@@ -251,10 +246,10 @@ class EvaluationConfig:
                 omr_response = get_concatenated_response(response_dict, template)
 
                 def has_empty_answer(question):
-                    answer = omr_response[question]
-                    return answer == "" or any(
-                        empty_val != "" and empty_val in answer
-                        for empty_val in template.get_empty_values(question)
+                    # Blank fields are allowed within an answer if their empty value is ""
+                    blank_fields = template.get_blank_fields(question, response_dict)
+                    return template.is_unmarked(question, response_dict) or any(
+                        response_dict[field_label] != "" for field_label in blank_fields
                     )
 
                 if "questions_in_order" in options:
@@ -309,7 +304,7 @@ class EvaluationConfig:
         self.validate_marking_schemes()
 
         self.question_to_answer_matcher = self.parse_answers_and_map_questions(
-            answers_in_order, template
+            answers_in_order
         )
         self.validate_answers(answers_in_order, tuning_config)
 
@@ -340,9 +335,13 @@ class EvaluationConfig:
                 f"No answer given for potential questions in OMR response: {missing_prefixed_questions}"
             )
 
-    def match_answer_for_question(self, current_score, question, marked_answer):
+    def match_answer_for_question(
+        self, current_score, question, marked_answer, is_unmarked
+    ):
         answer_matcher = self.question_to_answer_matcher[question]
-        question_verdict, delta = answer_matcher.get_verdict_marking(marked_answer)
+        question_verdict, delta = answer_matcher.get_verdict_marking(
+            marked_answer, is_unmarked
+        )
         self.conditionally_add_explanation(
             answer_matcher,
             delta,
@@ -454,15 +453,11 @@ class EvaluationConfig:
                 f"Some questions are missing in the answer key for the given marking scheme"
             )
 
-    def parse_answers_and_map_questions(self, answers_in_order, template):
+    def parse_answers_and_map_questions(self, answers_in_order):
         question_to_answer_matcher = {}
         for question, answer_item in zip(self.questions_in_order, answers_in_order):
             section_marking_scheme = self.get_marking_scheme_for_question(question)
-            answer_matcher = AnswerMatcher(
-                answer_item,
-                section_marking_scheme,
-                empty_val="".join(template.get_empty_values(question)),
-            )
+            answer_matcher = AnswerMatcher(answer_item, section_marking_scheme)
             question_to_answer_matcher[question] = answer_matcher
             if (
                 answer_matcher.answer_type == "multiple-correct-weighted"
@@ -530,14 +525,18 @@ class EvaluationConfig:
 
 
 def evaluate_concatenated_response(
-    concatenated_response, evaluation_config, file_path, evaluation_output_dir
+    concatenated_response,
+    unmarked_questions,
+    evaluation_config,
+    file_path,
+    evaluation_output_dir,
 ):
     evaluation_config.prepare_and_validate_omr_response(concatenated_response)
     current_score = 0.0
     for question in evaluation_config.questions_in_order:
         marked_answer = concatenated_response[question]
         delta = evaluation_config.match_answer_for_question(
-            current_score, question, marked_answer
+            current_score, question, marked_answer, question in unmarked_questions
         )
         current_score += delta
 

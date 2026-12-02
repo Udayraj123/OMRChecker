@@ -208,12 +208,21 @@ class Template:
                 f"Overflowing field block '{block_name}' with origin {block_instance.origin} and dimensions {block_instance.dimensions} in template with dimensions {self.page_dimensions}"
             )
 
-    def get_empty_values(self, question):
+    def get_question_fields(self, question):
         # A custom label is made up of multiple fields, possibly from different blocks
+        return self.custom_labels.get(question, [question])
+
+    def get_blank_fields(self, question, response_dict):
+        # Note: response_dict has the value of each field, before any concatenation
         return [
-            self.label_to_empty_val.get(field_label, self.global_empty_val)
-            for field_label in self.custom_labels.get(question, [question])
+            field_label
+            for field_label in self.get_question_fields(question)
+            if response_dict[field_label] == self.label_to_empty_val[field_label]
         ]
+
+    def is_unmarked(self, question, response_dict):
+        blank_fields = self.get_blank_fields(question, response_dict)
+        return blank_fields == self.get_question_fields(question)
 
     def __str__(self):
         return str(self.path)
