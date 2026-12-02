@@ -80,6 +80,7 @@ class Template:
         # Add field_blocks
         self.field_blocks = []
         self.all_parsed_labels = set()
+        self.label_to_empty_val = {}
         for block_name, field_block_object in field_blocks_object.items():
             self.parse_and_add_field_block(block_name, field_block_object)
 
@@ -185,6 +186,8 @@ class Template:
                 f"The field strings for field block {block_name} overlap with other existing fields"
             )
         self.all_parsed_labels.update(field_labels_set)
+        for field_label in parsed_field_labels:
+            self.label_to_empty_val[field_label] = block_instance.empty_val
 
         page_width, page_height = self.page_dimensions
         block_width, block_height = block_instance.dimensions
@@ -204,6 +207,22 @@ class Template:
             raise Exception(
                 f"Overflowing field block '{block_name}' with origin {block_instance.origin} and dimensions {block_instance.dimensions} in template with dimensions {self.page_dimensions}"
             )
+
+    def get_question_fields(self, question):
+        # A custom label is made up of multiple fields, possibly from different blocks
+        return self.custom_labels.get(question, [question])
+
+    def get_blank_fields(self, question, response_dict):
+        # Note: response_dict has the value of each field, before any concatenation
+        return [
+            field_label
+            for field_label in self.get_question_fields(question)
+            if response_dict[field_label] == self.label_to_empty_val[field_label]
+        ]
+
+    def is_unmarked(self, question, response_dict):
+        blank_fields = self.get_blank_fields(question, response_dict)
+        return blank_fields == self.get_question_fields(question)
 
     def __str__(self):
         return str(self.path)

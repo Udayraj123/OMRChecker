@@ -11,7 +11,6 @@ from csv import QUOTE_NONNUMERIC
 from pathlib import Path
 from time import time
 
-import cv2
 import pandas as pd
 from rich.table import Table
 
@@ -288,6 +287,11 @@ def _process_single_image(
     if evaluation_config is not None:
         score = evaluate_concatenated_response(
             omr_response,
+            {
+                question
+                for question in omr_response
+                if template.is_unmarked(question, response_dict)
+            },
             evaluation_config,
             Path(img_name),
             outputs_namespace.paths.evaluation_dir,
