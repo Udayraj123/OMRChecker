@@ -1,6 +1,5 @@
 import ast
 import os
-import re
 from copy import deepcopy
 from csv import QUOTE_NONNUMERIC
 
@@ -23,8 +22,9 @@ from src.utils.parsing import (
 
 
 class AnswerMatcher:
-    def __init__(self, answer_item, section_marking_scheme):
+    def __init__(self, answer_item, section_marking_scheme, empty_val):
         self.section_marking_scheme = section_marking_scheme
+        self.empty_val = empty_val
         self.answer_item = answer_item
         self.answer_type = self.validate_and_get_answer_type(answer_item)
         self.set_defaults_from_scheme(section_marking_scheme)
@@ -74,7 +74,6 @@ class AnswerMatcher:
 
     def set_defaults_from_scheme(self, section_marking_scheme):
         answer_type = self.answer_type
-        self.empty_val = section_marking_scheme.empty_val
         answer_item = self.answer_item
         self.marking = deepcopy(section_marking_scheme.marking)
         # TODO: reuse part of parse_scheme_marking here -
@@ -147,9 +146,7 @@ class AnswerMatcher:
 
 
 class SectionMarkingScheme:
-    def __init__(self, section_key, section_scheme, empty_val):
-        # TODO: get local empty_val from qblock
-        self.empty_val = empty_val
+    def __init__(self, section_key, section_scheme):
         self.section_key = section_key
         # DEFAULT marking scheme follows a shorthand
         if section_key == DEFAULT_SECTION_KEY:
@@ -253,10 +250,12 @@ class EvaluationConfig:
                 )
                 omr_response = get_concatenated_response(response_dict, template)
 
-                empty_val = template.global_empty_val
-                empty_answer_regex = (
-                    rf"{re.escape(empty_val)}+" if empty_val != "" else r"^$"
-                )
+                def has_empty_answer(question):
+                    answer = omr_response[question]
+                    return answer == "" or any(
+                        empty_val != "" and empty_val in answer
+                        for empty_val in template.get_empty_values(question)
+                    )
 
                 if "questions_in_order" in options:
                     self.questions_in_order = self.parse_questions_in_order(
@@ -265,11 +264,11 @@ class EvaluationConfig:
                     empty_answered_questions = [
                         question
                         for question in self.questions_in_order
-                        if re.search(empty_answer_regex, omr_response[question])
+                        if has_empty_answer(question)
                     ]
                     if len(empty_answered_questions) > 0:
                         logger.error(
-                            f"Found empty answers for questions: {empty_answered_questions}, empty value used: '{empty_val}'"
+                            f"Found empty answers for questions: {empty_answered_questions}"
                         )
                         raise Exception(
                             f"Found empty answers in file '{image_path}'. Please check your template again in the --setLayout mode."
@@ -280,8 +279,8 @@ class EvaluationConfig:
                     )
                     self.questions_in_order = sorted(
                         question
-                        for (question, answer) in omr_response.items()
-                        if not re.search(empty_answer_regex, answer)
+                        for question in omr_response
+                        if not has_empty_answer(question)
                     )
                 answers_in_order = [
                     omr_response[question] for question in self.questions_in_order
@@ -297,9 +296,7 @@ class EvaluationConfig:
 
         self.section_marking_schemes, self.question_to_scheme = {}, {}
         for section_key, section_scheme in marking_schemes.items():
-            section_marking_scheme = SectionMarkingScheme(
-                section_key, section_scheme, template.global_empty_val
-            )
+            section_marking_scheme = SectionMarkingScheme(section_key, section_scheme)
             if section_key != DEFAULT_SECTION_KEY:
                 self.section_marking_schemes[section_key] = section_marking_scheme
                 for q in section_marking_scheme.questions:
@@ -312,7 +309,7 @@ class EvaluationConfig:
         self.validate_marking_schemes()
 
         self.question_to_answer_matcher = self.parse_answers_and_map_questions(
-            answers_in_order
+            answers_in_order, template
         )
         self.validate_answers(answers_in_order, tuning_config)
 
@@ -457,11 +454,15 @@ class EvaluationConfig:
                 f"Some questions are missing in the answer key for the given marking scheme"
             )
 
-    def parse_answers_and_map_questions(self, answers_in_order):
+    def parse_answers_and_map_questions(self, answers_in_order, template):
         question_to_answer_matcher = {}
         for question, answer_item in zip(self.questions_in_order, answers_in_order):
             section_marking_scheme = self.get_marking_scheme_for_question(question)
-            answer_matcher = AnswerMatcher(answer_item, section_marking_scheme)
+            answer_matcher = AnswerMatcher(
+                answer_item,
+                section_marking_scheme,
+                empty_val="".join(template.get_empty_values(question)),
+            )
             question_to_answer_matcher[question] = answer_matcher
             if (
                 answer_matcher.answer_type == "multiple-correct-weighted"
