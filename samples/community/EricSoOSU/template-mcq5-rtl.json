@@ -1,0 +1,26 @@
+{
+  "templateDimensions": [
+    340,
+    500
+  ],
+  "bubbleDimensions": [
+    20,
+    20
+  ],
+  "fieldBlocks": {
+    "MCQBlock_MCQ5_RTL": {
+      "fieldDetectionType": "BUBBLES_THRESHOLD",
+      "bubbleFieldType": "QTYPE_MCQ5_RTL",
+      "fieldLabels": [
+        "q1..5"
+      ],
+      "bubblesGap": 40,
+      "labelsGap": 50,
+      "origin": [
+        40,
+        50
+      ]
+    }
+  },
+  "preProcessors": []
+}

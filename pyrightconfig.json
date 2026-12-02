@@ -1,0 +1,57 @@
+{
+  "pythonVersion": "3.11",
+  "pythonPlatform": "All",
+  "venvPath": ".",
+  "venv": ".venv",
+  "typeCheckingMode": "basic",
+  "include": [
+    "src",
+    "scripts",
+    "main.py",
+    "conftest.py"
+  ],
+  "exclude": [
+    "**/__pycache__",
+    "**/node_modules",
+    "src/frontend",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv"
+  ],
+  "reportImplicitOverride": "error",
+  "reportUnnecessaryTypeIgnoreComment": "error",
+  "reportMissingModuleSource": "none",
+  "executionEnvironments": [
+    {
+      "root": "src/core",
+      "extraPaths": [
+        "."
+      ],
+      "reportMissingParameterType": "error",
+      "reportUnknownParameterType": "error",
+      "reportMissingTypeArgument": "error",
+      "reportUnusedImport": "error",
+      "reportUnusedVariable": "error",
+      "reportPrivateUsage": "error",
+      "reportUnnecessaryIsInstance": "error",
+      "reportUnnecessaryComparison": "error"
+    },
+    {
+      "root": "src/server",
+      "extraPaths": [
+        "."
+      ],
+      "reportMissingParameterType": "error",
+      "reportUnknownParameterType": "error",
+      "reportMissingTypeArgument": "error",
+      "reportUnusedImport": "error",
+      "reportUnusedVariable": "error",
+      "reportPrivateUsage": "error",
+      "reportUnnecessaryIsInstance": "error",
+      "reportUnnecessaryComparison": "error"
+    },
+    {
+      "root": "."
+    }
+  ]
+}

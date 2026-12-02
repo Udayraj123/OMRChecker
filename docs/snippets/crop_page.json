@@ -1,0 +1,9 @@
+{
+  "name": "CropPage",
+  "options": {
+    "morphKernel": [
+      15,
+      15
+    ]
+  }
+}
