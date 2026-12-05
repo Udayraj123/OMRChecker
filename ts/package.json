@@ -1,0 +1,43 @@
+{
+  "name": "omr-ts-port",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "check:generated": "node scripts/generate.mjs --check",
+    "port:preflight": "cd .. && uv run python -m src.tests.architecture.port_preflight",
+    "coverage:opencv": "node scripts/opencv_coverage.mjs",
+    "pretest": "node scripts/ensure_fixtures.mjs",
+    "fixtures": "node scripts/ensure_fixtures.mjs --force",
+    "test": "tsc -p . && node --test \"dist/**/*.test.js\" \"scripts/**/*.test.mjs\"",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "demo:build": "node scripts/build_demo.mjs",
+    "demo:typecheck": "tsc -p demo/tsconfig.json",
+    "tsc7": "node node_modules/typescript-7/bin/tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@techstark/opencv-js": "5.0.0-release.1",
+    "@types/node": "^26.6.11",
+    "@types/pngjs": "^6.0.5",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.2",
+    "python2ts": "1.4.3",
+    "typescript": "^6.0.3",
+    "typescript-7": "npm:typescript@^7.0.2",
+    "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "arquero": "^8.0.3",
+    "chart.js": "^4.6.3",
+    "csv-parse": "^7.0.3",
+    "deepmerge": "^4.3.1",
+    "pythonlib": "2.0.4"
+  }
+}

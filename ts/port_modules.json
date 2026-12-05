@@ -1,0 +1,405 @@
+{
+  "declaredTypes": {
+    "ScanBox": "src/algorithm/template/layout/field_types.ts",
+    "BubblesScanBox": "src/algorithm/template/layout/field_types.ts",
+    "Field": "src/algorithm/template/layout/field_types.ts",
+    "BubbleField": "src/algorithm/template/layout/field_types.ts"
+  },
+  "modules": [
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/bubble_decisions.py",
+      "functions": [
+        "is_bubble_attempted",
+        "marked_bubble_values",
+        "concatenate_marked_values",
+        "is_multi_marked",
+        "decide_field_local_threshold"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/thresholds.py",
+      "functions": [
+        "local_threshold",
+        "global_threshold"
+      ],
+      "types": [
+        "LocalThreshold"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/stats.py",
+      "functions": [
+        "mean_value_std"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/detection.py",
+      "functions": [
+        "bubble_read_rect"
+      ],
+      "types": [
+        "BubbleRect"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/bubble_interpretation.py",
+      "functions": [
+        "read_bubble"
+      ],
+      "types": [
+        "BubbleVerdict"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/interpretation.py",
+      "functions": [
+        "read_field"
+      ],
+      "types": [
+        "FieldReading"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/interpretation_pass.py",
+      "functions": [
+        "sheet_thresholding_from",
+        "outlier_deviation_threshold",
+        "fallback_threshold",
+        "fallback_max_jump",
+        "file_thresholds"
+      ],
+      "types": [
+        "SheetThresholding",
+        "FileThresholds"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/sheet_decisions.py",
+      "functions": [
+        "decide_field",
+        "decide_sheet"
+      ],
+      "types": [
+        "FieldMeans",
+        "FieldDecision",
+        "SheetDecisions"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/layout/field_block/dispatch.py",
+      "functions": [
+        "setup_method_name"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/layout/layout_geometry.py",
+      "functions": [
+        "compute_field_origins",
+        "compute_bubble_origins",
+        "compute_bounding_box_origin",
+        "compute_bounding_box_extent",
+        "compute_scan_box_origin",
+        "compute_shifted_position",
+        "compute_quadrant_bounds",
+        "compute_quadrant_origin",
+        "compute_quadrant_margins",
+        "compute_scan_zone_corners",
+        "compute_center_point",
+        "compute_marker_scales"
+      ],
+      "types": [
+        "LayoutPoint",
+        "CornerQuad",
+        "QuadrantBounds",
+        "QuadrantMargins",
+        "ZoneMargins"
+      ]
+    },
+    {
+      "python": "src/utils/corner_geometry.py",
+      "functions": [
+        "cosine_angle",
+        "is_rectangle",
+        "order_corner_indices",
+        "order_corners",
+        "pick_point",
+        "shift_corners",
+        "first_minimum_index",
+        "first_maximum_index",
+        "compute_point_distance",
+        "compute_warp_max_width",
+        "compute_warp_max_height",
+        "compute_warp_box_dimensions",
+        "compute_warp_destination_points",
+        "corners_to_lists"
+      ],
+      "types": [
+        "CornerIndices"
+      ]
+    },
+    {
+      "python": "src/utils/image_ops.py",
+      "functions": [
+        "resize_target_size",
+        "resize_image",
+        "normalize_image",
+        "gamma_lookup_table",
+        "adjust_gamma",
+        "copy_make_border_constant",
+        "pad_range_from_center",
+        "pad_image_from_center",
+        "clip_zone_to_bounds",
+        "rotate_image",
+        "rotate_keep_shape",
+        "overlay_image",
+        "extract_contours_from_find_result",
+        "point_segment_distance",
+        "nearest_edge",
+        "split_contour_on_corners",
+        "layout_points",
+        "split_edge_points",
+        "reversed_points"
+      ],
+      "types": [
+        "ResizeSize",
+        "EdgeSegment",
+        "NearestEdge",
+        "ContourSplit",
+        "PadBorder"
+      ]
+    },
+    {
+      "python": "src/utils/rectangle_points.py",
+      "functions": [
+        "add_points",
+        "shift_points_from_origin",
+        "get_rectangle_points",
+        "get_rectangle_points_from_box",
+        "select_edge_from_rectangle"
+      ]
+    },
+    {
+      "python": "src/utils/contour_arc.py",
+      "functions": [
+        "point_on_line_by_ratio",
+        "arc_length_destinations",
+        "destinations_for_contour"
+      ]
+    },
+    {
+      "python": "src/utils/field_string.py",
+      "functions": [
+        "is_digit_char",
+        "classify_char",
+        "split_char_runs",
+        "make_field_range",
+        "split_field_range",
+        "expand_field_range"
+      ],
+      "types": [
+        "CharRun",
+        "FieldRange"
+      ]
+    },
+    {
+      "python": "src/processors/crop_page_options.py",
+      "functions": [
+        "resolve_crop_page_options",
+        "closes_morph_kernel"
+      ],
+      "types": [
+        "CropPageOptions"
+      ]
+    },
+    {
+      "python": "src/processors/marker_tuning.py",
+      "functions": [
+        "resolve_marker_tuning"
+      ],
+      "types": [
+        "MarkerTuning"
+      ]
+    },
+    {
+      "python": "src/processors/page_sheet.py",
+      "functions": [
+        "default_page_sheet_rules",
+        "select_page_candidate"
+      ],
+      "types": [
+        "PageSheetRules",
+        "PageCandidate"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/layout/custom_columns.py",
+      "functions": [
+        "concatenate_custom_columns",
+        "non_custom_labels"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/layout/output_columns.py",
+      "functions": [
+        "split_label_key",
+        "label_prefix",
+        "label_number",
+        "sorted_output_columns",
+        "missing_output_columns"
+      ],
+      "types": [
+        "LabelKey"
+      ]
+    },
+    {
+      "python": "src/algorithm/evaluation/question_scoring.py",
+      "functions": [
+        "question_delta",
+        "question_verdict",
+        "sheet_total",
+        "weighted_question_delta"
+      ]
+    },
+    {
+      "python": "src/algorithm/evaluation/sheet_scoring.py",
+      "functions": [
+        "answer_cell",
+        "answer_delta",
+        "expand_fields",
+        "explanation_header",
+        "explanation_verdict",
+        "parse_mark",
+        "section_index_for",
+        "sheet_explanation",
+        "sheet_score",
+        "verdict_label",
+        "weighted_answer_cell",
+        "weighted_marking_cell"
+      ]
+    },
+    {
+      "python": "src/processors/contrast_stretch.py",
+      "functions": [
+        "auto_contrast_stretch"
+      ],
+      "types": [
+        "ContrastStretch"
+      ]
+    },
+    {
+      "python": "src/processors/custom_markers.py",
+      "functions": [
+        "best_marker_match"
+      ],
+      "types": [
+        "MarkerMatch"
+      ]
+    },
+    {
+      "python": "src/processors/marker_crop.py",
+      "functions": [
+        "quadrant_zone",
+        "zone_rectangle",
+        "crop_box",
+        "crop_zone",
+        "erode_by_five",
+        "normalize_marker",
+        "normalize_scan",
+        "prepare_scan_image",
+        "default_reference_zone",
+        "prepare_marker",
+        "default_marker_zones",
+        "marker_zone_in_quadrant",
+        "selector_for_zone",
+        "inner_widths_selector",
+        "inner_heights_selector",
+        "inner_corners_selector",
+        "outer_corners_selector",
+        "select_point",
+        "locate_marker",
+        "warp_to_page",
+        "crop_on_four_markers"
+      ],
+      "types": [
+        "ZoneBox",
+        "MarkerZone",
+        "MarkerSearch"
+      ]
+    },
+    {
+      "python": "src/utils/folder_plan.py",
+      "functions": [
+        "is_omr_image_name",
+        "is_pdf_name",
+        "omr_file_names",
+        "sheet_destination",
+        "subfolder_names",
+        "csv_quoted_field",
+        "csv_row_line",
+        "results_file_name",
+        "manual_file_name",
+        "explanation_file_name",
+        "sheet_header",
+        "sheet_row",
+        "folder_action",
+        "folder_is_empty",
+        "template_inherited"
+      ]
+    },
+    {
+      "python": "src/processors/internal/canny_corners.py",
+      "functions": [
+        "patch_corners_for_scanner",
+        "find_canny_corners"
+      ],
+      "types": [
+        "CannyCorners"
+      ]
+    },
+    {
+      "python": "src/processors/internal/line_morphology.py",
+      "functions": [
+        "morph_line_zone"
+      ],
+      "types": [
+        "LineMorphSteps"
+      ]
+    },
+    {
+      "python": "src/processors/internal/line_selection.py",
+      "functions": [
+        "selected_edge_for_line",
+        "target_edge_for_line",
+        "select_line_points"
+      ],
+      "types": [
+        "LinePoints"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/bubble_field_detection.py",
+      "functions": [],
+      "types": [
+        "BubbleMeanValue"
+      ],
+      "flatten": {
+        "classes": [
+          "BubblesFieldDetection",
+          "BubbleMeanValue"
+        ],
+        "exclude": [
+          "to_json",
+          "__str__",
+          "__eq__",
+          "__lt__",
+          "validate_and_extract_value"
+        ],
+        "sources": [
+          "src/algorithm/template/detection/bubbles_threshold/bubble_field_detection.py",
+          "src/algorithm/template/detection/bubbles_threshold/mean_value_item.py",
+          "src/algorithm/template/detection/base/detection.py"
+        ]
+      }
+    }
+  ]
+}

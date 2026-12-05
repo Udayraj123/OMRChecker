@@ -1,0 +1,687 @@
+{
+  "_about": "Tracks every non-test Python module under src/ against the TS port. ported and exported are done; partial, todo and blocked are open and each has a strict xfail in src/tests/port/test_port_inventory.py; out_of_scope needs a reason. Update this file when a module is ported in the same change.",
+  "modules": [
+    {
+      "python": "src/algorithm/evaluation/answer_key_sources.py",
+      "status": "partial",
+      "reason": "CSV answer-key reading is ported as the pandas shim (`runtime/pandas_csv_shim.ts`, used by `sheet_bridge.ts`); the image answer key and conditional sets are not ported."
+    },
+    {
+      "python": "src/algorithm/evaluation/answer_matcher.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/evaluation/evaluation_config.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/evaluation/evaluation_config_for_set.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/evaluation/evaluation_meta.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/evaluation/scoring_explanation.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/evaluation/section_marking_scheme.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/evaluation/verdict_style.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/alignment/k_nearest_interpolation.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/alignment/sift_matcher.py",
+      "status": "blocked",
+      "reason": "OpenCV.js 5 has no SIFT_create (AGENTS.md section 5 and D21)."
+    },
+    {
+      "python": "src/algorithm/template/alignment/template_alignment.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/barcode/detection.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/barcode/detection_pass.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/barcode/estimate.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/barcode/file_runner.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/barcode/interpretation.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/barcode/interpretation_drawing.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/barcode/interpretation_pass.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/barcode/lib/pyzbar.py",
+      "status": "blocked",
+      "reason": "Native zbar binding; no browser equivalent is wired."
+    },
+    {
+      "python": "src/algorithm/template/detection/barcode/lib/text_barcode.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/barcode/metrics.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/base/common_pass.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/base/detection.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/base/detection_pass.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/base/estimate.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/base/file_runner.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/base/interpretation.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/base/interpretation_drawing.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/base/interpretation_pass.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/base/metrics.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/bubble_decisions.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/bubble_field_detection.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/bubble_interpretation.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/detection.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/detection_pass.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/estimate.py",
+      "status": "todo",
+      "reason": "Run-time estimate; needed for show_run_estimate."
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/file_runner.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/global_threshold_plot.py",
+      "status": "out_of_scope",
+      "reason": "Matplotlib debug plot; the TypeScript debug view is `app/threshold_chart.ts`, checked against this plot's values."
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/interpretation.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/interpretation_drawing.py",
+      "status": "out_of_scope",
+      "reason": "Debug drawing only; browser output is the CSV."
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/interpretation_pass.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/mean_value_item.py",
+      "status": "todo",
+      "reason": "Base class of the bubble mean values. The flattened bubble_field_detection module inlines it; its ordering and equality methods are excluded from the port, so the base has no port module of its own yet."
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/metrics.py",
+      "status": "todo",
+      "reason": "Confidence metrics for the image metrics export; not in the CSV path."
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/objects.py",
+      "status": "todo",
+      "reason": "Stateful pipeline objects: the pure decisions are generated; these classes and their drawing hooks stay Python until the object layer is ported."
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/sheet_decisions.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/stats.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/thresholds.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/detection/ocr/detection.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/ocr/detection_pass.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/ocr/estimate.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/ocr/file_runner.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/ocr/interpretation.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/ocr/interpretation_drawing.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/ocr/interpretation_pass.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/ocr/lib/easyocr.py",
+      "status": "out_of_scope",
+      "reason": "EasyOCR is a Python ML runtime; browser OCR would be a separate decision."
+    },
+    {
+      "python": "src/algorithm/template/detection/ocr/lib/text_ocr.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/ocr/metrics.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/template_file_runner.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/text_field/detection.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/text_field/detection_pass.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/text_field/file_runner.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/text_field/interpretation.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/text_field/interpretation_drawing.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/text_field/interpretation_pass.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/directory_handler.py",
+      "status": "partial",
+      "reason": "Row bytes match pandas through the generated `csv_row_line` (checked by the shim's oracle test); file-set creation and append orchestration are not ported."
+    },
+    {
+      "python": "src/algorithm/template/layout/custom_columns.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/layout/output_columns.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/evaluation/question_scoring.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/evaluation/sheet_scoring.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/layout/field/base.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/layout/field/bubble_field.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/layout/field/field_drawing.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/layout/field/text_field.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/layout/field_block/base.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/layout/field_block/dispatch.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/layout/field_block/field_block_drawing.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/layout/layout_geometry.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/layout/template_drawing.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/layout/template_layout.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/template.py",
+      "status": "partial",
+      "reason": "Layout and sheet chain are re-stated by hand in ts/src/template_loader.ts and template_sheet.ts."
+    },
+    {
+      "python": "src/core/checked_sheet.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/core/estimate_run.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/core/process_sheet.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/core/processed_sheet.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/core/run_reporting.py",
+      "status": "todo",
+      "reason": "Console summary text; the browser shows the same numbers in its UI."
+    },
+    {
+      "python": "src/core/sheet_diagnosis.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/core/sheet_result.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/core/template_generator.py",
+      "status": "out_of_scope",
+      "reason": "Template authoring CLI; the browser demo does not generate templates."
+    },
+    {
+      "python": "src/core/template_preview.py",
+      "status": "out_of_scope",
+      "reason": "Desktop preview drawing."
+    },
+    {
+      "python": "src/entry.py",
+      "status": "partial",
+      "reason": "Folder planning, sub-folder walk (ts/src/folder_tree.ts), sheet routing and CSV names, headers and rows are generated or planned in TypeScript; folder_run.ts runs one folder with injected sheet processing. Not ported: loading config.json and template.json per folder into the sheet pipeline, the real sheet bridge with scores, and absolute paths."
+    },
+    {
+      "python": "src/ml/distortion.py",
+      "status": "out_of_scope",
+      "reason": "Unwired ML prototype; deferred (AGENTS.md section 4, chore(deferred))."
+    },
+    {
+      "python": "src/ml/geometry_corrector.py",
+      "status": "out_of_scope",
+      "reason": "Unwired ML prototype; deferred (AGENTS.md section 4, chore(deferred))."
+    },
+    {
+      "python": "src/ml/sample_sheets.py",
+      "status": "out_of_scope",
+      "reason": "Unwired ML prototype; deferred (AGENTS.md section 4, chore(deferred))."
+    },
+    {
+      "python": "src/processors/AutoRotate.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/Contrast.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/CropOnMarkers.py",
+      "status": "partial",
+      "reason": "Four-marker path is generated (marker_crop.gen.ts); TWO_LINES is the hand-written orchestrator two_lines_crop.ts; general marker options are read in ts/src/algorithm/template/template_sheet.ts."
+    },
+    {
+      "python": "src/processors/CropPage.py",
+      "status": "partial",
+      "reason": "Options and page-sheet selection are generated; the contour search and warp are hand-written in ts/src/crop_page.ts."
+    },
+    {
+      "python": "src/processors/FeatureBasedAlignment.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/GaussianBlur.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/Levels.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/MedianBlur.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/constants.py",
+      "status": "todo",
+      "reason": "Enums used by the processors; the port uses string literals today."
+    },
+    {
+      "python": "src/processors/contrast_stretch.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/processors/crop_page_options.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/processors/custom_markers.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/processors/exceptions.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/helpers/l_corners.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/helpers/rectify.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/interfaces/ImageTemplatePreprocessor.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/internal/CropOnCustomMarkers.py",
+      "status": "partial",
+      "reason": "Tuning resolves through marker_tuning.gen.ts; orchestration is still hand-written in template_sheet.ts; scanZones and customOptions throw in TS."
+    },
+    {
+      "python": "src/processors/internal/CropOnDotLines.py",
+      "status": "partial",
+      "reason": "TWO_LINES orchestration is hand-written in ts/src/processors/internal/two_lines_crop.ts (control points exact, warp within one grey level); the DOT path, debug images and Python-only logging are not ported."
+    },
+    {
+      "python": "src/processors/internal/CropOnPatchesCommon.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/internal/Processor.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/internal/WarpOnPointsCommon.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/manager.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/marker_crop.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/processors/marker_tuning.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/processors/page_sheet.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/schemas/config_schema.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/schemas/constants.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/schemas/defaults/config.py",
+      "status": "exported",
+      "reason": "Thresholding defaults exported to ts/src/generated/config_thresholding.json."
+    },
+    {
+      "python": "src/schemas/defaults/evaluation.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/schemas/defaults/template.py",
+      "status": "exported",
+      "reason": "Exported to ts/src/generated/template_defaults.json."
+    },
+    {
+      "python": "src/schemas/evaluation_schema.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/schemas/template_schema.py",
+      "status": "exported",
+      "reason": "Exported to ts/src/generated/template_schema.json by scripts/export_template_schema.py."
+    },
+    {
+      "python": "src/server/app.py",
+      "status": "out_of_scope",
+      "reason": "HTTP server; the browser replaces it."
+    },
+    {
+      "python": "src/utils/checked_access.py",
+      "status": "out_of_scope",
+      "reason": "Python declarations only: each function is replaced by its py_runtime counterpart through REGISTERED_CALLS (require_key, require_index, contains, set_key), so its body is never transpiled."
+    },
+    {
+      "python": "src/utils/point_arrays.py",
+      "status": "out_of_scope",
+      "reason": "Declarations only: point_pairs, int_pairs and float32_pairs are replaced by cv2_shim.pointPairs, intPairs and float32Pairs through REGISTERED_CALLS, so the bodies are never transpiled."
+    },
+    {
+      "python": "src/utils/checksum.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/utils/constants.py",
+      "status": "todo",
+      "reason": "Constants are duplicated by hand in TS; generate or export the ones the port uses."
+    },
+    {
+      "python": "src/utils/corner_adapters.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/utils/corner_geometry.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/utils/image_ops.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/utils/rectangle_points.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/utils/contour_arc.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/processors/internal/line_morphology.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/processors/internal/canny_corners.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/utils/debug_images.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/utils/drawing.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/utils/env.py",
+      "status": "out_of_scope",
+      "reason": "Process environment flags; the browser has no equivalent."
+    },
+    {
+      "python": "src/utils/exceptions.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/utils/field_string.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/utils/file.py",
+      "status": "todo",
+      "reason": "PathUtils: pure path/CSV-string helpers generate; file system calls become the browser adapter."
+    },
+    {
+      "python": "src/utils/folder_plan.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/utils/image.py",
+      "status": "todo",
+      "reason": "Image decode/write and PDF rendering; browser decode exists for images (browser_image.ts), PDF rendering is not ported."
+    },
+    {
+      "python": "src/utils/interaction.py",
+      "status": "out_of_scope",
+      "reason": "Desktop OpenCV windows."
+    },
+    {
+      "python": "src/utils/logger.py",
+      "status": "out_of_scope",
+      "reason": "Python logging; the browser port logs to the console through its own adapter."
+    },
+    {
+      "python": "src/utils/logging_context.py",
+      "status": "out_of_scope",
+      "reason": "Python logging context; no browser counterpart is needed."
+    },
+    {
+      "python": "src/utils/math.py",
+      "status": "partial",
+      "reason": "`convert_to_bgr` is ported by hand in `utils/colour_bgr.ts` against the colour oracle; the rest of the module is not ported."
+    },
+    {
+      "python": "src/utils/parsing.py",
+      "status": "partial",
+      "reason": "`table_to_df` stays Python; its CSV bytes are checked against pandas by the shim's oracle test; the TypeScript explanation writer is `csv_row_line`."
+    },
+    {
+      "python": "src/utils/shapes.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/utils/share_gif.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/utils/sheet_context.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/utils/stats.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/utils/validations.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/utils/watermark.py",
+      "status": "todo"
+    },
+    {
+      "python": "src/processors/internal/line_selection.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/core/directory_runner.py",
+      "status": "out_of_scope",
+      "reason": "Per-directory sheet loop shared by the CLI and the Pyodide host; the TS port has its own orchestrator, so this is not ported."
+    },
+    {
+      "python": "src/utils/display_host.py",
+      "status": "out_of_scope",
+      "reason": "Desktop OpenCV window host; the browser has no windows to drive."
+    },
+    {
+      "python": "src/utils/runtime_profile.py",
+      "status": "out_of_scope",
+      "reason": "Runtime capability flags (native, container, pyodide) for Python call sites; the TS port has no runtime profile of its own."
+    }
+  ]
+}
