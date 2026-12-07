@@ -193,6 +193,13 @@ class EvaluationConfig:
         self.enable_evaluation_table_to_csv = options.get(
             "enable_evaluation_table_to_csv", False
         )
+        self.custom_labels = template.custom_labels
+        # The first bubble of each field stands for that field and holds its empty value
+        self.field_leaves = {
+            field_bubbles[0].field_label: field_bubbles[0]
+            for field_block in template.field_blocks
+            for field_bubbles in field_block.traverse_bubbles
+        }
 
         if source_type == "csv":
             csv_path = curr_dir.joinpath(options["answer_key_csv_path"])
@@ -247,9 +254,9 @@ class EvaluationConfig:
 
                 def has_empty_answer(question):
                     # Blank fields are allowed within an answer if their empty value is ""
-                    blank_fields = template.get_blank_fields(question, response_dict)
-                    return template.is_unmarked(question, response_dict) or any(
-                        response_dict[field_label] != "" for field_label in blank_fields
+                    return self.is_unmarked(question, response_dict) or any(
+                        response_dict[leaf.field_label] == leaf.empty_val != ""
+                        for leaf in self.get_question_leaves(question)
                     )
 
                 if "questions_in_order" in options:
@@ -334,6 +341,18 @@ class EvaluationConfig:
             logger.warning(
                 f"No answer given for potential questions in OMR response: {missing_prefixed_questions}"
             )
+
+    def get_question_leaves(self, question):
+        # A custom label is made up of multiple fields, possibly from different blocks
+        field_labels = self.custom_labels.get(question, [question])
+        return [self.field_leaves[field_label] for field_label in field_labels]
+
+    def is_unmarked(self, question, response_dict):
+        # Decided per field, as the concatenated answer can be ambiguous
+        return all(
+            response_dict[leaf.field_label] == leaf.empty_val
+            for leaf in self.get_question_leaves(question)
+        )
 
     def match_answer_for_question(
         self, current_score, question, marked_answer, is_unmarked
@@ -526,7 +545,7 @@ class EvaluationConfig:
 
 def evaluate_concatenated_response(
     concatenated_response,
-    unmarked_questions,
+    response_dict,
     evaluation_config,
     file_path,
     evaluation_output_dir,
@@ -536,7 +555,10 @@ def evaluate_concatenated_response(
     for question in evaluation_config.questions_in_order:
         marked_answer = concatenated_response[question]
         delta = evaluation_config.match_answer_for_question(
-            current_score, question, marked_answer, question in unmarked_questions
+            current_score,
+            question,
+            marked_answer,
+            evaluation_config.is_unmarked(question, response_dict),
         )
         current_score += delta
 
