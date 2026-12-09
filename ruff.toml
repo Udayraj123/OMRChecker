@@ -205,6 +205,8 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 "src/tests/**/*.py" = ["INP001", "S101", "N802", "PT017", "PLR0913"]
 "src/ml/tests/**/*.py" = ["INP001", "S101", "N802", "PT017", "PLR0913"]
 "scripts/**/*.py" = ["T201", "S603"]
+# Pyodide host API: lazy src imports after profile activation; MEMFS /tmp paths.
+"pyodide/**/*.py" = ["INP001", "PLC0415", "S108"]
 # Argument and return annotations are required in the v2 packages only.
 "!src/{core,server}/**/*.py" = ["ANN001", "ANN201"]
 

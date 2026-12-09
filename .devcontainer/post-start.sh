@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copyright (c) 2024-present Udayraj Deshmukh and other contributors
 # SPDX-License-Identifier: MIT
-# Dev container / Codespaces post-start: hooks + hosted demo autostart.
+# Dev container / Codespaces post-start: hooks + hosted demos.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -12,20 +12,45 @@ else
   echo "Git metadata is outside the container mount; skipping hook installation."
 fi
 
-if [[ "${OMR_DEMO_AUTOSTART:-1}" == "0" ]]; then
-  echo "OMR_DEMO_AUTOSTART=0 — skip demo. Run ./scripts/run_template_editor.sh when ready."
+start_template_editor=0
+start_pyodide=0
+if [[ "${OMR_DEMO_AUTOSTART:-1}" != "0" ]]; then
+  start_template_editor=1
+fi
+if [[ "${OMR_PYODIDE_DEMO:-1}" != "0" ]]; then
+  start_pyodide=1
+fi
+
+if [[ "$start_template_editor" == "0" && "$start_pyodide" == "0" ]]; then
+  echo "OMR_DEMO_AUTOSTART=0 and OMR_PYODIDE_DEMO=0 — skip demos."
   exit 0
 fi
 
-if ./scripts/run_template_editor.sh --background; then
-  echo ""
-  echo "Hosted demo (this Codespace / container only; bundled Load demo, no public uploads):"
-  echo "  → open forwarded port 5173 (browser should open automatically)"
-  echo "  → click Load demo, or process sheets: uv run main.py -i samples/1-mobile-camera -o outputs/demo"
-  echo "  → disable next time: OMR_DEMO_AUTOSTART=0 in containerEnv"
-  echo "  → API reloads on Python edits by default (OMR_DEMO_RELOAD=0 to disable)"
-  echo "  → from the host: ./scripts/devcontainer_ready.sh"
-else
-  echo "Demo autostart failed; container is still usable. Try: ./scripts/run_template_editor.sh" >&2
-  exit 1
+status=0
+
+if [[ "$start_template_editor" == "1" ]]; then
+  if ./scripts/run_template_editor.sh --background; then
+    echo ""
+    echo "Template editor (Codespace / container; bundled Load demo):"
+    echo "  → open forwarded port 5173"
+    echo "  → process sheets: uv run main.py -i samples/1-mobile-camera -o outputs/demo"
+  else
+    echo "Template editor autostart failed; container is still usable." >&2
+    status=1
+  fi
 fi
+
+if [[ "$start_pyodide" == "1" ]]; then
+  if bash ./scripts/run_pyodide_demo.sh --background; then
+    echo ""
+    echo "Pyodide in the browser (real Python entry_point):"
+    echo "  → open forwarded port 4173 → /pyodide/demo/"
+    echo "  → runtime loads automatically; pick a sample or Open local folder"
+    echo "  → disable next time: OMR_PYODIDE_DEMO=0 in containerEnv"
+  else
+    echo "Pyodide demo autostart failed; container is still usable." >&2
+    status=1
+  fi
+fi
+
+exit "$status"

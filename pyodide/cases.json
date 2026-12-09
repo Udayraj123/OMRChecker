@@ -1,0 +1,65 @@
+{
+  "pyodide": "314.0.8",
+  "notes": "Bubble/CV samples run. PDF, barcode, OCR stay excluded.",
+  "excluded": [
+    {
+      "sampleDir": "experimental/5-ocr",
+      "reason": "needs easyocr/torch"
+    },
+    {
+      "sampleDir": "experimental/6-qrcode",
+      "reason": "needs pyzbar/libzbar"
+    },
+    {
+      "sampleDir": "experimental/9-pdf",
+      "reason": "pymupdf not in Pyodide 314"
+    },
+    {
+      "sampleDir": "experimental/7-auto-rotate/bonus-marking-grouping",
+      "reason": "AutoRotate matchTemplate scores below threshold under OpenCV 4.11 (all 3 sheets undetected); conditional-sets AutoRotate path still passes"
+    }
+  ],
+  "gate": "ts/fixtures/sample_cases.json",
+  "experimental": [
+    {
+      "name": "2-omr-marker",
+      "sampleDir": "2-omr-marker",
+      "expect": "run"
+    },
+    {
+      "name": "experimental/1-timelines-and-dots/four-dots",
+      "sampleDir": "experimental/1-timelines-and-dots/four-dots",
+      "expect": "run"
+    },
+    {
+      "name": "experimental/1-timelines-and-dots/two-lines",
+      "sampleDir": "experimental/1-timelines-and-dots/two-lines",
+      "expect": "run"
+    },
+    {
+      "name": "experimental/2-template-shifts/alignment",
+      "sampleDir": "experimental/2-template-shifts/alignment",
+      "expect": "run"
+    },
+    {
+      "name": "experimental/2-template-shifts/colored-thick-sheet",
+      "sampleDir": "experimental/2-template-shifts/colored-thick-sheet",
+      "expect": "run"
+    },
+    {
+      "name": "experimental/3-feature-based-alignment",
+      "sampleDir": "experimental/3-feature-based-alignment",
+      "expect": "run"
+    },
+    {
+      "name": "experimental/7-auto-rotate/conditional-sets",
+      "sampleDir": "experimental/7-auto-rotate/conditional-sets",
+      "expect": "run"
+    },
+    {
+      "name": "experimental/8-sorting/alphabetical",
+      "sampleDir": "experimental/8-sorting/alphabetical",
+      "expect": "run"
+    }
+  ]
+}

@@ -117,7 +117,9 @@ class ScreeninfoScreenHost:
 
         try:
             monitor = get_monitors()[0]
-        except ScreenInfoError, IndexError:
+        except ScreenInfoError:
+            return (1000, 1000)
+        except IndexError:
             return (1000, 1000)
         return (int(monitor.width), int(monitor.height))
 
