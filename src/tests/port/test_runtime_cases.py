@@ -43,6 +43,31 @@ def _fsum_cases(rng: random.Random) -> list[dict[str, object]]:
     return [{**case, "expected": math.fsum(case["values"])} for case in cases]
 
 
+# The builtin sum() of float marks (production scoring, question_scoring.sheet_total). CPython 3.12+
+# compensates float sums, so plain addition gives 0.9999999999999999 for ten 0.1s. Finite values only:
+# JSON cannot carry inf or nan.
+SUM_EDGES = [
+    [],
+    [0.1] * 10,
+    [1e16, 1.0, -1e16],
+    [1e100, 1.0, -1e100],
+    [3.0, 1e-16, 1e-16, 1e-16],
+    [-0.6666666666666666, 2.0, -0.6666666666666666, 0.1, 0.2],
+]
+MARK_VALUES = [2.0, -2.0 / 3, 0.1, -0.1, 0.25, 0.0, 1.5, -0.3]
+
+
+def _sum_cases(rng: random.Random) -> list[dict[str, object]]:
+    values_list = [*SUM_EDGES]
+    values_list.extend(
+        [rng.choice(MARK_VALUES) for _ in range(rng.randint(0, 30))] for _ in range(300)
+    )
+    return [
+        {"op": "sum", "values": values, "expected": sum(values)}
+        for values in values_list
+    ]
+
+
 def _fmean_cases(rng: random.Random) -> list[dict[str, object]]:
     cases = []
     for _ in range(200):
@@ -203,6 +228,7 @@ def build_cases() -> list[dict[str, object]]:
     rng = random.Random(SEED)  # noqa: S311
     return [
         *_fsum_cases(rng),
+        *_sum_cases(rng),
         *_fmean_cases(rng),
         *_floor_div_cases(rng),
         *_range_cases(),

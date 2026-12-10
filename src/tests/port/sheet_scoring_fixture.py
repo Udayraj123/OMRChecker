@@ -68,11 +68,36 @@ def production_sheet_score(
     section_questions: list[list[str]],
     schemes: dict[str, dict],
 ) -> float:
+    """sheet_score (sum of the per-question deltas, as sheet_total)."""
+    return sum(
+        production_deltas(
+            questions, answers, marked, empty, keys, section_questions, schemes
+        )
+    )
+
+
+def csv_running_score(deltas: list[float]) -> float:
+    """The Results CSV score: evaluation_meta adds each delta to a running score."""
+    score = 0.0
+    for delta in deltas:
+        score += delta
+    return score
+
+
+def production_deltas(
+    questions: list[str],
+    answers: list[str],
+    marked: list[str],
+    empty: str,
+    keys: list[str],
+    section_questions: list[list[str]],
+    schemes: dict[str, dict],
+) -> list[float]:
     built = []
     for key in keys:
         section_scheme = schemes[key]
         built.append(SectionMarkingScheme(key, section_scheme, "set", empty))
-    score = 0.0
+    deltas: list[float] = []
     for index, question in enumerate(questions):
         section = 0
         for candidate in range(1, len(section_questions)):
@@ -81,8 +106,8 @@ def production_sheet_score(
                 break
         matcher = AnswerMatcher(answers[index], built[section])
         _verdict, delta, _current, _updated = matcher.get_verdict_marking(marked[index])
-        score += delta
-    return score
+        deltas.append(delta)
+    return deltas
 
 
 def write_fixture() -> None:
@@ -118,8 +143,12 @@ def write_fixture() -> None:
             expected = production_sheet_score(
                 questions, answers, marked, "", keys, section_questions, schemes
             )
-            if row["file_id"] == REAL_SHEET_ID and expected != REAL_SHEET_SCORE:
-                msg = f"production composition {expected!r} != Python Results {REAL_SHEET_SCORE!r}"
+            deltas = production_deltas(
+                questions, answers, marked, "", keys, section_questions, schemes
+            )
+            csv_score = csv_running_score(deltas)
+            if row["file_id"] == REAL_SHEET_ID and csv_score != REAL_SHEET_SCORE:
+                msg = f"production composition {csv_score!r} != Python Results {REAL_SHEET_SCORE!r}"
                 raise AssertionError(msg)
             lines.append(
                 json.dumps(
@@ -186,7 +215,7 @@ def production_mixed_score(items: list[object], marked: list[str]) -> float:
     built = [
         SectionMarkingScheme(key, MIXED_SCHEMES[key], "set", "") for key in MIXED_KEYS
     ]
-    score = 0.0
+    deltas: list[float] = []
     for index, question in enumerate(MIXED_QUESTIONS):
         section = 0
         for candidate in range(1, len(MIXED_SECTIONS)):
@@ -195,8 +224,8 @@ def production_mixed_score(items: list[object], marked: list[str]) -> float:
                 break
         matcher = AnswerMatcher(items[index], built[section])
         _verdict, delta, _current, _updated = matcher.get_verdict_marking(marked[index])
-        score += delta
-    return score
+        deltas.append(delta)
+    return sum(deltas)
 
 
 def mixed_sheet_records() -> list[str]:

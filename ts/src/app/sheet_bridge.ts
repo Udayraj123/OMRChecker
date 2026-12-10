@@ -9,12 +9,13 @@
 import type { Thresholding } from "../algorithm/template/detection/bubbles_threshold/bubble_stage.js";
 import type { Mat, OpenCv } from "../runtime/cv2_shim.js";
 import {
+  answer_delta,
   expand_fields,
   parse_mark,
+  section_index_for,
   sheet_explanation,
-  sheet_score,
 } from "../algorithm/evaluation/sheet_scoring.gen.js";
-import { float_repr } from "../runtime/py_runtime.js";
+import { float_repr, require_index } from "../runtime/py_runtime.js";
 import { greyPngWarning } from "../runtime/grey_read_warning.js";
 import { readAnswerKeyCsv as parseAnswerKeyCsv } from "../runtime/pandas_csv_shim.js";
 import type { FolderSink, FolderSource } from "./folder_source.js";
@@ -164,6 +165,16 @@ function isPair(value: unknown): value is [string, string | number] {
   );
 }
 
+// Python: evaluation_meta adds each delta to a running score, and that is the Results CSV value.
+// sum() differs from it in the last bit for some sheets, so the running total is kept here.
+function csvScore(deltas: number[]): number {
+  let score = 0;
+  for (const delta of deltas) {
+    score += delta;
+  }
+  return score;
+}
+
 // Python: EvaluationConfigForSet and get_sheet_score for the port's subset: a local key with standard,
 // multiple-correct or weighted answers, default and section marks. Refused, not scored as if absent:
 // conditional sets, csv and image keys, and streak marking.
@@ -275,17 +286,16 @@ export function scorerFrom(
       }
       return value;
     });
-    const score = float_repr(
-      sheet_score(
-        questions,
-        items.allowed,
-        items.weights,
-        marked,
+    const deltas = questions.map((question, index) =>
+      answer_delta(
+        require_index(items.allowed, index),
+        require_index(items.weights, index),
+        require_index(marked, index),
         emptyValue,
-        sectionQuestions,
-        sectionMarks,
+        require_index(sectionMarks, section_index_for(question, sectionQuestions)),
       ),
     );
+    const score = float_repr(csvScore(deltas));
     const explanationRows = exportExplanation
       ? sheet_explanation(
           questions,

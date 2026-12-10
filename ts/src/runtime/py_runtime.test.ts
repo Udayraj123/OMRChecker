@@ -25,6 +25,7 @@ import {
   slice,
   sorted,
   statistics,
+  sum,
   zip,
 } from "./py_runtime.js";
 import { tsRoot } from "../testing/paths.js";
@@ -68,6 +69,8 @@ function evaluate(testCase: RuntimeCase): unknown {
   switch (testCase.op) {
     case "fsum":
       return fsum(testCase.values ?? []);
+    case "sum":
+      return sum(testCase.values ?? []);
     case "fmean":
       return statistics.fmean(testCase.values ?? []);
     case "floorDiv":
@@ -136,6 +139,12 @@ void test("py_runtime matches CPython for every fixture case", () => {
   assert.deepEqual(mismatches.slice(0, 20), [], `${mismatches.length} mismatches`);
 });
 
+void test("sum of floats is compensated like CPython 3.12+ (ten 0.1s give 1.0)", () => {
+  assert.equal(sum(Array.from({ length: 10 }, () => 0.1)), 1);
+  assert.equal(sum([1e16, 1, -1e16]), 1);
+  assert.equal(sum([]), 0);
+});
+
 void test("string slices stay strings and clamp like Python", () => {
   assert.equal(slice("abc", 1, 2), "b");
   assert.equal(slice("abc", 3, 4), "");
@@ -182,7 +191,7 @@ void test("float_repr matches Python repr(float) for scores", () => {
 });
 
 void test("round(x, digits) matches CPython, including exact ties going to the even digit", () => {
-  // CPython 3.11 values: round(0.125, 2) == 0.12 (tie, even), round(0.375, 2) == 0.38 (tie, even).
+  // CPython 3.14 values: round(0.125, 2) == 0.12 (tie, even), round(0.375, 2) == 0.38 (tie, even).
   assert.equal(round(0.125, 2), 0.12);
   assert.equal(round(0.375, 2), 0.38);
   assert.equal(round(-0.125, 2), -0.12);

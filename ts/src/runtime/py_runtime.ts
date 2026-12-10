@@ -21,13 +21,23 @@ export function len<T>(items: Sequence<T> | string): number {
   return items.length;
 }
 
-// Python sum() for floats: plain left-to-right addition (CPython 3.11 behaviour).
+// Python sum() of floats (CPython 3.12+): Neumaier compensated addition, final compensation added last.
+// Production marks are always floats (parse_float_or_fraction), so int-after-float steps do not arise.
 export function sum(items: Sequence<number>): number {
   let total = 0;
+  let compensation = 0;
   for (const item of items) {
-    total += item;
+    const next = total + item;
+    if (Math.abs(total) >= Math.abs(item)) {
+      compensation += total - next + item;
+    } else {
+      compensation += item - next + total;
+    }
+    total = next;
   }
-  return total;
+  return compensation !== 0 && Number.isFinite(compensation)
+    ? total + compensation
+    : total;
 }
 
 // Python's iter() of a list is the list itself; for-loops over sequences need no cursor.
@@ -413,7 +423,7 @@ export const dict = {
   },
 };
 
-// Exact integer helpers for statistics.pstdev (CPython 3.11 Lib/statistics.py).
+// Exact integer helpers for statistics.pstdev (CPython 3.14 Lib/statistics.py).
 function bitLength(value: bigint): number {
   return value === 0n ? 0 : value.toString(2).length;
 }
