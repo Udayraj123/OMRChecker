@@ -71,6 +71,13 @@ jobs:
       - name: Creating .github-pytest and coverage folders
         run: mkdir -p ./.github-pytest/coverage
 
+      # Port fixtures are git-ignored; the TS gates and several Python port tests read them.
+      - name: Generate TS port fixtures from Python
+        run: uv run python -m src.tests.port.regenerate_fixtures
+        env:
+          OMR_CHECKER_CONTAINER: true
+          TZ: Asia/Kolkata
+
       - name: Run pytest
         run: |
           set -o pipefail
