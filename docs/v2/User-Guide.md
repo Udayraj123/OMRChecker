@@ -124,4 +124,4 @@ More: [Try it online](Try-it-online.md).
 
 ## Optional ML prototype
 
-`src/ml/` holds a geometry-corrector experiment. It is **not** wired into the pipeline. See the Session log in `AGENTS.md` before considering it.
+`src/ml/` holds a geometry-corrector experiment. It is **not** wired into the pipeline and is not a supported feature yet.

@@ -76,7 +76,7 @@
 
 - **easyocr** (optional):
   - Text recognition in OMR fields (e.g., question text, metadata)
-  - Installed via `pip install OMRChecker[easyocr]`
+  - Installed via `uv sync --extra easyocr`
   - Used in src/algorithm/template/detection/ocr/
   - See **External Dependencies & Integrations**.
 

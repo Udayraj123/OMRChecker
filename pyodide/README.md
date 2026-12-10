@@ -13,7 +13,7 @@ worker debugging.
 
 ## Requirements
 
-- Node 18+
+- Node 20+ (the CI workflows use Node 20)
 - Network on first run (Pyodide wheels from jsDelivr unless you mirror them;
   core runtime is served same-origin from `runtime/`)
 
