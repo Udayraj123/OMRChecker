@@ -149,7 +149,7 @@ Restart the demo with `./scripts/run_template_editor.sh` (or `--background`). Se
 ### 1. Install uv
 
 ![uv 0.7.8+](https://img.shields.io/badge/uv-0.7.8+-blue.svg)
-![python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)
+![python 3.14+](https://img.shields.io/badge/python-3.14+-blue.svg)
 
 To check if [uv](https://docs.astral.sh/uv) and its python environment is ready:
 
@@ -160,7 +160,7 @@ uv run python3 --version
 
 ```
 uv 0.7.8 (0ddcc1905 2025-05-23)
-Python 3.11.11
+Python 3.14.6
 ```
 
 <details>

@@ -82,7 +82,7 @@ REGISTERED_CALLS: dict[str, str] = {
     "int": "py_runtime.int (truncates toward zero; digit strings parse as decimal)",
     "statistics.fmean": "py_runtime.statistics.fmean",
     "round": "py_runtime.round (CPython half-to-even)",
-    "statistics.pstdev": "py_runtime.statistics.pstdev (exact rational, CPython 3.11)",
+    "statistics.pstdev": "py_runtime.statistics.pstdev (exact rational, CPython 3.14)",
     "src.utils.checked_access.require_key": "py_runtime.require_key (KeyError when missing)",
     "src.utils.checked_access.require_index": "py_runtime.require_index (IndexError, negative counts from end)",
     "src.utils.checked_access.contains": "py_runtime.contains",

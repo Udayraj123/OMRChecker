@@ -4,7 +4,7 @@
 
 ### Setup & Installation
 - **Install dependencies**: `uv sync` (installs with uv package manager)
-  - Requires uv 0.7.8+ and Python 3.11+
+  - Requires uv 0.7.8+ and Python 3.14+
   - See **Getting started**.
 
 ### Running OMRChecker
@@ -181,7 +181,7 @@ See **Entry Point & Configuration**.
 ### Code Formatting (Black/Ruff)
 - **Line length**: 88 characters
 - **Indentation**: 4 spaces
-- **Target Python**: 3.11+
+- **Target Python**: 3.14+
 - All code must pass `ruff check .` and `ruff format .`
 - See **Code Style**.
 
@@ -253,8 +253,8 @@ See **Entry Point & Configuration**.
 ## Version & Dependency Management
 
 ### Python Version
-- Minimum: 3.11
-- Tested: 3.11 (see .github/workflows/test.yml matrix)
+- Minimum: 3.14
+- Tested: 3.14 (see .github/workflows/test.yml matrix)
 - Use `uv` to manage virtual environment and lockfiles
 - See **Getting started**.
 
