@@ -1,0 +1,39 @@
+{
+  "name": "CropOnMarkers",
+  "options": {
+    "type": "TWO_LINES_HORIZONTAL",
+    "defaultSelector": "OUTER_CORNERS",
+    "topLine": {
+      "origin": [
+        40,
+        40
+      ],
+      "dimensions": [
+        720,
+        20
+      ],
+      "margins": {
+        "top": 10,
+        "right": 15,
+        "bottom": 10,
+        "left": 15
+      }
+    },
+    "bottomLine": {
+      "origin": [
+        40,
+        1100
+      ],
+      "dimensions": [
+        720,
+        20
+      ],
+      "margins": {
+        "top": 10,
+        "right": 15,
+        "bottom": 10,
+        "left": 15
+      }
+    }
+  }
+}

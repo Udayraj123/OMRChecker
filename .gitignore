@@ -1,14 +1,56 @@
-# Any directory starting with a dot
 **/\.*/
-# Except .github
-!.github/
-
-# Everything in inputs/ and outputs/
-inputs/*
-outputs/*
-
-# Misc
+# Any directory starting with a dot
+.coverage
+.coverage.*
+htmlcov/
+!.devcontainer/
+**/dist/
+!docs/overrides/.icons
+docs/site
 **/.DS_Store
-**/__pycache__
-venv/
+# Everything in inputs/ and outputs/
+# Exceptions for dot directories -
+# Frontend (Node.js)
+!.github/
+**/__ignore__
+inputs/*
+# Misc
+# mkdocs generated site
+**/node_modules/
 OMRChecker.wiki/
+outputs/*
+**/__pycache__
+# pytest
+.pytest_cache
+pytestdebug.log
+# ruff
+.ruff_cache
+site/
+.venv/
+venv/
+**/.vite/
+!.vscode/
+# Trained weights (prefer outputs/; ignore if dropped elsewhere)
+*.pt
+*.pth
+
+# Generated TS fixtures come from Python (src/tests/port/regenerate_fixtures.py, listed in
+# ts/fixtures/generated.json). npm test makes them when missing, so they stay out of git.
+ts/fixtures/.source_fingerprint
+ts/fixtures/*.jsonl
+ts/fixtures/*.jsonl.gz
+ts/fixtures/images/
+ts/fixtures/sample1_chain.json
+ts/fixtures/two_lines.json
+ts/fixtures/crop_page_error.json
+ts/fixtures/template_schema_cases.json
+ts/fixtures/pstdev_cases.json
+ts/fixtures/contrast_stretch_cases.json
+ts/fixtures/crop_page_options_cases.json
+ts/fixtures/custom_markers_cases.json
+ts/fixtures/pandas_csv_cases.json
+ts/fixtures/bgr_colour_cases.json
+ts/fixtures/threshold_plot_cases.json
+ts/fixtures/oracle/explanations/
+ts/demo/assets/
+ts/demo/dist/

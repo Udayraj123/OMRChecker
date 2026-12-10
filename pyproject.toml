@@ -1,18 +1,61 @@
-[tool.black]
-exclude = '''
-(
-  /(
-      \.eggs         # exclude a few common directories in the
-    | \.git          # root of the project
-    | \.venv
-    | _build
-    | build
-    | dist
-  )/
-  | foo.py           # also separately exclude a file named foo.py in
-                     # the root of the project
-)
-'''
-include = '\.pyi?$'
-line-length = 88
-target-version = ['py37']
+[project]
+name = "OMRChecker"
+version = "1.0.0"
+description = "Evaluate OMR sheets fast and accurately using a scanner 🖨 or your phone 🤳."
+
+authors = [
+    { name = "Udayraj123", email = "16881051+Udayraj123@users.noreply.github.com" },
+]
+maintainers = [
+    { name = "Udayraj123", email = "16881051+Udayraj123@users.noreply.github.com" },
+]
+
+readme = "README.md"
+license = { file = "LICENSE" }
+
+requires-python = ">=3.14"
+dependencies = [
+    "deepmerge==4.0.1",
+    "dotmap==1.3.30",
+    "fastapi==0.165.2",
+    "jsonschema==4.26.0",
+    "matplotlib==3.11.2",
+    "mike==2.2.0",
+    "numpy==2.5.5",
+    "opencv-contrib-python==5.1.0.95",
+    "opencv-python==5.1.0.95",
+    "pandas==3.1.2",
+    "Pillow==13.0.0",
+    "PyMuPDF==2.2",
+    "pyzbar==0.1.9",
+    "python-multipart==0.0.34",
+    "rich==15.0.0",
+    "scipy==1.18.1",
+    "screeninfo==0.8.1",
+    "shapely==2.2.0",
+    "uvicorn==0.56.0",
+]
+
+# https://docs.astral.sh/uv/concepts/projects/dependencies/#optional-dependencies
+[project.optional-dependencies]
+easyocr = ["easyocr==1.7.2"]
+
+[tool.uv]
+# easyocr asks for opencv-python-headless, which overwrites the contrib build's cv2 package.
+override-dependencies = ["opencv-python-headless; sys_platform == 'never'"]
+
+[dependency-groups]
+dev = [
+    "coverage==7.18.0",
+    "freezegun==1.5.5",
+    "httpx==0.29.0",
+    "mkdocs-material==9.8.2",
+    "pre-commit==4.7.0",
+    "pyright==1.1.414",
+    "pytest-cov==7.1.0",
+    "pytest-mock==3.17.0",
+    "pytest-randomly==5.1.0",
+    "pytest==9.2.0",
+    "syrupy==7.0.4",
+    "ruff==0.17.6",
+]

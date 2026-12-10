@@ -1,0 +1,55 @@
+{
+  "calls": [
+    "Mat",
+    "matFromArray",
+    "MatVector",
+    "Size",
+    "Point",
+    "Scalar",
+    "threshold",
+    "adaptiveThreshold",
+    "mean",
+    "meanStdDev",
+    "cvtColor",
+    "GaussianBlur",
+    "medianBlur",
+    "Canny",
+    "findContours",
+    "contourArea",
+    "convexHull",
+    "boundingRect",
+    "minAreaRect",
+    "getStructuringElement",
+    "morphologyEx",
+    "erode",
+    "dilate",
+    "resize",
+    "copyMakeBorder",
+    "warpPerspective",
+    "warpAffine",
+    "getPerspectiveTransform",
+    "perspectiveTransform",
+    "findHomography",
+    "matchTemplate",
+    "normalize",
+    "calcHist",
+    "convertScaleAbs",
+    "addWeighted",
+    "LUT",
+    "rotate",
+    "remap",
+    "BFMatcher",
+    "drawMatches"
+  ],
+  "notes": {
+    "BFMatcher": "descriptor matching for SIFT alignment",
+    "drawMatches": "debug visual only; port can skip",
+    "matchTemplate": "template matching in alignment"
+  },
+  "optional": {
+    "getTextSize": "debug visual only; not a port blocker"
+  },
+  "skipped": {
+    "SIFT_create": "not in @techstark/opencv-js 5.0.0-release.1; FeatureBasedAlignment is out of port scope. ORB/BFMatcher would change alignment output, so no substitution. Revisit when a custom build includes SIFT."
+  }
+}

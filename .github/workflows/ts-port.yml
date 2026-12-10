@@ -1,0 +1,73 @@
+name: TypeScript port
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "ts/**"
+      - "src/**"
+      - "samples/**"
+      - ".github/workflows/ts-port.yml"
+      - ".github/actions/setup-python-with-uv/**"
+      - "pyproject.toml"
+      - "uv.lock"
+  pull_request:
+    branches: [master]
+    paths:
+      - "ts/**"
+      - "src/**"
+      - "samples/**"
+      - ".github/workflows/ts-port.yml"
+      - ".github/actions/setup-python-with-uv/**"
+      - "pyproject.toml"
+      - "uv.lock"
+
+jobs:
+  ts-port:
+    name: "TypeScript port: tests, generator freshness, lint, demo"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The fixture guard (ts/scripts/ensure_fixtures.mjs) runs Python through uv when fixtures are stale.
+      - name: Setup Python with uv
+        uses: ./.github/actions/setup-python-with-uv
+        with:
+          python-version: "3.14"
+          include-optional-dependencies: "true"
+
+      - name: Install native zbar for the QR code sample
+        run: sudo apt-get install -y libzbar0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: ts/package-lock.json
+
+      - name: Install TypeScript dependencies
+        run: npm ci
+        working-directory: ts
+
+      - name: Check the port preflight
+        run: npm run port:preflight
+        working-directory: ts
+
+      - name: Check generated TypeScript is up to date
+        run: npm run check:generated
+        working-directory: ts
+
+      - name: Run TypeScript tests
+        run: npm test
+        working-directory: ts
+
+      - name: Lint and format the TypeScript
+        run: npx eslint src demo scripts && npx prettier --check src demo scripts
+        working-directory: ts
+
+      - name: Type-check and build the browser demo
+        run: npm run demo:typecheck && npm run demo:build
+        working-directory: ts

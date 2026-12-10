@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <title>OMRChecker v2 in the browser</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 920px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+      td,
+      th {
+        border: 1px solid #ccc;
+        padding: 2px 10px;
+        font-size: 13px;
+        text-align: left;
+      }
+      .ok {
+        color: #0a7a3d;
+      }
+      .bad {
+        color: #b00020;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>OMRChecker v2 in your browser</h1>
+    <p>
+      The page crop, marker alignment, bubble reading and CSV assembly run in
+      TypeScript, inside this page. Sheets are read locally; nothing is uploaded. Sample
+      1 uses marker alignment; the other samples run the template-driven chain (optional
+      CropPage, then bubble reading) and are compared with their Python CSV.
+    </p>
+    <p>
+      Sample:
+      <select id="sample" disabled></select>
+      <button id="run-sample" disabled>Run on the sample image</button>
+      or upload a sheet for the selected template:
+      <input id="file" type="file" accept="image/*" disabled />
+    </p>
+    <p id="status">Starting...</p>
+    <div id="result"></div>
+    <canvas id="threshold-chart" height="260" style="margin-top: 1rem"></canvas>
+    <script type="module" src="dist/main.js"></script>
+  </body>
+</html>

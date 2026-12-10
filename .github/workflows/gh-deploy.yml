@@ -1,0 +1,76 @@
+name: Docs
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "docs/**/*.*"
+      - "mkdocs.yml"
+      - "README.md"
+      - "LICENSE"
+      - ".github/workflows/gh-deploy.yml"
+  pull_request:
+    paths:
+      - "docs/**/*.*"
+      - "mkdocs.yml"
+      - "README.md"
+      - "LICENSE"
+      - ".github/workflows/gh-deploy.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python with uv
+        uses: ./.github/actions/setup-python-with-uv
+        with:
+          python-version: "3.14"
+
+      - name: Strict docs build
+        run: uv run mkdocs build --strict
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git Credentials
+        uses: ./.github/actions/setup-git-config
+        with:
+          name: github-actions[bot]
+          email: 41898282+github-actions[bot]@users.noreply.github.com
+
+      - name: Setup Python with uv
+        uses: ./.github/actions/setup-python-with-uv
+        with:
+          python-version: "3.14"
+
+      - name: Generate cache id
+        run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
+
+      - name: Save cache
+        uses: actions/cache@v4
+        with:
+          key: mkdocs-material-${{ env.cache_id }}
+          path: .cache
+          restore-keys: mkdocs-material-
+
+      - name: Deploy versioned docs with mike
+        run: |
+          set -euo pipefail
+          VERSION="$(uv run python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          # mike needs the existing gh-pages history when the branch already exists
+          git fetch origin gh-pages --depth=1 || true
+          uv run mike deploy --push --update-aliases "$VERSION" latest
+          uv run mike set-default --push latest

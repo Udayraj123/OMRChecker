@@ -1,181 +1,123 @@
-"""
+# Copyright (c) 2024-present Udayraj Deshmukh and other contributors
+# SPDX-License-Identifier: MIT
 
- OMRChecker
+from pathlib import Path, PurePosixPath
+from typing import TYPE_CHECKING
 
- Author: Udayraj Deshmukh
- Github: https://github.com/Udayraj123
-
-"""
-import os
-from csv import QUOTE_NONNUMERIC
-from pathlib import Path
-from time import time
-
-import cv2
-import pandas as pd
-from rich.table import Table
-
-from src.constants.common import (
-    CONFIG_FILENAME,
-    ERROR_CODES,
-    EVALUATION_FILENAME,
-    TEMPLATE_FILENAME,
+from src.algorithm.evaluation.evaluation_config import EvaluationConfig
+from src.algorithm.template.template import Template
+from src.core.directory_runner import (
+    append_row,
+    export_sheet_artifacts,
+    get_parallel_worker_count,
+    process_directory_files,
+    process_in_input_order,
+    record_sheet_row,
+    run_planned_directory,
+    write_directory_share_gif,
 )
-from src.defaults import CONFIG_DEFAULTS
-from src.evaluation import EvaluationConfig, evaluate_concatenated_response
-from src.logger import console, logger
-from src.template import Template
-from src.utils.file import Paths, setup_dirs_for_paths, setup_outputs_for_template
-from src.utils.image import ImageUtils
-from src.utils.interaction import InteractionUtils, Stats
-from src.utils.parsing import get_concatenated_response, open_config_with_defaults
+from src.core.estimate_run import estimate_run
+from src.core.process_sheet import process_sheet_with_template
+from src.core.run_reporting import (
+    print_config_summary,
+    print_run_estimate,
+    print_visuals_tip,
+)
+from src.core.template_preview import draw_template_preview
+from src.schemas.defaults import CONFIG_DEFAULTS
+from src.utils import constants
+from src.utils.folder_plan import omr_file_names
+from src.utils.interaction import InteractionUtils
+from src.utils.logger import logger
+from src.utils.parsing import open_config_with_defaults
+from src.utils.runtime_profile import require_capability
 
-# Load processors
-STATS = Stats()
+if TYPE_CHECKING:
+    from dotmap import DotMap
+
+# Re-export sheet-loop helpers for callers that historically imported from entry.
+__all__ = [
+    "append_row",
+    "collect_excluded_sheet_paths",
+    "collect_omr_files",
+    "entry_point",
+    "export_sheet_artifacts",
+    "get_parallel_worker_count",
+    "process_directory_files",
+    "process_directory_wise",
+    "process_in_input_order",
+    "process_sheet_with_template",
+    "record_sheet_row",
+    "run_planned_directory",
+    "write_directory_share_gif",
+]
 
 
-def entry_point(input_dir, args):
-    if not os.path.exists(input_dir):
-        raise Exception(f"Given input directory does not exist: '{input_dir}'")
+def entry_point(input_dir: Path, args: dict) -> None:
+    if not input_dir.exists():
+        msg = f"Given input directory does not exist: '{input_dir}'"
+        raise FileNotFoundError(msg)
     curr_dir = input_dir
-    return process_dir(input_dir, curr_dir, args)
+    return process_directory_wise(input_dir, curr_dir, args)
 
 
-def print_config_summary(
-    curr_dir,
-    omr_files,
-    template,
-    tuning_config,
-    local_config_path,
-    evaluation_config,
-    args,
-):
-    logger.info("")
-    table = Table(title="Current Configurations", show_header=False, show_lines=False)
-    table.add_column("Key", style="cyan", no_wrap=True)
-    table.add_column("Value", style="magenta")
-    table.add_row("Directory Path", f"{curr_dir}")
-    table.add_row("Count of Images", f"{len(omr_files)}")
-    table.add_row("Set Layout Mode ", "ON" if args["setLayout"] else "OFF")
-    pre_processor_names = [pp.__class__.__name__ for pp in template.pre_processors]
-    table.add_row(
-        "Markers Detection",
-        "ON" if "CropOnMarkers" in pre_processor_names else "OFF",
-    )
-    table.add_row("Auto Alignment", f"{tuning_config.alignment_params.auto_align}")
-    table.add_row("Detected Template Path", f"{template}")
-    if local_config_path:
-        table.add_row("Detected Local Config", f"{local_config_path}")
-    if evaluation_config:
-        table.add_row("Detected Evaluation Config", f"{evaluation_config}")
-
-    table.add_row(
-        "Detected pre-processors",
-        ", ".join(pre_processor_names),
-    )
-    console.print(table, justify="center")
-
-
-def process_dir(
-    root_dir,
-    curr_dir,
-    args,
-    template=None,
-    tuning_config=CONFIG_DEFAULTS,
-    evaluation_config=None,
-):
+# Recursive function to process directory-wise files
+def process_directory_wise(  # noqa: PLR0913
+    root_dir: Path,
+    curr_dir: Path,
+    args: dict,
+    template: Template | None = None,
+    # TODO: a custom class for tuning_config
+    tuning_config: DotMap = CONFIG_DEFAULTS,
+    evaluation_config: EvaluationConfig | None = None,
+) -> None:
     # Update local tuning_config (in current recursion stack)
-    local_config_path = curr_dir.joinpath(CONFIG_FILENAME)
-    if os.path.exists(local_config_path):
-        tuning_config = open_config_with_defaults(local_config_path)
+    local_config_path = curr_dir.joinpath(constants.CONFIG_FILENAME)
+    if local_config_path.exists():
+        tuning_config = open_config_with_defaults(local_config_path, args)
+        logger.set_log_levels(tuning_config.outputs.show_logs_by_type)
 
     # Update local template (in current recursion stack)
-    local_template_path = curr_dir.joinpath(TEMPLATE_FILENAME)
-    local_template_exists = os.path.exists(local_template_path)
-    if local_template_exists:
+    local_template_path = curr_dir.joinpath(constants.TEMPLATE_FILENAME)
+    if local_template_path.exists():
         template = Template(
             local_template_path,
+            # TODO: reduce coupling between config and template (or merge them)
             tuning_config,
         )
-    # Look for subdirectories for processing
     subdirs = [d for d in curr_dir.iterdir() if d.is_dir()]
+    omr_files = collect_omr_files(curr_dir)
 
-    output_dir = Path(args["output_dir"], curr_dir.relative_to(root_dir))
-    paths = Paths(output_dir)
+    local_evaluation_config = load_local_evaluation_config(
+        curr_dir, args, template, tuning_config, local_template_path
+    )
+    if local_evaluation_config is not None:
+        evaluation_config = local_evaluation_config
 
-    # look for images in current dir to process
-    exts = ("*.[pP][nN][gG]", "*.[jJ][pP][gG]", "*.[jJ][pP][eE][gG]", "*.[pP][dD][fF]")
-    omr_files = sorted([f for ext in exts for f in curr_dir.glob(ext)])
-
-    # Exclude images (take union over all pre_processors)
-    excluded_files = []
-    if template:
-        for pp in template.pre_processors:
-            excluded_files.extend(Path(p) for p in pp.exclude_files())
-
-    local_evaluation_path = curr_dir.joinpath(EVALUATION_FILENAME)
-    if not args["setLayout"] and os.path.exists(local_evaluation_path):
-        if not local_template_exists:
-            logger.warning(
-                f"Found an evaluation file without a parent template file: {local_evaluation_path}"
-            )
-        evaluation_config = EvaluationConfig(
-            curr_dir,
-            local_evaluation_path,
-            template,
-            tuning_config,
-        )
-
-        excluded_files.extend(
-            Path(exclude_file) for exclude_file in evaluation_config.get_exclude_files()
-        )
-
-    omr_files = [f for f in omr_files if f not in excluded_files]
+    excluded_files = collect_excluded_sheet_paths(template, evaluation_config)
+    omr_files = [f for f in omr_files if f.resolve() not in excluded_files]
 
     if omr_files:
-        if not template:
-            logger.error(
-                f"Found images, but no template in the directory tree \
-                of '{curr_dir}'. \nPlace {TEMPLATE_FILENAME} in the \
-                appropriate directory."
-            )
-            raise Exception(
-                f"No template file found in the directory tree of {curr_dir}"
-            )
-
-        setup_dirs_for_paths(paths)
-        outputs_namespace = setup_outputs_for_template(paths, template)
-
-        print_config_summary(
+        process_omr_files_in_directory(
+            root_dir,
             curr_dir,
             omr_files,
+            args,
             template,
             tuning_config,
-            local_config_path,
             evaluation_config,
-            args,
+            local_config_path,
         )
-        if args["setLayout"]:
-            show_template_layouts(omr_files, template, tuning_config, outputs_namespace)
-        else:
-            process_files(
-                omr_files,
-                template,
-                tuning_config,
-                evaluation_config,
-                outputs_namespace,
-            )
-
     elif not subdirs:
         # Each subdirectory should have images or should be non-leaf
         logger.info(
-            f"No valid images or sub-folders found in {curr_dir}.\
-            Empty directories not allowed."
+            f"No valid images or sub-folders found in '{curr_dir}'. Empty directories not allowed."
         )
+        return
 
     # recursively process sub-folders
     for d in subdirs:
-        process_dir(
+        process_directory_wise(
             root_dir,
             d,
             args,
@@ -185,233 +127,92 @@ def process_dir(
         )
 
 
-def show_template_layouts(omr_files, template, tuning_config, outputs_namespace):
-    for file_path in omr_files:
-        images = ImageUtils.load_omr_image(file_path, tuning_config)
-        for img_name, in_omr in images:
-            in_omr = template.image_instance_ops.apply_preprocessors(
-                str(file_path), in_omr, template
-            )
-            if in_omr is None:
-                new_file_path = outputs_namespace.paths.errors_dir.joinpath(img_name)
-                outputs_namespace.OUTPUT_SET.append(
-                    [img_name] + outputs_namespace.empty_resp
-                )
-                if check_and_move(ERROR_CODES.NO_MARKER_ERR, file_path, new_file_path):
-                    err_line = [
-                        img_name,
-                        file_path,
-                        new_file_path,
-                        "NA",
-                    ] + outputs_namespace.empty_resp
-                    pd.DataFrame(err_line, dtype=str).T.to_csv(
-                        outputs_namespace.files_obj["Errors"],
-                        mode="a",
-                        quoting=QUOTE_NONNUMERIC,
-                        header=False,
-                        index=False,
-                    )
-                continue
-            template_layout = template.image_instance_ops.draw_template_layout(
-                in_omr, template, shifted=False, border=2
-            )
-            InteractionUtils.show(
-                f"Template Layout: {img_name}",
-                template_layout,
-                1,
-                1,
-                config=tuning_config,
-            )
-
-
-def _process_single_image(
-    file_path,
-    img_name,
-    in_omr,
-    template,
-    tuning_config,
-    evaluation_config,
-    outputs_namespace,
-    files_counter,
-):
-    logger.info("")
-    logger.info(
-        f"({files_counter}) Opening image: \t'{img_name}'\tResolution: {in_omr.shape}"
-    )
-
-    template.image_instance_ops.reset_all_save_img()
-
-    template.image_instance_ops.append_save_img(1, in_omr)
-
-    in_omr = template.image_instance_ops.apply_preprocessors(img_name, in_omr, template)
-
-    if in_omr is None:
-        # Error OMR case
-        new_file_path = outputs_namespace.paths.errors_dir.joinpath(img_name)
-        outputs_namespace.OUTPUT_SET.append([img_name] + outputs_namespace.empty_resp)
-        if check_and_move(ERROR_CODES.NO_MARKER_ERR, file_path, new_file_path):
-            err_line = [
-                img_name,
-                file_path,
-                new_file_path,
-                "NA",
-            ] + outputs_namespace.empty_resp
-            pd.DataFrame(err_line, dtype=str).T.to_csv(
-                outputs_namespace.files_obj["Errors"],
-                mode="a",
-                quoting=QUOTE_NONNUMERIC,
-                header=False,
-                index=False,
-            )
-        return None
-
-    # uniquify
-    file_id = str(img_name)
-    save_dir = outputs_namespace.paths.save_marked_dir
-    (
-        response_dict,
-        final_marked,
-        multi_marked,
-        _,
-    ) = template.image_instance_ops.read_omr_response(
-        template, image=in_omr, name=file_id, save_dir=save_dir
-    )
-
-    # TODO: move inner try catch here
-    # concatenate roll nos, set unmarked responses, etc
-    omr_response = get_concatenated_response(response_dict, template)
-
-    if evaluation_config is None or not evaluation_config.get_should_explain_scoring():
-        logger.info(f"Read Response: \n{omr_response}")
-
-    score = 0
+def collect_excluded_sheet_paths(
+    template: Template | None, evaluation_config: EvaluationConfig | None
+) -> set[Path]:
+    excluded: set[Path] = set()
+    if template is not None:
+        excluded.update(Path(path).resolve() for path in template.get_exclude_files())
     if evaluation_config is not None:
-        score = evaluate_concatenated_response(
-            omr_response,
-            evaluation_config,
-            Path(img_name),
-            outputs_namespace.paths.evaluation_dir,
+        excluded.update(
+            Path(path).resolve() for path in evaluation_config.get_exclude_files()
         )
-        logger.info(
-            f"(/{files_counter}) Graded with score: {round(score, 2)}\t for file: '{file_id}'"
+    return excluded
+
+
+def collect_omr_files(curr_dir: Path) -> list[Path]:
+    file_names = [path.name for path in curr_dir.iterdir() if path.is_file()]
+    omr_files = [
+        curr_dir / name for name in omr_file_names(file_names, include_pdf=True)
+    ]
+    return [Path(PurePosixPath(omr_file).as_posix()) for omr_file in omr_files]
+
+
+def load_local_evaluation_config(
+    curr_dir: Path,
+    args: dict,
+    template: Template | None,
+    tuning_config: DotMap,
+    local_template_path: Path,
+) -> EvaluationConfig | None:
+    local_evaluation_path = curr_dir.joinpath(constants.EVALUATION_FILENAME)
+    # setLayout mode never evaluates
+    if args["setLayout"] or not local_evaluation_path.exists():
+        return None
+    if not local_template_path.exists():
+        logger.warning(
+            f"Found an evaluation file without a parent template file: {local_evaluation_path}"
         )
-    else:
-        logger.info(f"(/{files_counter}) Processed file: '{file_id}'")
+    return EvaluationConfig(curr_dir, local_evaluation_path, template, tuning_config)
 
-    if tuning_config.outputs.show_image_level >= 2:
-        InteractionUtils.show(
-            f"Final Marked Bubbles : '{file_id}'",
-            ImageUtils.resize_util_h(
-                final_marked, int(tuning_config.dimensions.display_height * 1.3)
-            ),
-            1,
-            1,
-            config=tuning_config,
+
+def process_omr_files_in_directory(  # noqa: PLR0913
+    root_dir: Path,
+    curr_dir: Path,
+    omr_files: list[Path],
+    args: dict,
+    template: Template | None,
+    tuning_config: DotMap,
+    evaluation_config: EvaluationConfig | None,
+    local_config_path: Path,
+) -> None:
+    if not template:
+        logger.error(
+            f"Found images, but no template in the directory tree \
+            of '{curr_dir}'. \nPlace {constants.TEMPLATE_FILENAME} in the \
+            appropriate directory."
         )
+        # TODO: restore support for --default-template flag
+        msg = f"No template file found in the directory tree of {curr_dir}"
+        raise FileNotFoundError(msg)
 
-    resp_array = []
-    for k in template.output_columns:
-        resp_array.append(omr_response[k])
-
-    outputs_namespace.OUTPUT_SET.append([img_name] + resp_array)
-
-    if multi_marked == 0 or not tuning_config.outputs.filter_out_multimarked_files:
-        STATS.files_not_moved += 1
-        new_file_path = save_dir.joinpath(file_id)
-        # Enter into Results sheet-
-        results_line = [img_name, file_path, new_file_path, score] + resp_array
-        # Write/Append to results_line file(opened in append mode)
-        pd.DataFrame(results_line, dtype=str).T.to_csv(
-            outputs_namespace.files_obj["Results"],
-            mode="a",
-            quoting=QUOTE_NONNUMERIC,
-            header=False,
-            index=False,
-        )
-    else:
-        # multi_marked file
-        logger.info(f"[{files_counter}] Found multi-marked file: '{file_id}'")
-        new_file_path = outputs_namespace.paths.multi_marked_dir.joinpath(img_name)
-        if check_and_move(ERROR_CODES.MULTI_BUBBLE_WARN, file_path, new_file_path):
-            mm_line = [img_name, file_path, new_file_path, "NA"] + resp_array
-            pd.DataFrame(mm_line, dtype=str).T.to_csv(
-                outputs_namespace.files_obj["MultiMarked"],
-                mode="a",
-                quoting=QUOTE_NONNUMERIC,
-                header=False,
-                index=False,
-            )
-
-    return multi_marked
-
-
-def process_files(
-    omr_files,
-    template,
-    tuning_config,
-    evaluation_config,
-    outputs_namespace,
-):
-    start_time = int(time())
-    files_counter = 0
-    STATS.files_not_moved = 0
-
-    # Collect names from non-PDF files to detect collisions
-    image_file_names = {f.name for f in omr_files if f.suffix.lower() != ".pdf"}
-
-    for file_path in omr_files:
-        images = ImageUtils.load_omr_image(file_path, tuning_config)
-        for img_name, in_omr in images:
-            if file_path.suffix.lower() == ".pdf" and img_name in image_file_names:
-                logger.warning(
-                    f"PDF page name '{img_name}' collides with an existing image file, output may be overwritten."
-                )
-            files_counter += 1
-            _process_single_image(
-                file_path,
-                img_name,
-                in_omr,
-                template,
-                tuning_config,
-                evaluation_config,
-                outputs_namespace,
-                files_counter,
-            )
-
-    print_stats(start_time, files_counter, tuning_config)
-
-
-def check_and_move(error_code, file_path, filepath2):
-    # TODO: fix file movement into error/multimarked/invalid etc again
-    STATS.files_not_moved += 1
-    return True
-
-
-def print_stats(start_time, files_counter, tuning_config):
-    time_checking = max(1, round(time() - start_time, 2))
-    log = logger.info
-    log("")
-    log(f"{'Total file(s) moved': <27}: {STATS.files_moved}")
-    log(f"{'Total file(s) not moved': <27}: {STATS.files_not_moved}")
-    log("--------------------------------")
-    log(
-        f"{'Total file(s) processed': <27}: {files_counter} ({'Sum Tallied!' if files_counter == (STATS.files_moved + STATS.files_not_moved) else 'Not Tallying!'})"
+    output_dir = Path(args["output_dir"], curr_dir.relative_to(root_dir))
+    # Reset all mutations to the template, and setup output directories
+    template.reset_and_setup_for_directory(output_dir)
+    print_config_summary(
+        curr_dir, omr_files, template, local_config_path, evaluation_config, args
     )
+    if args["setLayout"]:
+        require_capability("supports_set_layout_roi", feature="setLayout mode")
+        show_template_in_set_layout_mode(omr_files, template)
+        return
 
-    if tuning_config.outputs.show_image_level <= 0:
-        log(
-            f"\nFinished Checking {files_counter} file(s) in {round(time_checking, 1)} seconds i.e. ~{round(time_checking / 60, 1)} minute(s)."
-        )
-        log(
-            f"{'OMR Processing Rate': <27}: \t ~ {round(time_checking / files_counter, 2)} seconds/OMR"
-        )
-        log(
-            f"{'OMR Processing Speed': <27}: \t ~ {round((files_counter * 60) / time_checking, 2)} OMRs/minute"
-        )
-    else:
-        log(f"\n{'Total script time': <27}: {time_checking} seconds")
+    if tuning_config.outputs.show_run_estimate:
+        print_run_estimate(estimate_run(template, len(omr_files)))
+    run_planned_directory(
+        omr_files,
+        template,
+        tuning_config,
+        evaluation_config,
+        tuning_config.outputs.output_mode,
+    )
+    print_visuals_tip(tuning_config)
 
-    if tuning_config.outputs.show_image_level <= 1:
-        log(
-            "\nTip: To see some awesome visuals, open config.json and increase 'show_image_level'"
+
+def show_template_in_set_layout_mode(omr_files, template) -> None:
+    for file_path in omr_files:
+        # Size is template_dimensions
+        InteractionUtils.show_for_roi(
+            f"Template Layout: {file_path.name}",
+            draw_template_preview(template, file_path),
         )

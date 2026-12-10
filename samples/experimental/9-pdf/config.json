@@ -1,0 +1,11 @@
+{
+  "outputs": {
+    "show_image_level": 0,
+    "show_run_estimate": true,
+    "show_confidence_metrics": true
+  },
+  "pdf_params": {
+    "pdf_page": 1,
+    "pdf_dpi": "auto"
+  }
+}

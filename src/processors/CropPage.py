@@ -1,143 +1,253 @@
-"""
-https://www.pyimagesearch.com/2015/04/06/zero-parameter-automatic-canny-edge-detection-with-python-and-opencv/
-"""
+# Copyright (c) 2024-present Udayraj Deshmukh and other contributors
+# SPDX-License-Identifier: MIT
+
+from typing import TYPE_CHECKING, ClassVar, override
+
 import cv2
 import numpy as np
 
-from src.constants.image_processing import (
-    APPROX_POLY_EPSILON_FACTOR,
-    CANNY_PARAMS,
-    DEFAULT_CONTOUR_COLOR,
-    DEFAULT_CONTOUR_FILL_COLOR,
-    DEFAULT_CONTOUR_FILL_WIDTH,
-    DEFAULT_CONTOUR_LINE_WIDTH,
-    DEFAULT_GAUSSIAN_BLUR_KERNEL,
-    MAX_COSINE_THRESHOLD,
-    MIN_PAGE_AREA_THRESHOLD,
-    PAGE_THRESHOLD_PARAMS,
+from src.processors.constants import EDGE_TYPES_IN_ORDER, WarpMethod
+from src.processors.crop_page_options import (
+    closes_morph_kernel,
+    resolve_crop_page_options,
 )
-from src.logger import logger
-from src.processors.interfaces.ImagePreprocessor import ImagePreprocessor
+from src.processors.exceptions import SheetDetectionError
+from src.processors.internal.WarpOnPointsCommon import WarpOnPointsCommon
+from src.processors.page_sheet import (
+    PageCandidate,
+    default_page_sheet_rules,
+    select_page_candidate,
+)
+from src.utils.constants import CLR_WHITE, hsv_white_high, hsv_white_low
+from src.utils.corner_adapters import corners_from_lists
+from src.utils.debug_images import DebugLevel
+from src.utils.drawing import DrawingUtils
 from src.utils.image import ImageUtils
-from src.utils.interaction import InteractionUtils
+from src.utils.logger import logger
+from src.utils.math import MathUtils
+
+if TYPE_CHECKING:
+    from src.algorithm.template.layout.layout_geometry import CornerQuad
+
+"""
+ref: https://www.pyimagesearch.com/2015/04/06/zero-parameter-automatic-canny-edge-detection-with-python-and-opencv/
+"""
 
 
-def normalize(image):
-    return cv2.normalize(image, 0, 255, norm_type=cv2.NORM_MINMAX)
+def _quad_from_approx(approx: np.ndarray) -> CornerQuad | None:
+    corners = [[float(x), float(y)] for x, y in approx.reshape(-1, 2)]
+    if len(corners) != 4:
+        return None
+    return corners_from_lists(corners)
 
 
-def check_max_cosine(approx):
-    # assumes 4 pts present
-    max_cosine = 0
-    min_cosine = 1.5
-    for i in range(2, 5):
-        cosine = abs(angle(approx[i % 4], approx[i - 2], approx[i - 1]))
-        max_cosine = max(cosine, max_cosine)
-        min_cosine = min(cosine, min_cosine)
+class CropPage(WarpOnPointsCommon):
+    __is_internal_preprocessor__: ClassVar = False
 
-    if max_cosine >= MAX_COSINE_THRESHOLD:
-        logger.warning("Quadrilateral is not a rectangle.")
-        return False
-    return True
+    @override
+    def get_class_name(self) -> str:
+        return "CropPage"
 
+    @override
+    def validate_and_remap_options_schema(self, options):
+        tuning_options = options.get("tuningOptions", {})
+        resolved = resolve_crop_page_options(options)
 
-def validate_rect(approx):
-    return len(approx) == 4 and check_max_cosine(approx.reshape(4, 2))
+        return {
+            "morphKernel": resolved.morph_kernel,
+            "useColoredCanny": resolved.use_colored_canny,
+            "shouldFailIfPageNotFound": resolved.should_fail_if_page_not_found,
+            "enableCropping": True,
+            "tuningOptions": {
+                "warpMethod": tuning_options.get(
+                    "warpMethod", WarpMethod.PERSPECTIVE_TRANSFORM
+                ),
+            },
+        }
 
+    def __init__(
+        self, options, relative_dir, debug_images, default_processing_image_shape
+    ) -> None:
+        super().__init__(
+            options, relative_dir, debug_images, default_processing_image_shape
+        )
+        options = self.options
+        self.use_colored_canny = options["useColoredCanny"]
+        self.should_fail_if_page_not_found = options["shouldFailIfPageNotFound"]
 
-def angle(p_1, p_2, p_0):
-    dx1 = float(p_1[0] - p_0[0])
-    dy1 = float(p_1[1] - p_0[1])
-    dx2 = float(p_2[0] - p_0[0])
-    dy2 = float(p_2[1] - p_0[1])
-    return (dx1 * dx2 + dy1 * dy2) / np.sqrt(
-        (dx1 * dx1 + dy1 * dy1) * (dx2 * dx2 + dy2 * dy2) + 1e-10
-    )
-
-
-class CropPage(ImagePreprocessor):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        cropping_ops = self.options
-        self.morph_kernel = tuple(
-            int(x) for x in cropping_ops.get("morphKernel", [10, 10])
+        self.morph_kernel = cv2.getStructuringElement(
+            cv2.MORPH_RECT, tuple(options["morphKernel"])
         )
 
-    def apply_filter(self, image, file_path):
-        image = normalize(cv2.GaussianBlur(image, DEFAULT_GAUSSIAN_BLUR_KERNEL, 0))
-
-        # Resize should be done with another preprocessor is needed
-        sheet = self.find_page(image, file_path)
-        if len(sheet) == 0:
-            logger.error(
-                f"\tError: Paper boundary not found for: '{file_path}'\nHave you accidentally included CropPage preprocessor?"
+    @override
+    def apply_filter(self, image, colored_image, template, file_path):
+        try:
+            return super().apply_filter(image, colored_image, template, file_path)
+        except SheetDetectionError:
+            if self.should_fail_if_page_not_found:
+                raise
+            logger.warning(
+                f"CropPage: page boundary not found for '{file_path}'; "
+                "continuing without crop (shouldFailIfPageNotFound=false)."
             )
-            return None
+            return image, colored_image, template
 
-        logger.info(f"Found page corners: \t {sheet.tolist()}")
+    @override
+    def __str__(self) -> str:
+        return "CropPage"
 
-        # Warp layer 1
-        image = ImageUtils.four_point_transform(image, sheet)
+    @override
+    def prepare_image_before_extraction(self, image):
+        return ImageUtils.normalize(image)
 
-        # Return preprocessed image
-        return image
+    @override
+    def extract_control_destination_points(self, image, colored_image, file_path):
+        options = self.options
 
-    def find_page(self, image, file_path):
+        sheet, page_contour = self.find_page_contour_and_corners(
+            image, colored_image, file_path
+        )
+        (
+            ordered_page_corners,
+            edge_contours_map,
+        ) = ImageUtils.split_patch_contour_on_corners(sheet, page_contour)
+
+        logger.debug(f"Found page corners: \t {ordered_page_corners}")
+        (
+            destination_page_corners,
+            _,
+        ) = ImageUtils.get_cropped_warped_rectangle_points(ordered_page_corners)
+
+        if self.warp_method in {
+            WarpMethod.DOC_REFINE,
+            WarpMethod.PERSPECTIVE_TRANSFORM,
+        }:
+            return ordered_page_corners, destination_page_corners, edge_contours_map
+        # TODO: remove this if REMAP method is removed, see if homography REALLY needs page contour points
+        max_points_per_edge = options.get("maxPointsPerEdge", None)
+
+        control_points, destination_points = [], []
+        for edge_type in EDGE_TYPES_IN_ORDER:
+            destination_line = MathUtils.select_edge_from_rectangle(
+                destination_page_corners, edge_type
+            )
+            # Extrapolates the destination_line to get approximate destination points
+            (
+                edge_control_points,
+                edge_destination_points,
+            ) = ImageUtils.get_control_destination_points_from_contour(
+                edge_contours_map[edge_type], destination_line, max_points_per_edge
+            )
+            # Note: edge-wise duplicates would get added here
+            # TODO: see if we can avoid duplicates at source itself
+            control_points += edge_control_points
+            destination_points += edge_destination_points
+
+        return control_points, destination_points, edge_contours_map
+
+    def find_page_contour_and_corners(self, image, colored_image, file_path):
         config = self.tuning_config
 
-        image = normalize(image)
+        if self.use_colored_canny and not config.outputs.colored_outputs_enabled:
+            logger.warning(
+                "Cannot process colored image for CropPage. useColoredCanny is true but colored_outputs_enabled is false."
+            )
 
-        _ret, image = cv2.threshold(
-            image,
-            PAGE_THRESHOLD_PARAMS["threshold_value"],
-            PAGE_THRESHOLD_PARAMS["max_pixel_value"],
-            cv2.THRESH_TRUNC,
-        )
-        image = normalize(image)
+        _ret, image = cv2.threshold(image, 210, 255, cv2.THRESH_TRUNC)
+        image = ImageUtils.normalize(image)
 
-        kernel = cv2.getStructuringElement(cv2.MORPH_RECT, self.morph_kernel)
+        self.append_save_image("Truncate Threshold", [1, 4, 5, 6], image)
 
-        # Close the small holes, i.e. Complete the edges on canny image
-        closed = cv2.morphologyEx(image, cv2.MORPH_CLOSE, kernel)
+        if self.use_colored_canny and config.outputs.colored_outputs_enabled:
+            hsv = cv2.cvtColor(colored_image, cv2.COLOR_BGR2HSV)
+            # Mask image to only select white-ish zone
+            mask = cv2.inRange(hsv, hsv_white_low, hsv_white_high)
+            canny_input = cv2.bitwise_and(image, image, mask=mask)
+            self.append_save_image("Mask Result", range(3, 7), canny_input)
+            canny_edge = cv2.Canny(canny_input, 185, 55)
+        else:
+            _ret, image = cv2.threshold(image, 200, 255, cv2.THRESH_TRUNC)
 
-        edge = cv2.Canny(
-            closed, CANNY_PARAMS["lower_threshold"], CANNY_PARAMS["upper_threshold"]
-        )
+            image = ImageUtils.normalize(image)
 
-        if config.outputs.show_image_level >= 5:
-            InteractionUtils.show("edge", edge, config=config)
+            # Close the small holes, i.e. Complete the edges on canny image
+            canny_input = image
+            if closes_morph_kernel(self.options["morphKernel"]):
+                canny_input = cv2.morphologyEx(
+                    image, cv2.MORPH_CLOSE, self.morph_kernel
+                )
+
+            self.append_save_image("Morph Page", range(3, 7), canny_input)
+
+            # TODO: parametrize these tuning params
+            canny_edge = cv2.Canny(canny_input, 185, 55)
+
+        self.append_save_image("Canny Edges", range(5, 7), canny_edge)
 
         # findContours returns outer boundaries in CW and inner ones, ACW.
-        cnts = ImageUtils.grab_contours(
-            cv2.findContours(edge, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
+        all_contours = ImageUtils.extract_contours(
+            cv2.findContours(
+                canny_edge, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE
+            )  # , cv2.CHAIN_APPROX_NONE)
         )
         # convexHull to resolve disordered curves due to noise
-        cnts = [cv2.convexHull(c) for c in cnts]
-        cnts = sorted(cnts, key=cv2.contourArea, reverse=True)[:5]
-        sheet = []
-        for c in cnts:
-            if cv2.contourArea(c) < MIN_PAGE_AREA_THRESHOLD:
-                continue
-            peri = cv2.arcLength(c, True)
-            approx = cv2.approxPolyDP(
-                c, epsilon=APPROX_POLY_EPSILON_FACTOR * peri, closed=True
+        all_contours = [
+            cv2.convexHull(bounding_contour) for bounding_contour in all_contours
+        ]
+        rules = default_page_sheet_rules()
+        all_contours = sorted(all_contours, key=cv2.contourArea, reverse=True)[
+            : rules.candidate_count
+        ]
+        approxes = [
+            cv2.approxPolyDP(
+                bounding_contour,
+                epsilon=0.025 * cv2.arcLength(bounding_contour, True),  # noqa: FBT003
+                closed=True,
             )
-            if validate_rect(approx):
-                sheet = np.reshape(approx, (4, -1))
-                cv2.drawContours(
-                    image,
-                    [approx],
-                    -1,
-                    DEFAULT_CONTOUR_COLOR,
-                    DEFAULT_CONTOUR_LINE_WIDTH,
-                )
-                cv2.drawContours(
-                    edge,
-                    [approx],
-                    -1,
-                    DEFAULT_CONTOUR_FILL_COLOR,
-                    DEFAULT_CONTOUR_FILL_WIDTH,
-                )
-                break
+            for bounding_contour in all_contours
+        ]
+        candidates = [
+            PageCandidate(
+                area=cv2.contourArea(bounding_contour),
+                quad=_quad_from_approx(approx),
+            )
+            for bounding_contour, approx in zip(all_contours, approxes, strict=True)
+        ]
+        sheet = []
+        page_contour = None
+        selected = select_page_candidate(candidates, rules)
+        if selected is not None:
+            approx = approxes[selected]
+            sheet = np.reshape(approx, (4, -1))
+            page_contour = np.squeeze(all_contours[selected])
+            DrawingUtils.draw_contour(canny_edge, approx, color=CLR_WHITE, thickness=10)
+            DrawingUtils.draw_contour(
+                self.debug_image, approx, color=CLR_WHITE, thickness=10
+            )
+            self.append_save_image("Bounding Contour", range(1, 7), canny_edge)
 
-        return sheet
+        self.debug_images.show_stack(
+            DebugLevel.INTERMEDIATES,
+            "Page edges detection",
+            [image, canny_input, canny_edge],
+            on_failure=page_contour is None,
+        )
+
+        if page_contour is None:
+            logger.error(f"Error: Paper boundary not found for: '{file_path}'")
+            logger.warning(
+                f"Have you accidentally included CropPage preprocessor?\nIf no, increase the processing dimensions from config. Current image size used: {image.shape[:2]}"
+            )
+            msg = "Paper boundary not found"
+            raise SheetDetectionError(
+                msg,
+                stage="preprocess.CropPage",
+                code="PAGE_NOT_FOUND",
+                suggested_actions=[
+                    "Set outputs.show_image_level to 4 to inspect page boundaries",
+                    "Tune thresholding.GLOBAL_PAGE_THRESHOLD for the page contrast",
+                    "Set shouldFailIfPageNotFound to false only when cropping is optional",
+                ],
+                details={"preprocessor": "CropPage"},
+            )
+        return sheet, page_contour

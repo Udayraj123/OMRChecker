@@ -1,0 +1,19 @@
+# serializer version: 1
+# name: test_config_low_dimensions_safe_case
+  dict({
+    'Manual/ErrorFiles.csv': '''
+      Empty DataFrame
+      Columns: [file_id, input_path, output_path, score, q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q168, q169, q170, q171, q172, q173, q174, q175, q176, q177, q178, q179, q180, q181, q182, q183, q184]
+      Index: []
+    ''',
+    'Manual/MultiMarkedFiles.csv': '''
+      Empty DataFrame
+      Columns: [file_id, input_path, output_path, score, q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q168, q169, q170, q171, q172, q173, q174, q175, q176, q177, q178, q179, q180, q181, q182, q183, q184]
+      Index: []
+    ''',
+    'Results/Results_12AM.csv': '''
+            file_id          input_path                     output_path score q1 q2 q3 q4 q5 q6 q7 q8 q9 q10 q11 q12 q13 q14 q15 q16 q17 q168 q169 q170 q171 q172 q173 q174 q175 q176 q177 q178 q179 q180 q181 q182 q183 q184
+      0  sample.jpg  sample2/sample.jpg  outputs/CheckedOMRs/sample.jpg     0  A  B  C  D  C  B  A  B  C   D   C   B   A   B   C   D   C    D         D    B                   D         A                   D         B
+    ''',
+  })
+# ---
