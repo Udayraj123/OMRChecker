@@ -20,6 +20,18 @@ jobs:
           python-version: "3.14"
           include-optional-dependencies: "true"
 
+      # The TS hooks (eslint, prettier, generator check) run the locally installed toolchain.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: ts/package-lock.json
+
+      - name: Install TypeScript dependencies
+        run: npm ci
+        working-directory: ts
+
       - name: Run pre-commit (commit stage)
         run: uv run pre-commit run --all-files
 
