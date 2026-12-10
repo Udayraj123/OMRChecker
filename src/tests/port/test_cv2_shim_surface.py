@@ -25,6 +25,8 @@ HELPER_NAMES = frozenset(
         "toPointMat",
         "roi",
         "cloneMat",
+        # Checked read of an OpenCV.js constant, used outside the shim (test_support, jpeg_gray).
+        "openCvNumber",
         # Point conversions registered for src/utils/point_arrays.py (see REGISTERED_CALLS).
         "pointPairs",
         "intPairs",
