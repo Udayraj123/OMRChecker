@@ -30,7 +30,7 @@ jobs:
       - name: Setup Python with uv
         uses: ./.github/actions/setup-python-with-uv
         with:
-          python-version: "3.11"
+          python-version: "3.14"
 
       - name: Strict docs build
         run: uv run mkdocs build --strict
@@ -54,7 +54,7 @@ jobs:
       - name: Setup Python with uv
         uses: ./.github/actions/setup-python-with-uv
         with:
-          python-version: "3.11"
+          python-version: "3.14"
 
       - name: Generate cache id
         run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV

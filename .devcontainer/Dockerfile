@@ -1,5 +1,5 @@
 ARG UV_VERSION=latest
-ARG PYTHON_VERSION=3.11-bookworm
+ARG PYTHON_VERSION=3.14-bookworm
 
 
 FROM ghcr.io/astral-sh/uv:$UV_VERSION AS uv

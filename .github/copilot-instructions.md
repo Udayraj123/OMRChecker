@@ -28,7 +28,7 @@ Follow `sdlc-context/guidelines/` for standard rules. Add project-specific rules
 ## Product
 
 - **Project**: OMRChecker
-- **Language**: Python 3.11+
+- **Language**: Python 3.14+
 - **Repository**: Personal open-source project
 - **Maintainer**: udayraj123
 - **License**: MIT
@@ -180,7 +180,7 @@ Use [conventional commits](https://www.conventionalcommits.org/):
 
 ### Code Style
 - **Line length**: 88 characters (`ruff format`)
-- **Linter**: ruff with `select = ["ALL"]` minus the ignores in `ruff.toml`; target Python 3.11
+- **Linter**: ruff with `select = ["ALL"]` minus the ignores in `ruff.toml`; target Python 3.14
 - **Type checking**: pyright `basic`, stricter for `src/core` and `src/server`
 - **Pre-commit hooks**: ruff check and format on commit; pyright and tests on push
 

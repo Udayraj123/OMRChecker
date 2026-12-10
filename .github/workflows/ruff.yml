@@ -18,7 +18,7 @@ jobs:
 
     strategy:
       matrix:
-        python-version: ["3.11", "3.13"]
+        python-version: ["3.14"]
 
     steps:
       - name: Checkout
@@ -38,7 +38,7 @@ jobs:
     strategy:
       matrix:
         # Min-max supported versions
-        python-version: ["3.11", "3.13"]
+        python-version: ["3.14"]
 
     steps:
       - name: Checkout

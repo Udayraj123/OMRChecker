@@ -35,7 +35,7 @@ jobs:
       - name: Setup Python with uv
         uses: ./.github/actions/setup-python-with-uv
         with:
-          python-version: "3.11"
+          python-version: "3.14"
           include-optional-dependencies: "true"
 
       - name: Install native zbar for the QR code sample
