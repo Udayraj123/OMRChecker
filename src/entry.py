@@ -287,7 +287,6 @@ def _process_single_image(
     if evaluation_config is not None:
         score = evaluate_concatenated_response(
             omr_response,
-            response_dict,
             evaluation_config,
             Path(img_name),
             outputs_namespace.paths.evaluation_dir,
