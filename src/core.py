@@ -363,8 +363,8 @@ class ImageInstanceOps:
                         multi_marked = multi_marked or multi_marked_local
 
                     if len(detected_bubbles) == 0:
-                        field_leaf = field_block_bubbles[0]
-                        omr_response[field_leaf.field_label] = field_leaf.empty_val
+                        bubble = field_block_bubbles[0]
+                        omr_response[bubble.field_label] = bubble.empty_val
 
                     if config.outputs.show_image_level >= 5:
                         if key in all_c_box_vals:
