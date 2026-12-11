@@ -7,6 +7,7 @@ from freezegun import freeze_time
 
 from src.tests.test_samples.sample2.boilerplate import (
     CONFIG_BOILERPLATE,
+    EVALUATION_BOILERPLATE,
     TEMPLATE_BOILERPLATE,
 )
 from src.tests.utils import (
@@ -98,3 +99,75 @@ def test_different_bubble_dimensions(mocker):
         output_data[unequal_columns].iloc[0].to_list()
         == original_output_data[unequal_columns].iloc[0].to_list()
     )
+
+
+write_jsons_and_run_evaluation = generate_write_jsons_and_run(
+    run_sample,
+    sample_path=BASE_SAMPLE_PATH,
+    template_boilerplate=TEMPLATE_BOILERPLATE,
+    config_boilerplate=CONFIG_BOILERPLATE,
+    evaluation_boilerplate=EVALUATION_BOILERPLATE,
+)
+
+
+def run_with_field_block_empty_value(mocker, modify_evaluation):
+    def modify_template(template):
+        # The second block gets its own empty value and three questions of two fields.
+        # On the sample sheet these read as "D-" (one field blank), "DB" and "--" (blank)
+        template["fieldBlocks"]["MCQBlock1a11"]["emptyValue"] = "-"
+        template["customLabels"] = {
+            "q168_169": ["q168", "q169"],
+            "q170_171": ["q170", "q171"],
+            "q172_173": ["q172", "q173"],
+        }
+
+    def modify_config(config):
+        # An answer key with answers like "DB" is rejected otherwise
+        config["outputs"]["filter_out_multimarked_files"] = False
+
+    remove_file(BASE_RESULTS_CSV_PATH)
+    exception = write_jsons_and_run_evaluation(
+        mocker,
+        modify_template=modify_template,
+        modify_config=modify_config,
+        modify_evaluation=modify_evaluation,
+    )
+    return str(exception)
+
+
+def get_score():
+    return extract_output_data(BASE_RESULTS_CSV_PATH)["score"].iloc[0]
+
+
+def test_field_block_empty_value_in_concatenated_answers(mocker):
+    def modify_evaluation(evaluation):
+        evaluation["options"] = {
+            "questions_in_order": ["q168_169", "q170_171", "q172_173", "q174", "q175"],
+            "answers_in_order": ["DB", "DB", "DB", "D", "D"],
+        }
+
+    assert run_with_field_block_empty_value(mocker, modify_evaluation) == "No Error"
+    # "D-" is incorrect, "DB" and "D" are correct, the blank "--" and "-" are unmarked
+    assert get_score() == -1 + 1 + 0 + 0 + 1
+
+
+def test_field_block_empty_value_in_answer_key_image(mocker):
+    def run_with_questions(questions_in_order):
+        def modify_evaluation(evaluation):
+            # The sheet is its own answer key
+            evaluation["source_type"] = "csv"
+            evaluation["options"] = {
+                "answer_key_csv_path": "answer_key.csv",
+                "answer_key_image_path": "sample.jpg",
+                "questions_in_order": questions_in_order,
+            }
+
+        return run_with_field_block_empty_value(mocker, modify_evaluation)
+
+    assert run_with_questions(["q170_171", "q175"]) == "No Error"
+    assert get_score() == 2
+
+    # Neither a blank answer nor an answer with a blank field can be an answer key
+    for question in ["q172_173", "q174", "q168_169"]:
+        exception = run_with_questions(["q170_171", question])
+        assert exception.startswith("Found empty answers in file")
