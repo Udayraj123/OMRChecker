@@ -39,7 +39,8 @@
         "q1..11"
       ],
       "bubblesGap": 79,
-      "labelsGap": 62
+      "labelsGap": 62,
+      "emptyValue": "-"
     }
   }
 }

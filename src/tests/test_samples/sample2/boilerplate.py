@@ -37,3 +37,11 @@ CONFIG_BOILERPLATE = {
     },
     "outputs": {"show_image_level": 0, "filter_out_multimarked_files": True},
 }
+
+EVALUATION_BOILERPLATE = {
+    "source_type": "custom",
+    "options": {"questions_in_order": ["q1"], "answers_in_order": ["A"]},
+    "marking_schemes": {
+        "DEFAULT": {"correct": "1", "incorrect": "-1", "unmarked": "0"}
+    },
+}
