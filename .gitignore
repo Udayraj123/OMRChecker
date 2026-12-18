@@ -61,3 +61,5 @@ docs/v2/archived/
 
 # Local factory3d preview pid (npm run preview:8765)
 .factory3d-demo-server.txt
+# Local-only boot extract helpers (do not commit)
+docs/v2/factory3d/tmp_boot_*

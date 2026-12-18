@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/main.tsx!"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}"
+  ],
+  "ignore": [
+    "src/types/**"
+  ],
+  "ignoreDependencies": [
+    "three",
+    "globals",
+    "@types/three"
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "mean_bar_bin_size": 1,
+  "plot_debounce_ms": 200,
+  "field_plot_slots": 6,
+  "hist_buckets": 20,
+  "default_low_confidence_below": 0.55,
+  "plant_bays": {
+    "version": 4,
+    "no_move_kinds": [
+      "omr.file.preprocessing",
+      "omr.file.read_image"
+    ],
+    "preprocessor_prefix": "omr.file.preprocessor.",
+    "detect_exact": [
+      "omr.file.template_alignment"
+    ],
+    "detect_prefixes": [
+      "omr.file.detection"
+    ],
+    "interpret_prefixes": [
+      "omr.file.interpretation"
+    ],
+    "evaluate_prefixes": [
+      "omr.file.evaluation",
+      "omr.file.output_generation"
+    ],
+    "collector_bay": "collector",
+    "collector_aliases": [
+      "answers",
+      "collector",
+      "fields",
+      "interpret"
+    ],
+    "fields_bay": "collector",
+    "fields_aliases": [
+      "answers",
+      "collector",
+      "fields",
+      "interpret"
+    ],
+    "answers_bay": "collector",
+    "answers_aliases": [
+      "answers",
+      "collector",
+      "fields",
+      "interpret"
+    ],
+    "kind_tracks": [
+      "track.bubbles",
+      "track.ocr",
+      "track.barcode"
+    ],
+    "stations": [
+      "ingress",
+      "detect",
+      "track.bubbles",
+      "track.ocr",
+      "track.barcode",
+      "collector",
+      "evaluate",
+      "Results",
+      "MultiMarked",
+      "Errors"
+    ]
+  },
+  "strategies": [
+    {
+      "strategy_id": "bubbles_detection",
+      "bay_ids": [
+        "detect"
+      ],
+      "title": "detect \u00b7 means \u00b7 gap (pre-thr)",
+      "color": "#38bdf8",
+      "normalize_mode": "mean_0_255",
+      "signal_match": {
+        "kind_prefixes": [
+          "omr.file.detection.bubbles_threshold"
+        ],
+        "value_attr": null,
+        "values_attr": null,
+        "items_attr": "bubble_items",
+        "item_value_key": "mean",
+        "latest_event_only": false,
+        "progressive_kind_prefixes": [],
+        "progressive_values_attr": null,
+        "progressive_items_attr": null,
+        "unit": "mean_0_255",
+        "confidence_attr": "confidence",
+        "confidence_min_bubble_attr": "confidence_min_bubble",
+        "confidence_split_mean_attr": "confidence_split_mean",
+        "label_from_field_id": true
+      },
+      "cut_matches": []
+    },
+    {
+      "strategy_id": "bubbles_fill_pct",
+      "bay_ids": [
+        "detect"
+      ],
+      "title": "detect \u00b7 fill % (blackness)",
+      "color": "#f59e0b",
+      "normalize_mode": "confidence_0_1",
+      "signal_match": {
+        "kind_prefixes": [
+          "omr.file.detection.bubbles_threshold"
+        ],
+        "value_attr": null,
+        "values_attr": null,
+        "items_attr": "bubble_items",
+        "item_value_key": "fill_pct",
+        "latest_event_only": false,
+        "progressive_kind_prefixes": [],
+        "progressive_values_attr": null,
+        "progressive_items_attr": null,
+        "unit": "confidence_0_1",
+        "confidence_attr": "confidence",
+        "confidence_min_bubble_attr": "confidence_min_bubble",
+        "confidence_split_mean_attr": "confidence_split_mean",
+        "label_from_field_id": true
+      },
+      "cut_matches": []
+    },
+    {
+      "strategy_id": "bubbles_threshold",
+      "bay_ids": [
+        "answers",
+        "collector",
+        "fields",
+        "interpret"
+      ],
+      "title": "collector \u00b7 means \u00b7 local + fallback",
+      "color": "#38bdf8",
+      "normalize_mode": "mean_0_255",
+      "signal_match": {
+        "kind_prefixes": [
+          "omr.file.interpretation.bubbles_threshold.threshold_calculation"
+        ],
+        "value_attr": null,
+        "values_attr": null,
+        "items_attr": "sorted_bubble_items",
+        "item_value_key": "mean",
+        "latest_event_only": true,
+        "progressive_kind_prefixes": [
+          "omr.file.detection.bubbles_threshold"
+        ],
+        "progressive_values_attr": null,
+        "progressive_items_attr": "bubble_items",
+        "unit": "mean_0_255",
+        "confidence_attr": "confidence",
+        "confidence_min_bubble_attr": "confidence_min_bubble",
+        "confidence_split_mean_attr": "confidence_split_mean",
+        "label_from_field_id": false
+      },
+      "cut_matches": [
+        {
+          "kind_includes": "threshold_calculation",
+          "attr": "file_level_fallback_threshold",
+          "unit": "mean_0_255",
+          "label": "thr",
+          "sets_low_confidence_below": false
+        },
+        {
+          "kind_includes": "threshold_calculation",
+          "attr": "debug_threshold",
+          "unit": "mean_0_255",
+          "label": "thr2",
+          "sets_low_confidence_below": false
+        },
+        {
+          "kind_includes": "threshold_calculation",
+          "attr": "low_confidence_below",
+          "unit": "confidence_0_1",
+          "label": "low_confidence_below",
+          "sets_low_confidence_below": true
+        },
+        {
+          "kind_includes": "threshold_calculation",
+          "attr": "sheet_confidence",
+          "unit": "confidence_0_1",
+          "label": "sheet_confidence",
+          "sets_low_confidence_below": false
+        }
+      ]
+    },
+    {
+      "strategy_id": "text_confidence",
+      "bay_ids": [
+        "answers",
+        "collector",
+        "fields",
+        "interpret"
+      ],
+      "title": "collector \u00b7 text confidence",
+      "color": "#fbbf24",
+      "normalize_mode": "confidence_0_1",
+      "signal_match": {
+        "kind_prefixes": [
+          "omr.file.interpretation.ocr",
+          "omr.file.interpretation.barcode"
+        ],
+        "value_attr": "confidence",
+        "values_attr": null,
+        "items_attr": null,
+        "item_value_key": "mean",
+        "latest_event_only": false,
+        "progressive_kind_prefixes": [],
+        "progressive_values_attr": null,
+        "progressive_items_attr": null,
+        "unit": "confidence_0_1",
+        "confidence_attr": "confidence",
+        "confidence_min_bubble_attr": null,
+        "confidence_split_mean_attr": null,
+        "label_from_field_id": true
+      },
+      "cut_matches": []
+    },
+    {
+      "strategy_id": "evaluate_duration",
+      "bay_ids": [
+        "evaluate"
+      ],
+      "title": "evaluate \u00b7 stage s",
+      "color": "#4ade80",
+      "normalize_mode": "duration_s",
+      "duration_as_value": true,
+      "duration_kind_prefixes": [
+        "omr.file.evaluation",
+        "omr.file.output_generation"
+      ],
+      "cut_matches": []
+    },
+    {
+      "strategy_id": "evaluate_score",
+      "bay_ids": [
+        "evaluate"
+      ],
+      "title": "evaluate \u00b7 score",
+      "color": "#a78bfa",
+      "normalize_mode": "score_raw",
+      "signal_match": {
+        "kind_prefixes": [
+          "omr.file.evaluation.score_calculation"
+        ],
+        "value_attr": "score",
+        "values_attr": null,
+        "items_attr": null,
+        "item_value_key": "mean",
+        "latest_event_only": true,
+        "progressive_kind_prefixes": [],
+        "progressive_values_attr": null,
+        "progressive_items_attr": null,
+        "unit": "score",
+        "confidence_attr": null,
+        "confidence_min_bubble_attr": null,
+        "confidence_split_mean_attr": null,
+        "label_from_field_id": false
+      },
+      "cut_matches": []
+    },
+    {
+      "strategy_id": "evaluate_explanation",
+      "bay_ids": [
+        "evaluate"
+      ],
+      "title": "evaluate \u00b7 explanation",
+      "color": "#f472b6",
+      "normalize_mode": "confidence_0_1",
+      "signal_match": {
+        "kind_prefixes": [
+          "omr.file.evaluation.explanation_generation"
+        ],
+        "value_attr": "explanation_ready",
+        "values_attr": null,
+        "items_attr": null,
+        "item_value_key": "mean",
+        "latest_event_only": true,
+        "progressive_kind_prefixes": [],
+        "progressive_values_attr": null,
+        "progressive_items_attr": null,
+        "unit": "flag_0_1",
+        "confidence_attr": null,
+        "confidence_min_bubble_attr": null,
+        "confidence_split_mean_attr": null,
+        "label_from_field_id": false
+      },
+      "cut_matches": []
+    },
+    {
+      "strategy_id": "evaluate_sheet_confidence",
+      "bay_ids": [
+        "evaluate"
+      ],
+      "title": "evaluate \u00b7 sheet confidence",
+      "color": "#38bdf8",
+      "normalize_mode": "confidence_0_1",
+      "signal_match": {
+        "kind_prefixes": [
+          "omr.file.interpretation.bubbles_threshold.threshold_calculation"
+        ],
+        "value_attr": "sheet_confidence",
+        "values_attr": null,
+        "items_attr": null,
+        "item_value_key": "mean",
+        "latest_event_only": true,
+        "progressive_kind_prefixes": [],
+        "progressive_values_attr": null,
+        "progressive_items_attr": null,
+        "unit": "confidence_0_1",
+        "confidence_attr": null,
+        "confidence_min_bubble_attr": null,
+        "confidence_split_mean_attr": null,
+        "label_from_field_id": false
+      },
+      "cut_matches": [
+        {
+          "kind_includes": "threshold_calculation",
+          "attr": "low_confidence_below",
+          "unit": "confidence_0_1",
+          "label": "low_confidence_below",
+          "sets_low_confidence_below": true
+        }
+      ]
+    }
+  ]
+}
