@@ -82,15 +82,20 @@ class CropPage(WarpOnPointsCommon):
     @override
     def apply_filter(self, image, colored_image, template, file_path):
         try:
-            return super().apply_filter(image, colored_image, template, file_path)
+            result = super().apply_filter(image, colored_image, template, file_path)
         except SheetDetectionError:
             if self.should_fail_if_page_not_found:
+                self.last_run_metrics = {"crop_ok": False}
                 raise
             logger.warning(
                 f"CropPage: page boundary not found for '{file_path}'; "
                 "continuing without crop (shouldFailIfPageNotFound=false)."
             )
+            self.last_run_metrics = {"crop_ok": False, "continued": True}
             return image, colored_image, template
+        else:
+            self.last_run_metrics = {"crop_ok": True}
+            return result
 
     @override
     def __str__(self) -> str:
@@ -163,6 +168,7 @@ class CropPage(WarpOnPointsCommon):
             # Mask image to only select white-ish zone
             mask = cv2.inRange(hsv, hsv_white_low, hsv_white_high)
             canny_input = cv2.bitwise_and(image, image, mask=mask)
+            # append_save_image also records factory mid-steps when keys ≥ STEPS.
             self.append_save_image("Mask Result", range(3, 7), canny_input)
             canny_edge = cv2.Canny(canny_input, 185, 55)
         else:

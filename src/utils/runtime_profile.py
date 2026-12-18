@@ -42,6 +42,7 @@ class RuntimeCapabilities:
     supports_parallel_workers: bool
     supports_share_gif: bool
     supports_set_layout_roi: bool
+    supports_metrics_listener: bool
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -55,6 +56,7 @@ class RuntimeCapabilities:
             "supports_parallel_workers": self.supports_parallel_workers,
             "supports_share_gif": self.supports_share_gif,
             "supports_set_layout_roi": self.supports_set_layout_roi,
+            "supports_metrics_listener": self.supports_metrics_listener,
         }
 
 
@@ -71,6 +73,7 @@ def capabilities_for(kind: RuntimeKind) -> RuntimeCapabilities:
             supports_parallel_workers=False,
             supports_share_gif=False,
             supports_set_layout_roi=False,
+            supports_metrics_listener=False,
         )
     if kind is RuntimeKind.CONTAINER:
         return RuntimeCapabilities(
@@ -85,6 +88,7 @@ def capabilities_for(kind: RuntimeKind) -> RuntimeCapabilities:
             supports_share_gif=True,
             # Tests / CI mock the ROI GUI; only Pyodide refuses setLayout.
             supports_set_layout_roi=True,
+            supports_metrics_listener=True,
         )
     return RuntimeCapabilities(
         kind=RuntimeKind.NATIVE,
@@ -97,6 +101,7 @@ def capabilities_for(kind: RuntimeKind) -> RuntimeCapabilities:
         supports_parallel_workers=True,
         supports_share_gif=True,
         supports_set_layout_roi=True,
+        supports_metrics_listener=True,
     )
 
 

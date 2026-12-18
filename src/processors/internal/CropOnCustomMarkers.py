@@ -330,6 +330,14 @@ class CropOnCustomMarkers(CropOnPatchesCommon):
             self.marker_rescale_steps,
         )
         optimal_match_max = 0.0 if match is None else match.score
+        scores = getattr(self, "last_run_metrics", None)
+        if not isinstance(scores, dict):
+            scores = {}
+            self.last_run_metrics = scores
+        marker_scores = scores.setdefault("marker_scores", {})
+        if isinstance(marker_scores, dict):
+            marker_scores[zone_label] = round(float(optimal_match_max), 3)
+        scores["markers_ok"] = True
         if match is None:
             logger.warning(
                 f"No matchings for {zone_label} for given scaleRange:",
@@ -356,6 +364,7 @@ class CropOnCustomMarkers(CropOnPatchesCommon):
                     patch_zone,
                     pause=True,
                 )
+            self._mark_marker_failure(zone_label)
             msg = f"Error: No marker found in patch {zone_label}"
             raise SheetDetectionError(
                 msg,
@@ -393,6 +402,7 @@ class CropOnCustomMarkers(CropOnPatchesCommon):
             InteractionUtils.show(title, hstack, pause=pause)
 
         if is_not_matching:
+            self._mark_marker_failure(zone_label)
             msg = f"Error: No marker found in patch {zone_label}"
             raise SheetDetectionError(
                 msg,
@@ -406,6 +416,14 @@ class CropOnCustomMarkers(CropOnPatchesCommon):
             )
 
         return [match.x, match.y], optimal_marker
+
+    def _mark_marker_failure(self, zone_label: str) -> None:
+        scores = getattr(self, "last_run_metrics", None)
+        if not isinstance(scores, dict):
+            scores = {}
+            self.last_run_metrics = scores
+        scores["markers_ok"] = False
+        scores["failed_zone"] = zone_label
 
     @override
     def exclude_files(self) -> list[Path]:

@@ -26,7 +26,7 @@ def contains[Item](item: Item, items: Sequence[Item]) -> bool:
     return item in items
 
 
-def set_key(mapping: dict[str, str], key: str, value: str) -> None:
+def set_key[Value](mapping: dict[str, Value], key: str, value: Value) -> None:
     mapping[key] = value
 
 

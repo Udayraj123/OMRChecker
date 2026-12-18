@@ -53,7 +53,14 @@ class CropOnMarkers(ImageTemplatePreprocessor):
 
     @override
     def apply_filter(self, image, colored_image, template, file_path):
+        self.last_run_metrics = {}
+        self.instance.last_run_metrics = {}
         image, coloured_image, template = self.instance.apply_filter(
             image, colored_image, template, file_path
         )
+        nested = getattr(self.instance, "last_run_metrics", None)
+        if isinstance(nested, dict) and nested:
+            self.last_run_metrics = dict(nested)
+        else:
+            self.last_run_metrics = {"markers_ok": True}
         return image, coloured_image, template
