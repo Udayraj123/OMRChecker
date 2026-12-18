@@ -274,6 +274,12 @@ _common_field_block_properties = {
         "properties": {
             "margins": {"$ref": "#/$defs/margins_schema"},
             "maxDisplacement": {"$ref": "#/$defs/positive_integer"},
+            "minConfidence": {
+                "description": "NCC gate for ML block-shift on this field block (overrides template alignment.minConfidence)",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+            },
         },
     },
     "fieldLabels": {
@@ -380,6 +386,26 @@ many_field_blocks_description_def = {
                                 # The origin comes from the field's grid position
                                 "required": ["dimensions", "margins"],
                             },
+                            "useOtsu": {
+                                "description": "Override config.ocr.useOtsu",
+                                "type": "boolean",
+                            },
+                            "upscale": {
+                                "description": "Override config.ocr.upscale",
+                                "type": "number",
+                                "minimum": 1,
+                                "maximum": 8,
+                            },
+                            "allowlist": {
+                                "description": "Override config.ocr.allowlist",
+                                "type": "string",
+                            },
+                            "confidenceThreshold": {
+                                "description": "Override config.ocr.confidenceThreshold",
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1,
+                            },
                         },
                     },
                 },
@@ -460,6 +486,12 @@ TEMPLATE_SCHEMA = {
                 # TODO: add "method" and move below items to "options"
                 "margins": {"$ref": "#/$defs/margins_schema"},
                 "maxDisplacement": {"$ref": "#/$defs/positive_integer"},
+                "minConfidence": {
+                    "description": "Default NCC gate for ML block-shift (overrides config; fieldBlocks.*.alignment.minConfidence overrides this)",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                },
             },
         },
         "bubbleDimensions": {

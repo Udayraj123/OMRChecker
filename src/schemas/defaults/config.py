@@ -26,6 +26,9 @@ CONFIG_DEFAULTS = DotMap(
             "output_mode": "default",
             "display_image_dimensions": [720, 1080],
             "show_image_level": 0,
+            # Opt into factory3d mid-step JPEGs per processor without raising
+            # show_image_level (keys: class names or "*"). Empty = off.
+            "factory_preview_steps": {},
             "show_preprocessors_diff": {
                 **dict.fromkeys(SUPPORTED_PROCESSOR_NAMES, False)
             },
@@ -43,6 +46,15 @@ CONFIG_DEFAULTS = DotMap(
             "show_confidence_metrics": False,
             "filter_out_multimarked_files": False,
             "show_run_estimate": False,
+            "save_run_summary": False,
+            "emit_run_events": False,
+            "save_run_events": False,
+            "emit_field_op_counts": False,
+            "emit_field_duration_histogram": False,
+            "bay_activity": {
+                # Factory detect panel tints when mean field confidence is below this.
+                "low_confidence_below": 0.55,
+            },
             "watermark": {
                 "enabled": True,
                 "text": "Processed using OMRChecker",
@@ -62,10 +74,38 @@ CONFIG_DEFAULTS = DotMap(
         },
         "processing": {
             "max_parallel_workers": 1,
+            "max_parallel_fields": 1,
+            "metrics_port": 0,
+            "rendezvous_at_detect": False,
         },
         "pdf_params": {
             "pdf_dpi": "auto",
             "pdf_page": 1,
+        },
+        "ocr": {
+            "confidenceThreshold": 0.8,
+            "useOtsu": True,
+            "upscale": 3,
+            "allowlist": "",
+        },
+        "extensions": {
+            "training": {
+                "geometry_corrector": {
+                    "enabled": False,
+                    "weights": "",
+                    "refinement_steps": 1,
+                },
+                "block_shift_corrector": {
+                    "enabled": False,
+                    "weights": "",
+                    "input_size": 64,
+                    "minConfidence": 0.0,
+                    "siftVeto": {
+                        "enabled": False,
+                        "maxAgreePx": 2,
+                    },
+                },
+            }
         },
     },
     _dynamic=False,
