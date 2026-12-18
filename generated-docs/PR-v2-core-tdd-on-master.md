@@ -23,7 +23,7 @@
 | `docs,chore(scripts)` | [#210](https://github.com/Udayraj123/OMRChecker/issues/210), [#247](https://github.com/Udayraj123/OMRChecker/issues/247), [#207](https://github.com/Udayraj123/OMRChecker/issues/207), [#38](https://github.com/Udayraj123/OMRChecker/issues/38), [#305](https://github.com/Udayraj123/OMRChecker/issues/305) | • `scripts/verify.sh`, `compare_sample_outputs.py` (exit codes + bytes)<br>• docs/v2 + generated reference + `test_docs_coverage`; mike/mkdocs<br>• Codespaces/devcontainer; Colab notebook; README share-GIF sample<br>• CI gates Python and frontend tests; Docker workflow validates Compose and builds both API/editor images<br>• Contributor docs and developer tooling; `samples/FEATURE-FLAGS.md` map |
 | `feat(server)` | [#217](https://github.com/Udayraj123/OMRChecker/issues/217) | • `POST /process-sheet`; `/template/schema\|layout\|estimate\|preview\|generate\|attach-reference`<br>• Stable nullable diagnosis JSON; typed 400 / 504 mapping; duplicate, oversized and excessive upload rejection<br>• Docker image includes native zbar for QR fields<br>• Server test suite (CSV writers open per write; no leaked handles) |
 | `chore(frontend)` | [#41](https://github.com/Udayraj123/OMRChecker/issues/41), [#37](https://github.com/Udayraj123/OMRChecker/issues/37) (visual editor), [#126](https://github.com/Udayraj123/OMRChecker/issues/126) | • Vite/Excalidraw editor on production `/template/*`<br>• Block-parametric groups; Generate / Attach reference<br>• Process sheet panel: score, bounded responses, diagnosis actions, JSON download<br>• Structured API errors render their actionable message<br>• Prior intermediate editor packages removed |
-| `chore(deferred)` *(not for review)* | [#270](https://github.com/Udayraj123/OMRChecker/issues/270) (partial) | • Unwired ML geometry corrector + scripts/tests<br>• L-corner tip helper (`markerShape: L` not wired in CropOnMarkers) |
+| `chore(deferred)` *(not for review)* | [#270](https://github.com/Udayraj123/OMRChecker/issues/270) (partial) | • Optional ML geometry / block-shift correctors (wired, off by default; torch + scripts stay deferred for review)<br>• L-corner tip helper (`markerShape: L` not wired in CropOnMarkers) |
 
 ### Intentional behavior notes
 
@@ -66,7 +66,8 @@ Coverage limitations: `markerShape: L` is not wired; standalone WarpOnPoints nam
 
 ## Out of scope / deferred
 
-- ML geometry corrector — measured, **not wired** into the pipeline
+- ML geometry / block-shift correctors — **wired** behind
+  `extensions.training.*.enabled` (default off); TypeScript port out of scope
 - L-corner CropOnMarkers `markerShape: L` wiring
 - Full in-browser OMR detection (reading stays in the Python CLI / HTTP / Docker path)
 - Public upload demo hosts; Codespaces Load demo is the supported try-it path

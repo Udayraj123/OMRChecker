@@ -6,6 +6,25 @@ This repository is the v2 rewrite on `v2/core-tdd-on-master`. `origin/master` is
 Design: `generated-docs/PLAN.md` (cite sections by their visible heading, e.g. **Core pipeline**).
 Port decisions, status and known gaps: `ts/PORTING-DECISIONS.md`. Port guide: `ts/PORTING.md`.
 
+Factory3d / metrics replay notes (v2 docs). **Purpose:** fast debugging of OMR
+accuracy and confidence tuning (not a second product UI). Live UI:
+`docs/v2/factory3d-app` (Vite; prefer `:8765`). Devcontainer/Codespaces:
+`OMR_FACTORY3D_DEMO=1` (default) runs `./scripts/run_factory3d_demo.sh` on
+post-start → forwarded **8765**; template editor stays on **5173**, Pyodide
+on **4173**. Set `OMR_FACTORY3D_DEMO=0` to skip the plant autostart.
+
+When changing factory3d code (`docs/v2/factory3d/`, `docs/v2/factory3d-app/`),
+**refactor first as needed** — extract helpers, fix adjacent brittle structure,
+then apply the feature/bugfix. Do not leave one-off hardcodes next to the
+change when a small shared helper is the clear next step.
+
+- Accumulate pattern (emit → host → paint): `docs/v2/factory3d/accumulate-pattern.md`
+- Kind tracks → collector merge: `docs/v2/factory3d/kind-tracks.md`
+- Detect fill% / blackness confidence: `docs/v2/factory3d/detect-confidence.md`
+- FE latch (presentation hold for PassPlan / DetectRendezvous): `docs/v2/factory3d/fe-latch.md`
+- Mid-debug save vs factory preview: `docs/v2/factory3d/mid-debug-deprecation.md`
+- Metrics + Field Pass plan: `docs/v2/Metrics-Field-Pass-Plan.md`
+
 ## 1. Commands
 
 | Task | Command |
@@ -73,8 +92,8 @@ Commits are reviewed by layer. Fold new work into the layer that owns its paths:
 |---|---|
 | `fix(processors,utils)` | `src/processors`, `src/utils`, their tests |
 | `feat(schemas)` | `src/schemas`, `src/constants`, `src/defaults` |
-| `feat(detection,template)` | `src/algorithm`, convention tests |
-| `feat(core,cli)` | `src/core`, `src/entry.py`, sample snapshots |
+| `feat(detection,template)` | `src/algorithm` (incl. `detection/schedule/`), convention tests |
+| `feat(core,cli)` | `src/core` (incl. `metrics/`, `run_log/`), `src/visualizers/`, `src/entry.py`, sample snapshots |
 | `docs,chore(scripts)` | `AGENTS.md`, `generated-docs/`, `scripts/`, config files |
 | `feat(server)` | `src/server`, `Dockerfile` |
 | `chore(frontend)` | `src/frontend` |

@@ -194,7 +194,11 @@ Preserve v1 under a clear tree or tag while rewriting; **do not** delete sample 
 4. Metrics / estimate registries  
 5. HTTP/Docker  
 6. Editor on real template JSON  
-7. Few-shot geometry corrector  
+7. Few-shot geometry corrector — **done on `v2/geometry-corrector`**: optional
+   `extensions.training.geometry_corrector` and `block_shift_corrector` (off by
+   default); classical path does not import `src.ml.*`. Details in
+   `ts/PORTING-DECISIONS.md` (**Geometry corrector production hook**,
+   **Block-shift estimator seam**).
 
 ---
 

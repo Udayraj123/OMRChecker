@@ -1,4 +1,6 @@
 ARG UV_VERSION=latest
+# Base image Python for the IDE; project requires-python >=3.14 and `uv sync`
+# installs that interpreter into UV_PROJECT_ENVIRONMENT.
 ARG PYTHON_VERSION=3.13-bookworm
 
 

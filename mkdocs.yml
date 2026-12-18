@@ -26,6 +26,8 @@ nav:
       - Config: v2/About-Config.md
       - Evaluation: v2/About-Evaluation.md
       - Troubleshooting: v2/Troubleshooting.md
+      - Metrics: v2/Metrics.md
+      - Metrics and field-pass plan: v2/Metrics-Field-Pass-Plan.md
       - Reference:
           - Preprocessors: v2/reference/preprocessors.md
           - Field detection types: v2/reference/field-detection-types.md

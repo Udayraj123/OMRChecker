@@ -51,6 +51,13 @@ ts/fixtures/custom_markers_cases.json
 ts/fixtures/pandas_csv_cases.json
 ts/fixtures/bgr_colour_cases.json
 ts/fixtures/threshold_plot_cases.json
+ts/fixtures/field_op_projections_cases.json
 ts/fixtures/oracle/explanations/
 ts/demo/assets/
 ts/demo/dist/
+
+# Local archives (do not publish or link from living docs)
+docs/v2/archived/
+
+# Local factory3d preview pid (npm run preview:8765)
+.factory3d-demo-server.txt

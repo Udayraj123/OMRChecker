@@ -7,6 +7,10 @@
       "reason": "needs easyocr/torch"
     },
     {
+      "sampleDir": "experimental/2-template-shifts/alignment",
+      "reason": "needs easyocr (OCR_Booklet_No field)"
+    },
+    {
       "sampleDir": "experimental/6-qrcode",
       "reason": "needs pyzbar/libzbar"
     },
@@ -34,11 +38,6 @@
     {
       "name": "experimental/1-timelines-and-dots/two-lines",
       "sampleDir": "experimental/1-timelines-and-dots/two-lines",
-      "expect": "run"
-    },
-    {
-      "name": "experimental/2-template-shifts/alignment",
-      "sampleDir": "experimental/2-template-shifts/alignment",
       "expect": "run"
     },
     {

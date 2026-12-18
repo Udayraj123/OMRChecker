@@ -1,20 +1,20 @@
 {
-    "name": "OMRChecker",
-    "build": {
-        "context": "..",
-        "dockerfile": "Dockerfile",
-        "args": {
-            "PYTHON_VERSION": "3.13-bookworm",
-            "UV_VERSION": "latest"
-        }
-    },
-    "features": {
-        "ghcr.io/dhoeric/features/hadolint:1": {},
-        "ghcr.io/devcontainers/features/node:1": {
-            "version": "20"
-        }
-    },
-  "forwardPorts": [8000, 5173, 4173],
+  "name": "OMRChecker",
+  "build": {
+    "context": "..",
+    "dockerfile": "Dockerfile",
+    "args": {
+      "PYTHON_VERSION": "3.13-bookworm",
+      "UV_VERSION": "latest"
+    }
+  },
+  "features": {
+    "ghcr.io/dhoeric/features/hadolint:1": {},
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "forwardPorts": [8000, 5173, 4173, 8765],
   "portsAttributes": {
     "8000": {
       "label": "OMRChecker HTTP API",
@@ -27,38 +27,40 @@
     "4173": {
       "label": "Pyodide browser demo",
       "onAutoForward": "openBrowser"
+    },
+    "8765": {
+      "label": "factory3d React plant",
+      "onAutoForward": "notify"
     }
   },
-    "customizations": {
-        "codespaces": {
-            "openFiles": [
-                "docs/v2/Try-it-online.md",
-                "README.md"
-            ]
-        },
-        "vscode": {
-            "extensions": [
-                "charliermarsh.ruff",
-                "exiasr.hadolint",
-                "ms-azuretools.vscode-docker",
-                "ms-python.python",
-                "ms-python.vscode-pylance",
-                "redhat.vscode-yaml",
-                "tamasfe.even-better-toml",
-                "yzhang.markdown-all-in-one"
-            ]
-        }
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["docs/v2/Try-it-online.md", "README.md"]
     },
-    "containerEnv": {
-        "OMR_CHECKER_CONTAINER": "true",
+    "vscode": {
+      "extensions": [
+        "charliermarsh.ruff",
+        "exiasr.hadolint",
+        "ms-azuretools.vscode-docker",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml",
+        "yzhang.markdown-all-in-one"
+      ]
+    }
+  },
+  "containerEnv": {
+    "OMR_CHECKER_CONTAINER": "true",
     "OMR_DEMO_AUTOSTART": "1",
     "OMR_PYODIDE_DEMO": "1",
+    "OMR_FACTORY3D_DEMO": "1",
     "PYTHONUNBUFFERED": "True",
     "UV_LINK_MODE": "copy",
     "UV_PROJECT_ENVIRONMENT": "/home/vscode/.venv"
   },
-  "postCreateCommand": "uv sync --frozen && (cd src/frontend && npm ci) && (cd pyodide && npm ci)",
-  "updateContentCommand": "uv sync --frozen && (cd src/frontend && npm ci) && (cd pyodide && npm ci)",
+  "postCreateCommand": "uv sync --frozen && (cd src/frontend && npm ci) && (cd pyodide && npm ci) && (cd docs/v2/factory3d-app && npm ci)",
+  "updateContentCommand": "uv sync --frozen && (cd src/frontend && npm ci) && (cd pyodide && npm ci) && (cd docs/v2/factory3d-app && npm ci)",
   "postStartCommand": "bash .devcontainer/post-start.sh",
   "remoteUser": "vscode"
 }
