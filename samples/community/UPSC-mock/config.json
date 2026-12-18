@@ -1,4 +1,14 @@
 {
+  "processing": {
+    "max_parallel_workers": 3,
+    "rendezvous_at_detect": true
+  },
+  "ocr": {
+    "confidenceThreshold": 0.35,
+    "useOtsu": true,
+    "upscale": 4,
+    "allowlist": "ABCD"
+  },
   "outputs": {
     "display_image_dimensions": [
       2400,

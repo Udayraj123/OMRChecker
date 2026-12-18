@@ -1,0 +1,25 @@
+{
+  "outputs": {
+    "display_image_dimensions": [
+      1000,
+      1300
+    ],
+    "save_detections": true,
+    "save_image_level": 0,
+    "show_image_level": 5
+  },
+  "extensions": {
+    "training": {
+      "block_shift_corrector": {
+        "enabled": true,
+        "weights": "block_shift.pt",
+        "input_size": 64,
+        "minConfidence": 0.35,
+        "siftVeto": {
+          "enabled": true,
+          "maxAgreePx": 2
+        }
+      }
+    }
+  }
+}

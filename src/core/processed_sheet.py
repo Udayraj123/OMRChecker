@@ -21,3 +21,4 @@ class ProcessedSheet:
     colored_image: Any | None
     field_id_to_interpretation: Any
     evaluation_config_for_response: Any | None = None
+    field_events: list[dict[str, object]] | None = None

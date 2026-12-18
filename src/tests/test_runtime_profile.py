@@ -33,6 +33,7 @@ def test_pyodide_profile_refuses_out_of_scope_features() -> None:
     assert caps.supports_parallel_workers is False
     assert caps.supports_share_gif is False
     assert caps.supports_set_layout_roi is False
+    assert caps.supports_metrics_listener is False
     assert caps.supports_feature_based_alignment is True
     assert caps.supports_sift_alignment is True
 
@@ -86,6 +87,7 @@ def test_override_can_enable_gui_on_pyodide_kind() -> None:
         supports_parallel_workers=False,
         supports_share_gif=False,
         supports_set_layout_roi=False,
+        supports_metrics_listener=False,
     )
     with use_runtime_capabilities(custom):
         assert get_runtime_capabilities().supports_gui_windows is True

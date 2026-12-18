@@ -26,6 +26,32 @@ Below are some examples of the GSM ranges:
 
 - It is recommended to scan each types of prints into different folders and use a separate template.json layout for each of the folders. The same is presented in this sample folder.
 
+## Optional block-shift corrector (`alignment/`)
+
+`alignment/template.json` includes bubble `Booklet_No` and OCR `OCR_Booklet_No` (needs the `easyocr` extra). Classical `alignment/config.json` keeps `block_shift_corrector` off so sample snapshots stay torch-free.
+
+To run with a trained checkpoint (weights are gitignored as `*.pt`):
+
+```bash
+uv run python scripts/train_block_shift_corrector.py \
+  --sample-dir samples/experimental/2-template-shifts/alignment
+cp outputs/ml/block_shift_corrector/model.pt \
+  samples/experimental/2-template-shifts/alignment/block_shift.pt
+
+# CLI always loads config.json — swap in the sibling enablement config:
+cp samples/experimental/2-template-shifts/alignment/config.block_shift.json \
+  samples/experimental/2-template-shifts/alignment/config.json
+uv run main.py -i samples/experimental/2-template-shifts/alignment \
+  -o outputs/experimental/2-template-shifts/alignment-ml
+# restore classical config.json from git when done
+```
+
+Or copy an existing review checkpoint to `alignment/block_shift.pt` instead of retraining.
+
+Checkpoint quality varies by train steps and curriculum; after a good holdout train,
+`Booklet_No` on `omr-2.jpeg` should move toward the handwritten digits (e.g. `1573944`).
+Use `scripts/review_block_shift_cross_sample.py` layouts to judge null vs ML before relying on a run.
+
 ## References
 
 - [Paper dimensional stability in sheet-fed offset printing](https://www.diva-portal.org/smash/get/diva2:517895/FULLTEXT01.pdf)

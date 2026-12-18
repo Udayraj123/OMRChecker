@@ -13,6 +13,7 @@ from src import entry as entry_module
 from src.algorithm.evaluation.evaluation_config import EvaluationConfig
 from src.algorithm.evaluation.evaluation_meta import evaluate_concatenated_response
 from src.algorithm.template.template import Template
+from src.tests.core.event_bay_stats import bay_occupancy_stats, load_ndjson_events
 from src.tests.utils import run_entry_point
 from src.utils.parsing import open_config_with_defaults
 
@@ -40,6 +41,69 @@ def read_output_files(output_dir: Path, input_dir: Path) -> dict[str, bytes]:
         for path in sorted(output_dir.rglob("*"))
         if path.is_file()
     }
+
+
+def test_rendezvous_at_detect_overlaps_all_sheets(tmp_path) -> None:
+    """Flag on: every sheet in the batch shares detect before any leaves for evaluate."""
+    input_dir = copy_sample_with_workers(tmp_path / "rendezvous-detect", 4)
+    config_path = input_dir / "config.json"
+    config = json.loads(config_path.read_text())
+    config.setdefault("outputs", {})
+    config["outputs"]["save_run_events"] = True
+    config["outputs"]["show_image_level"] = 0
+    config["outputs"]["save_image_level"] = 0
+    config.setdefault("processing", {})
+    config["processing"]["rendezvous_at_detect"] = True
+    config_path.write_text(json.dumps(config))
+    output_root = tmp_path / "out-rendezvous"
+    run_entry_point(input_dir, output_root)
+    traces = list(output_root.rglob("run_events.ndjson"))
+    assert traces, "expected run_events.ndjson"
+    events = load_ndjson_events(traces[0])
+    _detect_seq, _finished, _max_pp, max_detect, _max_inflight = bay_occupancy_stats(
+        events
+    )
+    sheet_count = len(
+        {
+            str(event.get("sheet_id"))
+            for event in events
+            if event.get("kind") == "omr.file.process"
+            and event.get("status") == "started"
+            and event.get("sheet_id")
+        }
+    )
+    assert sheet_count >= 2
+    assert max_detect >= sheet_count
+
+
+def test_parallel_run_events_interleave_sheet_progress(tmp_path) -> None:
+    """All-live emit: sheets overlap on pp/detect before any file.process ends."""
+    input_dir = copy_sample_with_workers(tmp_path / "parallel-events", 4)
+    config_path = input_dir / "config.json"
+    config = json.loads(config_path.read_text())
+    config.setdefault("outputs", {})
+    config["outputs"]["save_run_events"] = True
+    config["outputs"]["show_image_level"] = 0
+    config["outputs"]["save_image_level"] = 0
+    config_path.write_text(json.dumps(config))
+    output_root = tmp_path / "out-events"
+    run_entry_point(input_dir, output_root)
+    traces = list(output_root.rglob("run_events.ndjson"))
+    assert traces, "expected run_events.ndjson"
+    events = load_ndjson_events(traces[0])
+    detect_seq, finished_seq, max_pp, max_detect, max_inflight = bay_occupancy_stats(
+        events
+    )
+    assert len(detect_seq) >= 2
+    assert any(
+        detect_seq[sheet] < finished_seq[other]
+        for sheet in detect_seq
+        for other in finished_seq
+        if sheet != other
+    )
+    assert max_inflight >= 2
+    # Interpretation stays on detect; crop-heavy samples may overlap on pp.* first.
+    assert max_detect >= 2 or max_pp >= 2
 
 
 def test_parallel_run_matches_sequential_outputs(tmp_path, mocker) -> None:

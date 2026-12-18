@@ -43,6 +43,32 @@
     }
   },
   "fieldBlocks": {
+    "OCR_Booklet_No": {
+      "fieldDetectionType": "OCR",
+      "origin": [
+        575,
+        468
+      ],
+      "scanZone": {
+        "margins": {
+          "top": 4,
+          "bottom": 8,
+          "left": 4,
+          "right": 8
+        },
+        "dimensions": [
+          55,
+          48
+        ]
+      },
+      "fieldLabels": [
+        "OCR_Booklet_No"
+      ],
+      "allowlist": "ABCD",
+      "confidenceThreshold": 0.35,
+      "upscale": 4,
+      "useOtsu": true
+    },
     "bookletNo": {
       "origin": [
         595,

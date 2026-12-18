@@ -75,7 +75,7 @@ SAMPLES = [
     sample("experimental/1-timelines-and-dots/two-dots-one-line"),
     sample("experimental/1-timelines-and-dots/two-lines"),
     sample("experimental/1-timelines-and-dots/warp-on-points"),
-    sample("experimental/2-template-shifts"),
+    sample("experimental/2-template-shifts", marks=requires_easyocr),
     sample("experimental/3-feature-based-alignment"),
     sample("experimental/4-doc-refine/crop-curved"),
     sample("experimental/5-ocr", marks=requires_easyocr),
@@ -98,7 +98,7 @@ SAMPLES = [
     sample("community/JoyChopra1298"),
     sample("community/dxuian"),
     sample("community/samuelIkoli"),
-    sample("community/UPSC-mock"),
+    sample("community/UPSC-mock", marks=requires_easyocr),
 ]
 
 

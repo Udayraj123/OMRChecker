@@ -28,6 +28,30 @@
     ]
   },
   "fieldBlocks": {
+    "OCR_Booklet_No": {
+      "fieldDetectionType": "OCR",
+      "origin": [
+        108,
+        488
+      ],
+      "scanZone": {
+        "margins": {
+          "top": 4,
+          "bottom": 10,
+          "left": 4,
+          "right": 12
+        },
+        "dimensions": [
+          220,
+          42
+        ]
+      },
+      "fieldLabels": [
+        "OCR_Booklet_No"
+      ],
+      "allowlist": "0123456789",
+      "confidenceThreshold": 0.55
+    },
     "Booklet_No": {
       "fieldDetectionType": "BUBBLES_THRESHOLD",
       "bubbleFieldType": "QTYPE_INT_FROM_1",
