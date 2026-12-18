@@ -153,30 +153,77 @@ def test_field_block_empty_value_in_concatenated_answers(mocker):
     assert get_score() == -1 + 1 + 0 + 0 + 1
 
 
-def test_field_block_empty_value_in_answer_key_image(mocker):
-    def run_with_questions(questions_in_order):
+BONUS_FOR_ALL_MARKING = {"correct": "3", "incorrect": "3", "unmarked": "3"}
+BONUS_ON_ATTEMPT_MARKING = {"correct": "3", "incorrect": "3", "unmarked": "0"}
+
+
+def test_field_block_empty_value_in_bonus_sections(mocker):
+    def run_with_bonus_marking(marking):
         def modify_evaluation(evaluation):
-            # The sheet is its own answer key
-            evaluation["source_type"] = "csv"
             evaluation["options"] = {
-                "answer_key_csv_path": "answer_key.csv",
-                "answer_key_image_path": "sample.jpg",
-                "questions_in_order": questions_in_order,
+                "questions_in_order": ["q170_171", "q172_173", "q174"],
+                "answers_in_order": ["DB", "DB", "D"],
+            }
+            evaluation["marking_schemes"]["BONUS_SECTION"] = {
+                "questions": ["q172_173", "q174"],
+                "marking": marking,
             }
 
-        return run_with_field_block_empty_value(mocker, modify_evaluation)
+        exception = run_with_field_block_empty_value(mocker, modify_evaluation)
+        assert exception == "No Error"
+        return get_score()
 
-    assert run_with_questions(["q170_171", "q175"]) == "No Error"
+    # "DB" is correct. The blank "--" and "-" are unmarked, which gets the bonus
+    # when it is for all, and nothing when it is only for an attempt
+    assert run_with_bonus_marking(BONUS_FOR_ALL_MARKING) == 1 + 3 + 3
+    assert run_with_bonus_marking(BONUS_ON_ATTEMPT_MARKING) == 1 + 0 + 0
+
+
+def run_with_answer_key_image(mocker, questions_in_order, bonus_questions=None):
+    def modify_evaluation(evaluation):
+        # The sheet is its own answer key
+        evaluation["source_type"] = "csv"
+        evaluation["options"] = {
+            "answer_key_csv_path": "answer_key.csv",
+            "answer_key_image_path": "sample.jpg",
+            "questions_in_order": questions_in_order,
+        }
+        if bonus_questions is not None:
+            evaluation["marking_schemes"]["BONUS_SECTION"] = {
+                "questions": bonus_questions,
+                "marking": BONUS_FOR_ALL_MARKING,
+            }
+
+    return run_with_field_block_empty_value(mocker, modify_evaluation)
+
+
+def test_field_block_empty_value_in_answer_key_image(mocker):
+    assert run_with_answer_key_image(mocker, ["q170_171", "q175"]) == "No Error"
     assert get_score() == 2
 
     # Neither a blank answer nor an answer with a blank field can be an answer key
     log_error = mocker.spy(logger, "error")
     for question in ["q172_173", "q174", "q168_169"]:
-        exception = run_with_questions(["q170_171", question])
+        exception = run_with_answer_key_image(mocker, ["q170_171", question])
         assert exception.startswith("Found empty answers in file")
         log_error.assert_called_with(
             f"Found empty answers for questions: ['{question}'], empty values used: ['-']"
         )
+
+
+def test_bonus_question_in_answer_key_image(mocker):
+    # A marked answer is scored by the marking of its bonus section
+    exception = run_with_answer_key_image(
+        mocker, ["q170_171", "q175"], bonus_questions=["q175"]
+    )
+    assert exception == "No Error"
+    assert get_score() == 1 + 3
+
+    # A bonus for all does not make a blank answer an answer key
+    exception = run_with_answer_key_image(
+        mocker, ["q170_171", "q174"], bonus_questions=["q174"]
+    )
+    assert exception.startswith("Found empty answers in file")
 
 
 def test_question_response_empty_values():
