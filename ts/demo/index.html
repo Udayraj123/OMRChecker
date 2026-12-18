@@ -25,6 +25,11 @@
       .ok {
         color: #0a7a3d;
       }
+      #metrics-text {
+        font-size: 12px;
+        background: #f6f6f6;
+        padding: 0.5rem;
+      }
       .bad {
         color: #b00020;
         font-weight: 600;
@@ -37,7 +42,10 @@
       The page crop, marker alignment, bubble reading and CSV assembly run in
       TypeScript, inside this page. Sheets are read locally; nothing is uploaded. Sample
       1 uses marker alignment; the other samples run the template-driven chain (optional
-      CropPage, then bubble reading) and are compared with their Python CSV.
+      CropPage, then bubble reading) and are compared with their Python CSV. To scrub a
+      saved folder run, open
+      <a href="replay.html">pipeline.v1 replay</a> and load
+      <code>run_events.ndjson</code>.
     </p>
     <p>
       Sample:
@@ -46,6 +54,16 @@
       or upload a sheet for the selected template:
       <input id="file" type="file" accept="image/*" disabled />
     </p>
+    <p>
+      Folder: <button id="run-folder" disabled>Run a folder of sheets</button>
+      <span id="folder-note"></span>
+    </p>
+    <div id="folder-panel" hidden>
+      <progress id="folder-progress" value="0" max="1"></progress>
+      <span id="folder-counts"></span>
+      <pre id="metrics-text"></pre>
+      <div id="folder-downloads"></div>
+    </div>
     <p id="status">Starting...</p>
     <div id="result"></div>
     <canvas id="threshold-chart" height="260" style="margin-top: 1rem"></canvas>

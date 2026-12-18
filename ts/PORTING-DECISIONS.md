@@ -174,7 +174,7 @@ production keeps calling cv2.
 | Drawing, kernel scope (D23) | `utils/drawing.py`, `algorithm/template/layout/template_drawing.py` | Drawn through the shim surface; not in pure modules (D6, D9). `getTextSize` is missing from OpenCV.js, so text sizing waits for a decision. |
 | Drawing, not yet ported | `ml/sample_sheets.py` (`rectangle`, `perspectiveTransform`) | Deferred prototype (`chore(deferred)`). |
 | SIFT/ORB/BFMatcher, blocked | `processors/FeatureBasedAlignment.py`, `algorithm/template/alignment/sift_matcher.py` | Out of port scope until OpenCV.js has SIFT (see **Library replacement policy (TS port)**). |
-| ML prototype, deferred | `src/ml/distortion.py`, `src/ml/geometry_corrector.py` | Not ported (`chore(deferred)`). ML tests live at `src/ml/tests/` (outside the default `testpaths`; run `uv run pytest src/ml/tests`). |
+| ML geometry corrector (Python-only) | `src/ml/distortion.py`, `src/ml/geometry_corrector.py`, `src/ml/pipeline_corrector.py` | Still not ported. Python production hook is optional and off by default (`config.extensions.training.geometry_corrector`). See **Geometry corrector production hook (2026-12-10)**. ML unit tests: `uv run pytest src/ml/tests`. |
 
 **Gaps that block generating the kernel from Python** (measured by probing python2ts 1.4.3):
 - Two-dimensional image slices (`gray[y0:y1, x0:x1]`) emit `slice(gray, [y0, y1], [x0, x1])`. The generator must map them to `cv2.roi`, and that mapping needs a test. Until then, port code cannot slice images.
@@ -856,6 +856,36 @@ Recorded pandas CSV behaviour from Python and ported the writer and answer-key r
 - Gates: `npm test` 157 pass; `check:generated` 31 current; preflight 0; pytest port and architecture 223 passed, 109 xfailed; ruff and pyright clean.
 - Next: the colour consumer (no TS reader yet), the call-site migration of `answer_key_sources.py`, `directory_handler.py` and `parsing.py`, and the Chart.js debug-plot port each need a Python recorder first; the browser smoke test needs the user.
 
+### OCR and barcode readers (2026-12-10)
+
+- Shared contract in Python first: `text_normalize.py` (pure whitespace and charset rules, no `re`), `text_candidate.py` (`TextCandidate`, filter, sort and best-candidate selection) and `text_reader.py` (`TextReader` base). EasyOCR and pyzbar are thin adapters over these. The TS port of `text_normalize` and `text_candidate` is generated; fixtures are `ts/fixtures/text_normalize_cases.json` and `ts/fixtures/text_candidate_cases.json`.
+- Python whitespace equals CPython `str.isspace()` (29 code points, checked over all code points).
+- Confidence scales differ by library and are kept as the library reports them on the Python side. TS adapters map tesseract 0 to 100 onto 0 to 1; zxing reports a decode as 1, the same as pyzbar `quality` (measured on `samples/experimental/6-qrcode`).
+- Known parity quirk, kept on purpose: EasyOCR `get_single_text_detection` drops a read whose confidence equals the threshold, while the multi-read path keeps it. The oracle is Python, so the TS port follows the same rule.
+- Ground truth for adapters: OCR zone `ts/fixtures/ocr/ocr_zone_booklet_code.png` reads `M` (Python EasyOCR `OCR_BOOKLET_CODE`); QR reads `this will contain papercode` on `samples/experimental/6-qrcode`.
+- `require_index` gained a string overload in `py_runtime.ts`; `ord` is registered in `REGISTERED_CALLS` and implemented as `py_runtime.ord`.
+- Wired 2026-12-10 for barcode fields (see **Text fields in the sheet chain (2026-12-10)**). OCR fields are wired through the same path but have no end-to-end sample yet.
+
+### Text fields in the sheet chain (2026-12-10)
+
+- Barcode fields run end to end in TypeScript: `samples/experimental/6-qrcode` (three sheets) is in the sample gate and in the browser demo. The browser output matches Python's `barcode` column (`this will contain papercode`).
+- Python reads a text zone from the normalized grey image (after the resize to `templateDimensions` and the normalize step), not from the raw scan. The TS chain does the same.
+- Zone geometry: `ts/fixtures/text_zone_cases.json` (from `src/tests/port/test_text_zone_fixture.py`) is checked by `text_field.test.ts`. A zone that runs past the image is clipped, as `ShapeUtils.extract_image_from_zone_rectangle` does.
+- A `Mat` cloned from an ROI keeps the parent's row stride, so `cropZone` uses the shim's `crop` (a copy), not `clone()`.
+- Single read: barcode and OCR both call `get_single_text_detection(..., 0.8)` in Python; TS uses generated `best_candidate` with the same threshold.
+- zxing: the adapter imports `zxing-wasm/reader` and the demo serves `zxing_reader.wasm` through `setZxingWasmUrl`. The bare `zxing-wasm` entry is the full build (`zxing_full.wasm`), and pairing it with the reader wasm trapped in the browser ("memory access out of bounds").
+- The demo bundle injects `Buffer` (npm `buffer@6.0.3`, `demo/buffer_inject.ts`): csv-parse reads `Buffer` at load time, and the page failed with "Buffer is not defined" before this change.
+- The threshold chart is skipped for sheets with no bubble fields; the demo logs the stack of a failed run.
+- Not yet: `samples/experimental/5-ocr` needs `CropOnMarkers` `TWO_DOTS_ONE_LINE`, which the TS chain refuses ("preprocessors not yet ported"). OCR fields have the reader (`tesseract_reader.ts`) and the zone path, but no end-to-end sample until that preprocessor is ported.
+- OCR in the browser (2026-12-10): the demo serves tesseract's worker, the SIMD, relaxed-SIMD and plain LSTM cores, and the English model (`assets/ocr/`), and `createOcrTextReaders` takes those paths. A headless Chromium probe reads the booklet-code zone as `M` (confidence 0.92), matching Python. Chromium picks the relaxed-SIMD core, so that core must be served. OCR loads on the first OCR field only (about 16 MB of assets).
+- The demo's list had `1-mobile-camera/sheet1.jpg` twice: `build_demo.mjs` added sample 1 by hand after it had moved into `sample_cases.json`. The hand-added entry is removed; the list has 36 unique ids.
+
+## Metrics / PassPlan modules (2026-12-12)
+
+Python layout (see **Package layout** in `docs/v2/Metrics-Field-Pass-Plan.md`): `src/core/metrics/` (registry, listener, telemetry), `src/core/run_log/` (events, topology), `src/visualizers/` + `plugins/`, and `src/algorithm/template/detection/schedule/` (`pass_plan`, `aggregates_bag`) with `bubble_pass_schedule.py` under `bubbles_threshold/`. Inventory: schedule/bag/`bubble_pass_schedule` are `ported` and generated; ThreadPool host, telemetry, topology, and visualizers stay `out_of_scope`. Do not generate `ThreadPoolExecutor`. L4 drain/fork / branch re-run was removed: plugins consume recorded `run_events.ndjson` only.
+
+Bubble paths: `decide_sheet` (Python sequential oracle), `schedule_bubble_sheet` (generated PassPlan path; TS `bubble_stage.decideSheet` calls it), `TemplateFileRunner` (production). `pass_plan.py` keeps four private helpers (`_find_wave`, `_upsert_wave`, `_merge_waves`, `_order_waves`). Manifest `constants` lists `KIND_*` / `PHASE_*` so generated siblings import them (no local string copies). `Record<string, object>` from `dict[str, object]` is rewritten to `Record<string, unknown>` in `generate.mjs`.
+
 ## Hand-written exceptions
 
 Every hand-written TS module that holds Python logic is listed here with its reason and migration target (see **Python to TypeScript porting** in `AGENTS.md`).
@@ -870,12 +900,13 @@ Every hand-written TS module that holds Python logic is listed here with its rea
 | `runtime/pandas_csv_shim.ts` | Exempt (runtime) | Matches pandas CSV writes (`QUOTE_NONNUMERIC`, doubled quotes, `\n` endings) and the answer-key reader (`csv-parse` and `arquero`); oracle `ts/fixtures/pandas_csv_cases.json` from `src/tests/port/pandas_csv_fixture.py` | Callers move when `answer_key_sources.py`, `directory_handler.py` and `parsing.py` are ported |
 | `utils/colour_bgr.ts` | Exempt (hand-written conversion) | Ports `MathUtils.convert_to_bgr` only (matplotlib named colours and hex to BGR); oracle `ts/fixtures/bgr_colour_cases.json` from `src/tests/port/bgr_colour_fixture.py` | Generated module when `src/utils/math.py` is in the manifest |
 | `app/threshold_chart.ts` | Exempt (new debug view) | Chart.js config for the global threshold plot; the matplotlib plot itself is debug-only and not ported; the deterministic parts are checked against matplotlib by `ts/fixtures/threshold_plot_cases.json` (from `src/tests/port/threshold_plot_fixture.py`) | None; the demo panel is the next step |
+| `app/field_op_projections.ts` | Exempt (metrics mirror) | Mirrors `project_field_op_counts` / `project_field_op_duration_histogram` from `events.py`; that module stays out of scope (NDJSON I/O + visualizers). Oracle `ts/fixtures/field_op_projections_cases.json` from `src/tests/port/field_op_projections_fixture.py` | None unless `events.py` projections are split into a generated pure module |
 | `browser` decoding (`demo/browser_image.ts`) | Exempt (adapter) | Browser image read: JPEG through the WASM decoder, other formats on canvas | None |
 | `jpeg_gray.ts` | Exempt (runtime) | Calls the WASM JPEG decoder (grey: Y channel; colour: RGB then OpenCV.js `cvtColor`, 2026-12-09) and wraps `Mat` creation | None |
 | `wasm/jpeg_gray/decode_gray.c`, `jpeg_gray.d.mts` | Exempt (native shim) | C entry point (`decode_gray`, `decode_rgb`) over libjpeg-turbo 3.1.2 and its hand-written typings; `jpeg_gray.mjs` and `.wasm` are generated by `build_jpeg_gray.sh` from pinned inputs | None |
 | `webp_gray.ts`, `wasm/webp_gray/decode_gray.c`, `webp_gray.d.mts` | Exempt (runtime and native shim) | Calls the WASM libwebp 1.5.0 decoder (RGB, then cv2's fixed-point BGR2GRAY) and wraps `Mat` creation; `webp_gray.mjs` and `.wasm` are generated by `build_webp_gray.sh` (fetches libwebp 1.5.0, sha256-checked, and needs emscripten 7.0.3; 2026-12-09) | None |
 | `crop_page.ts` | Migration debt | CropPage pipeline (contour search, warp) is hand-written cv2 code; option defaults, resolution and morph predicate now come from `crop_page_options.gen.ts` | Move contour selection and warp steps into pure generated functions, keep cv2 calls only |
-| `bubble_stage.ts` | Migration debt | Wraps generated decisions (`sheet_decisions`, `interpretation_pass`, `bubble_read_rect`); the OpenCV bubble mean and CSV assembly stay hand-written | Move the remaining pure field logic into the manifest |
+| `bubble_stage.ts` | Migration debt | `decideSheet` calls `schedule_bubble_sheet.gen.ts`; OpenCV bubble mean and CSV assembly stay hand-written | Move remaining OpenCV-facing glue into thinner adapters |
 | `template_sheet.ts` | Migration debt | Re-states `TemplateFileRunner.read_omr_response` flow | Generate the pure steps, keep cv2 calls only |
 | `sheet_detection_error.ts` | Exempt (runtime) | Error type raised by the port's CropPage path | None |
 | `folder_source.ts` | Exempt (adapter) | File System Access adapters: source (`values()`, `getFile()`) and sink (`getFileHandle`, `createWritable` appending at `seek(size)`); planning and row text come from `folder_plan.gen.ts` | Sub-folder recursion and CSV rows move to generated code when `entry.py` is ported further |
@@ -895,7 +926,7 @@ Known gap: intermediate layer commits do not import every `src` module (AGENTS.m
 ### Fold of 2026-12-08 (tree-based, tag `fold-2026-12-08`)
 
 Decision (user): fold all changes into the correct layer commits and make the tip build. Backup: `backup/pre-fold-2026-12-08`.
-Method: each new layer commit takes the final content of its own paths (AGENTS.md layer table) and the old commit's content of later layers; the tip tree equals the working tree. Deferred paths (`src/ml/`, `src/processors/helpers/l_corners.py`, `src/tests/processors/test_l_corners.py`, `scripts/generate_distortion_data.py`, `scripts/train_geometry_corrector.py`) belong to `chore(deferred)`. `ts/fixtures/images/` is untracked (git-ignored).
+Method: each new layer commit takes the final content of its own paths (AGENTS.md layer table) and the old commit's content of later layers; the tip tree equals the working tree. Deferred paths (`src/ml/`, `src/processors/helpers/l_corners.py`, `src/tests/processors/test_l_corners.py`, `scripts/generate_distortion_data.py`, `scripts/train_geometry_corrector.py`, `scripts/train_block_shift_corrector.py`) belong to `chore(deferred)`. `ts/fixtures/images/` is untracked (git-ignored).
 
 Import gate (AGENTS.md rule 4; non-test `src` modules, tip has 181): commit 1 `fix(processors,utils)` 10 broken (depends on `src.schemas.defaults`, added by the next layer); commit 2 `feat(schemas)` and commit 3 `feat(detection,template)` 1 broken each (`src/entry.py` from the old commit imports `src.constants`, which this fold deletes in layer 2). Commits 4 to 9 import everything. Tip: full pytest 603 passed, 108 xfailed, coverage 84.39%; `npm test` 151 pass, 0 fail, 0 todo; `check:generated`, preflight, eslint, prettier, `tsc7`, demo build, frontend test, typecheck and build green; ruff and pyright clean.
 The local branch now diverges from `origin/v2/core-tdd-on-master`; pushing needs a force push, which is not done.
@@ -1051,3 +1082,63 @@ Steps to keep the wasm reproducible:
 5. PNG grey reads: rule verified on the 8 sample PNGs (see the 2026-12-09 PNG grey entry). Other PNG variants stay warned at run time (`src/runtime/grey_read_warning.ts`).
 - 2026-12-09, 10:15 PM (fold): the port and docs changes were folded into `feat(port)` (`10e901f1`) and `docs,chore(scripts)` (`7d9ee0c4`) by fixup and autosquash on `origin/master`. Backup: `backup/fold-2026-12-09-pre`; tag `fold-port-docs-2026-12-09`. The fixups skipped git hooks (`--no-verify`). Reason: no Python changed in this fold, so the Python pre-commit hooks do not cover it. The TypeScript checks ran by hand on the same tree: `npm test` 175 pass, eslint and prettier clean, `check:generated` current, `port:preflight` clean, demo typecheck and build, and the browser smoke test on the rebuilt demo.
 - 2026-12-10 (float sum and the Results score): `py_runtime.sum` now follows CPython 3.12+ float summation (Neumaier compensation, final compensation added last), so `sum([0.1]*10)` is `1.0`. Gate: `runtime_cases.jsonl` `sum` ops (recorded from Python 3.14) and explicit tests in `py_runtime.test.ts`. Production marks are always floats (`parse_float_or_fraction`). The Results CSV score is the running loop in `evaluation_meta` (`score += delta`), so the TypeScript bridge (`ts/src/app/sheet_bridge.ts`, `csvScore`) keeps that running total, and `sheet_score` (generated, `sheet_total` = `sum`) is only used by the port's replays. The two differ in the last bit on some sheets (angle-1.jpg: CSV `0.6666666666666685`, `sum` `0.6666666666666687`). Output CSVs are unchanged. The fixture oracles in `src/tests/port/sheet_scoring_fixture.py` now separate the `sum` total from the CSV loop.
+
+- 2026-12-10 (live metrics, TypeScript): `ts/src/app/run_metrics.ts` mirrors `src/core/metrics/registry.py` (same metric names, labels, buckets and text; the golden text is in both test files). It is in-page, not an HTTP endpoint, because a browser cannot listen on a port. The Python side serves `/metrics` (CLI with `processing.metrics_port`, and the FastAPI server). Gate: `ts/src/app/run_metrics.test.ts` and two folder-run tests in `browser_folder.test.ts`.
+- 2026-12-13 (field duration histograms, TypeScript): `ts/src/app/field_op_projections.ts` mirrors the field-op count and duration-histogram projections from `src/core/run_log/events.py` (finer buckets than sheet durations). Gate: `ts/src/app/field_op_projections.test.ts` against `ts/fixtures/field_op_projections_cases.json`.
+
+### Geometry corrector production hook (2026-12-10)
+
+- **Python wiring:** after preprocessors and template alignment, `process_sheet` calls
+  `apply_geometry_corrector_if_enabled` (`src/ml/pipeline_corrector.py`) **only when
+  enabled** (classical path does not import `src.ml.*`). When
+  `config.extensions.training.geometry_corrector.enabled` is true, it loads weights,
+  predicts corner drift, and **nudges scan boxes** (does not resample the page; does not
+  replace mark reading). Default remains `enabled: false`, `weights: ""`.
+  Gate: `src/tests/core/test_ml_optional_imports.py`.
+- **Output stability:** with the flag off, sample CSVs match classical baselines (answer
+  columns identical on `1-mobile-camera`, `2-omr-marker`, `3-answer-key/using-csv`). No
+  sample snapshot change.
+- **First divergent stage when enabled:** scan-box shifts. On sample 1 with a short-trained
+  probe checkpoint, 228/252 boxes moved (typically ~2 px after rounding) while the aligned
+  image stayed byte-identical; file-level fallback threshold drifted (162.57 → 161.52) but
+  field answers stayed identical. That nudge→means→threshold chain is intentional when the
+  flag is on; the TypeScript port does not implement it.
+- **Weights:** never committed (`outputs/`, model `.pt`). Train with
+  `scripts/train_geometry_corrector.py`; point `weights` at the checkpoint.
+- **Gates:** `src/tests/core/test_geometry_corrector_pipeline.py` (defaults off, schema,
+  missing weights, enabled spy, forced-offset nudge, disabled ≡ classical).
+- **Port inventory:** `src/ml/*` stays `out_of_scope` (torch + Python-only optional path).
+
+
+### Block-shift estimator seam (2026-12-10)
+
+- Shared zone math: `alignment_zone.py` (same crops as `gray_alignment_image`).
+- Estimator protocol: `block_shift_estimator.py` (`Null`, `Oracle`, `Sift`, `Ml`).
+  `apply_template_alignment` resolves via `resolve_block_shift_estimator`:
+  ML when `extensions.training.block_shift_corrector.enabled`, else SIFT when an
+  alignment image is loaded, else null. Default remains off. `src.ml.block_shift_model`
+  is imported only on the ML path (SIFT/null stay free of torch modules).
+- Config: `block_shift_corrector` (`enabled`, `weights`, `input_size`); schema + defaults
+  mirror `geometry_corrector`. Weights never committed.
+- Training pairs: `src/ml/block_shift_training.py` / `block_shift_model.py` take the
+  preprocessed alignment image as `reference_gray` so ML sees the same page-zone vs
+  reference-zone pair as SIFT.
+- Stage compare gate: `test_block_shift_stage_compare.py` — image stage stays equal;
+  first possible divergence is scan-box shifts (then responses).
+- SIFT fix: `SiftMatcher.get_matches` no longer draws homography polylines onto the
+  page crop (crop is a view); overlay only on a copy when debug display is on.
+  Measured on `samples/experimental/2-template-shifts/alignment`: answer columns for
+  `omr-1.png` unchanged; `omr-2.jpeg` `q136` changes from `A` (scarred page) to empty
+  (clean page). Intended correction — debug overlay must not affect bubble means.
+  Sample gate updated: `test_run_sample[experimental/2-template-shifts]` amber snapshot.
+- Train CLI: `scripts/train_block_shift_corrector.py` hard curriculum by default —
+  full `maxDisplacement` disk + bubble-scaled shifts + optional JPEG/blur on the page
+  crop; uses all pages matching `--page-glob`; metrics are vs known synthetic labels
+  only (not SIFT). Model is `conv32-64-64` (capacity dominates accuracy here). Writes
+  `outputs/ml/block_shift_corrector/model.pt`.
+- Gates: `test_block_shift_corrector_config.py`, `test_block_shift_apply_resolve.py`
+  (resolve through `apply_template_alignment` + `process_sheet` with flag on),
+  `test_block_shift_stage_compare.py`, estimator/zone/model/training tests.
+- Not ported to TypeScript (SIFT blocked; optional ML stays Python-only).
+  Inventory: `alignment_zone.py`, `block_shift_estimator.py`, `block_shift_model.py`,
+  `block_shift_training.py` are `out_of_scope`.

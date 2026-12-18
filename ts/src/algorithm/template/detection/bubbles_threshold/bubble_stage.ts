@@ -1,16 +1,13 @@
 // Copyright (c) 2024-present Udayraj Deshmukh and other contributors
 // SPDX-License-Identifier: MIT
 
-// Bubble means come from OpenCV.js (D18); the sheet decisions are the generated sheet_decisions.gen.ts.
+// Bubble means come from OpenCV.js (D18); sheet decisions come from the generated PassPlan schedule.
 
 import type { Mat } from "../../../../runtime/cv2_shim.js";
 import { BubblesFieldDetection } from "./bubble_field_detection.gen.js";
+import { schedule_bubble_sheet } from "./bubble_pass_schedule.gen.js";
 import { sheet_thresholding_from } from "./interpretation_pass.gen.js";
-import {
-  decide_sheet,
-  FieldMeans,
-  type SheetDecisions,
-} from "./sheet_decisions.gen.js";
+import { FieldMeans, type SheetDecisions } from "./sheet_decisions.gen.js";
 
 export interface BubbleBox {
   value: string;
@@ -54,5 +51,6 @@ export function decideSheet(
   const means = fields.map(
     (field) => new FieldMeans(field.label, field.values, field.means),
   );
-  return decide_sheet(means, sheet_thresholding_from(thresholding), emptyValue);
+  return schedule_bubble_sheet(means, sheet_thresholding_from(thresholding), emptyValue)
+    .decisions;
 }

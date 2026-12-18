@@ -32,3 +32,8 @@ export * from "./processors/internal/canny_corners.gen.js";
 export * from "./processors/internal/line_morphology.gen.js";
 export * from "./processors/internal/line_selection.gen.js";
 export * from "./algorithm/template/detection/bubbles_threshold/bubble_field_detection.gen.js";
+export * from "./algorithm/template/detection/text_normalize.gen.js";
+export * from "./algorithm/template/detection/text_candidate.gen.js";
+export * from "./algorithm/template/detection/schedule/pass_plan.gen.js";
+export * from "./algorithm/template/detection/schedule/aggregates_bag.gen.js";
+export * from "./algorithm/template/detection/bubbles_threshold/bubble_pass_schedule.gen.js";

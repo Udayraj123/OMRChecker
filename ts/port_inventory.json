@@ -23,6 +23,10 @@
       "status": "todo"
     },
     {
+      "python": "src/algorithm/evaluation/question_scoring.py",
+      "status": "ported"
+    },
+    {
       "python": "src/algorithm/evaluation/scoring_explanation.py",
       "status": "todo"
     },
@@ -31,8 +35,22 @@
       "status": "todo"
     },
     {
+      "python": "src/algorithm/evaluation/sheet_scoring.py",
+      "status": "ported"
+    },
+    {
       "python": "src/algorithm/evaluation/verdict_style.py",
       "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/alignment/alignment_zone.py",
+      "status": "out_of_scope",
+      "reason": "Shared crop math for SIFT/ML block-shift; SIFT path blocked in OpenCV.js, so this seam stays Python-only until alignment is ported."
+    },
+    {
+      "python": "src/algorithm/template/alignment/block_shift_estimator.py",
+      "status": "out_of_scope",
+      "reason": "Block-shift estimator protocol (Null/Oracle/SIFT/ML) and resolve hook; SIFT blocked and optional ML is Python-only."
     },
     {
       "python": "src/algorithm/template/alignment/k_nearest_interpolation.py",
@@ -46,6 +64,10 @@
     {
       "python": "src/algorithm/template/alignment/template_alignment.py",
       "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/schedule/aggregates_bag.py",
+      "status": "ported"
     },
     {
       "python": "src/algorithm/template/detection/barcode/detection.py",
@@ -134,6 +156,15 @@
     },
     {
       "python": "src/algorithm/template/detection/bubbles_threshold/bubble_interpretation.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/bubble_pass_parallel.py",
+      "status": "out_of_scope",
+      "reason": "ThreadPoolExecutor wave host; ThreadPool stays outside generated modules (plan decision 25)."
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/bubble_pass_schedule.py",
       "status": "ported"
     },
     {
@@ -240,8 +271,16 @@
       "status": "todo"
     },
     {
+      "python": "src/algorithm/template/detection/schedule/pass_plan.py",
+      "status": "ported"
+    },
+    {
       "python": "src/algorithm/template/detection/template_file_runner.py",
       "status": "todo"
+    },
+    {
+      "python": "src/algorithm/template/detection/text_candidate.py",
+      "status": "ported"
     },
     {
       "python": "src/algorithm/template/detection/text_field/detection.py",
@@ -268,24 +307,20 @@
       "status": "todo"
     },
     {
+      "python": "src/algorithm/template/detection/text_normalize.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/algorithm/template/detection/text_reader.py",
+      "status": "todo"
+    },
+    {
       "python": "src/algorithm/template/directory_handler.py",
       "status": "partial",
       "reason": "Row bytes match pandas through the generated `csv_row_line` (checked by the shim's oracle test); file-set creation and append orchestration are not ported."
     },
     {
       "python": "src/algorithm/template/layout/custom_columns.py",
-      "status": "ported"
-    },
-    {
-      "python": "src/algorithm/template/layout/output_columns.py",
-      "status": "ported"
-    },
-    {
-      "python": "src/algorithm/evaluation/question_scoring.py",
-      "status": "ported"
-    },
-    {
-      "python": "src/algorithm/evaluation/sheet_scoring.py",
       "status": "ported"
     },
     {
@@ -321,6 +356,10 @@
       "status": "ported"
     },
     {
+      "python": "src/algorithm/template/layout/output_columns.py",
+      "status": "ported"
+    },
+    {
       "python": "src/algorithm/template/layout/template_drawing.py",
       "status": "todo"
     },
@@ -338,8 +377,18 @@
       "status": "todo"
     },
     {
+      "python": "src/core/directory_runner.py",
+      "status": "out_of_scope",
+      "reason": "Per-directory sheet loop shared by the CLI and the Pyodide host; the TS port has its own orchestrator, so this is not ported."
+    },
+    {
       "python": "src/core/estimate_run.py",
       "status": "todo"
+    },
+    {
+      "python": "src/core/metrics/listener.py",
+      "status": "out_of_scope",
+      "reason": "Serves /metrics on a loopback port for the native CLI. A browser cannot listen on a port, so the TS port exposes the registry in-page instead."
     },
     {
       "python": "src/core/process_sheet.py",
@@ -350,9 +399,44 @@
       "status": "todo"
     },
     {
+      "python": "src/core/run_log/events.py",
+      "status": "out_of_scope",
+      "reason": "Python L0 event log, NDJSON I/O, and folder/visualizer projections. Field-op count/histogram reducers are hand-mirrored in ts/src/app/field_op_projections.ts (same pattern as RunMetrics)."
+    },
+    {
+      "python": "src/core/run_log/plant_bays.py",
+      "status": "out_of_scope",
+      "reason": "Coarse plant bay ids for factory3d topology/visualizers; docs FE consumes JS mirrors, not the ts/ OpenCV sheet port."
+    },
+    {
+      "python": "src/core/run_log/preprocessor_preview.py",
+      "status": "out_of_scope",
+      "reason": "Debug JPEG preview attrs for factory3d mid-debug; not part of the browser OMR sheet pipeline."
+    },
+    {
+      "python": "src/core/run_log/timestamps.py",
+      "status": "out_of_scope",
+      "reason": "Wall-clock ISO helpers for run_events.ndjson; factory3d HUD only."
+    },
+    {
+      "python": "src/core/metrics/registry.py",
+      "status": "out_of_scope",
+      "reason": "Prometheus registry for the CLI and server. The browser port has its own hand-written RunMetrics (ts/src/app/run_metrics.ts) with the same names and text."
+    },
+    {
       "python": "src/core/run_reporting.py",
       "status": "todo",
       "reason": "Console summary text; the browser shows the same numbers in its UI."
+    },
+    {
+      "python": "src/core/metrics/telemetry.py",
+      "status": "out_of_scope",
+      "reason": "Python fa\u00e7ade over RunMetrics plus domain events; TS has hand-written RunMetrics."
+    },
+    {
+      "python": "src/core/run_log/topology.py",
+      "status": "out_of_scope",
+      "reason": "Coarse L1 topology for Python replay plugins."
     },
     {
       "python": "src/core/sheet_diagnosis.py",
@@ -378,19 +462,49 @@
       "reason": "Folder planning, sub-folder walk (ts/src/folder_tree.ts), sheet routing and CSV names, headers and rows are generated or planned in TypeScript; folder_run.ts runs one folder with injected sheet processing. Not ported: loading config.json and template.json per folder into the sheet pipeline, the real sheet bridge with scores, and absolute paths."
     },
     {
+      "python": "src/ml/block_shift_confidence.py",
+      "status": "out_of_scope",
+      "reason": "Python-only optional ML; confidence gating for block-shift. Not ported."
+    },
+    {
+      "python": "src/ml/block_shift_constants.py",
+      "status": "out_of_scope",
+      "reason": "Python-only optional ML; shared block-shift defaults. Not ported."
+    },
+    {
+      "python": "src/ml/block_shift_model.py",
+      "status": "out_of_scope",
+      "reason": "Python-only optional ML; torch block-shift net. Not ported."
+    },
+    {
+      "python": "src/ml/block_shift_training.py",
+      "status": "out_of_scope",
+      "reason": "Python-only optional ML training pairs for block-shift. Not ported."
+    },
+    {
+      "python": "src/ml/weights_cache.py",
+      "status": "out_of_scope",
+      "reason": "Python-only optional ML; torch checkpoint path cache. Not ported."
+    },
+    {
       "python": "src/ml/distortion.py",
       "status": "out_of_scope",
-      "reason": "Unwired ML prototype; deferred (AGENTS.md section 4, chore(deferred))."
+      "reason": "Python-only optional ML; torch training data. Not ported."
     },
     {
       "python": "src/ml/geometry_corrector.py",
       "status": "out_of_scope",
-      "reason": "Unwired ML prototype; deferred (AGENTS.md section 4, chore(deferred))."
+      "reason": "Python-only optional ML; torch model. Not ported."
+    },
+    {
+      "python": "src/ml/pipeline_corrector.py",
+      "status": "out_of_scope",
+      "reason": "Python production hook for optional geometry nudge; off by default. Not ported."
     },
     {
       "python": "src/ml/sample_sheets.py",
       "status": "out_of_scope",
-      "reason": "Unwired ML prototype; deferred (AGENTS.md section 4, chore(deferred))."
+      "reason": "Python-only optional ML helpers for training/eval. Not ported."
     },
     {
       "python": "src/processors/AutoRotate.py",
@@ -482,6 +596,18 @@
       "status": "todo"
     },
     {
+      "python": "src/processors/internal/canny_corners.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/processors/internal/line_morphology.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/processors/internal/line_selection.py",
+      "status": "ported"
+    },
+    {
       "python": "src/processors/manager.py",
       "status": "todo"
     },
@@ -539,11 +665,6 @@
       "reason": "Python declarations only: each function is replaced by its py_runtime counterpart through REGISTERED_CALLS (require_key, require_index, contains, set_key), so its body is never transpiled."
     },
     {
-      "python": "src/utils/point_arrays.py",
-      "status": "out_of_scope",
-      "reason": "Declarations only: point_pairs, int_pairs and float32_pairs are replaced by cv2_shim.pointPairs, intPairs and float32Pairs through REGISTERED_CALLS, so the bodies are never transpiled."
-    },
-    {
       "python": "src/utils/checksum.py",
       "status": "todo"
     },
@@ -551,6 +672,10 @@
       "python": "src/utils/constants.py",
       "status": "todo",
       "reason": "Constants are duplicated by hand in TS; generate or export the ones the port uses."
+    },
+    {
+      "python": "src/utils/contour_arc.py",
+      "status": "ported"
     },
     {
       "python": "src/utils/corner_adapters.py",
@@ -561,28 +686,13 @@
       "status": "ported"
     },
     {
-      "python": "src/utils/image_ops.py",
-      "status": "ported"
-    },
-    {
-      "python": "src/utils/rectangle_points.py",
-      "status": "ported"
-    },
-    {
-      "python": "src/utils/contour_arc.py",
-      "status": "ported"
-    },
-    {
-      "python": "src/processors/internal/line_morphology.py",
-      "status": "ported"
-    },
-    {
-      "python": "src/processors/internal/canny_corners.py",
-      "status": "ported"
-    },
-    {
       "python": "src/utils/debug_images.py",
       "status": "todo"
+    },
+    {
+      "python": "src/utils/display_host.py",
+      "status": "out_of_scope",
+      "reason": "Desktop OpenCV window host; the browser has no windows to drive."
     },
     {
       "python": "src/utils/drawing.py",
@@ -616,6 +726,10 @@
       "reason": "Image decode/write and PDF rendering; browser decode exists for images (browser_image.ts), PDF rendering is not ported."
     },
     {
+      "python": "src/utils/image_ops.py",
+      "status": "ported"
+    },
+    {
       "python": "src/utils/interaction.py",
       "status": "out_of_scope",
       "reason": "Desktop OpenCV windows."
@@ -639,6 +753,20 @@
       "python": "src/utils/parsing.py",
       "status": "partial",
       "reason": "`table_to_df` stays Python; its CSV bytes are checked against pandas by the shim's oracle test; the TypeScript explanation writer is `csv_row_line`."
+    },
+    {
+      "python": "src/utils/point_arrays.py",
+      "status": "out_of_scope",
+      "reason": "Declarations only: point_pairs, int_pairs and float32_pairs are replaced by cv2_shim.pointPairs, intPairs and float32Pairs through REGISTERED_CALLS, so the bodies are never transpiled."
+    },
+    {
+      "python": "src/utils/rectangle_points.py",
+      "status": "ported"
+    },
+    {
+      "python": "src/utils/runtime_profile.py",
+      "status": "out_of_scope",
+      "reason": "Runtime capability flags (native, container, pyodide) for Python call sites; the TS port has no runtime profile of its own."
     },
     {
       "python": "src/utils/shapes.py",
@@ -665,23 +793,29 @@
       "status": "todo"
     },
     {
-      "python": "src/processors/internal/line_selection.py",
-      "status": "ported"
+      "python": "src/visualizers/plugins/factory3d_v1.py",
+      "status": "out_of_scope",
+      "reason": "Python L3 factory3d.v1 plugin; browser demo mounts a separate HTML playground."
     },
     {
-      "python": "src/core/directory_runner.py",
+      "python": "src/visualizers/plugins/pipeline_v1.py",
       "status": "out_of_scope",
-      "reason": "Per-directory sheet loop shared by the CLI and the Pyodide host; the TS port has its own orchestrator, so this is not ported."
+      "reason": "Python L3 pipeline.v1 plugin; demo/docs use replay HTML."
     },
     {
-      "python": "src/utils/display_host.py",
+      "python": "src/visualizers/playback.py",
       "status": "out_of_scope",
-      "reason": "Desktop OpenCV window host; the browser has no windows to drive."
+      "reason": "Python PlaybackSession host for L3 plugins."
     },
     {
-      "python": "src/utils/runtime_profile.py",
+      "python": "src/visualizers/contract.py",
       "status": "out_of_scope",
-      "reason": "Runtime capability flags (native, container, pyodide) for Python call sites; the TS port has no runtime profile of its own."
+      "reason": "Python visualizer plugin Protocol and schemas."
+    },
+    {
+      "python": "src/visualizers/replay_html.py",
+      "status": "out_of_scope",
+      "reason": "Writes self-contained replay.html next to NDJSON; not generated into TS."
     }
   ]
 }

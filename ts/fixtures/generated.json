@@ -22,6 +22,7 @@
   "fixtures/pandas_csv_cases.json",
   "fixtures/bgr_colour_cases.json",
   "fixtures/threshold_plot_cases.json",
+  "fixtures/field_op_projections_cases.json",
   "fixtures/oracle/explanations/bonus-marking-IMG_20201116_143512.csv",
   "fixtures/oracle/explanations/using-image-grouping-angle-1.csv",
   "fixtures/oracle/explanations/weighted-answers-adrian_omr.csv",

@@ -406,13 +406,18 @@ export function set_key<V>(mapping: Record<string, V>, key: string, value: V): v
   mapping[key] = value;
 }
 
-// Python list[index]: IndexError when out of range; a negative index counts from the end.
-export function require_index<T>(items: Sequence<T>, index: number): T {
+// Python list[index] and str[index]: IndexError when out of range; a negative index counts from the end.
+export function require_index(items: string, index: number): string;
+export function require_index<T>(items: Sequence<T>, index: number): T;
+export function require_index<T>(
+  items: Sequence<T> | string,
+  index: number,
+): T | string {
   const position = index < 0 ? items.length + index : index;
   if (position < 0 || position >= items.length) {
     throw new Error("IndexError: list index out of range");
   }
-  return items[position] as T;
+  return items[position] as T | string;
 }
 
 // Python dict.get(mapping, key, default). The value is read from JSON-shaped options, so its
@@ -525,3 +530,12 @@ export const statistics = {
     return floatSqrtOfFrac(numerator, denominator);
   },
 };
+
+// Python `ord(char)`: the code point of a one-character string.
+export function ord(char: string): number {
+  const code = char.codePointAt(0);
+  if (code === undefined || char.length === 0) {
+    throw new TypeError("ord() expected a character");
+  }
+  return code;
+}

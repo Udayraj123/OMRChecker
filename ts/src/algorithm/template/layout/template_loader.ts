@@ -17,8 +17,11 @@ import {
   compute_bubble_origins,
   compute_scan_box_origin,
   compute_field_origins,
+  compute_scan_zone_corners,
   LayoutPoint,
 } from "./layout_geometry.gen.js";
+import { corners_to_lists } from "../../../utils/corner_geometry.gen.js";
+import type { TextDetectionType, TextFieldBox } from "../text_field.js";
 
 export interface BubbleFieldType {
   bubbleValues: string[];
@@ -33,6 +36,12 @@ export interface FieldBlockJson {
   labelsGap: number;
   origin: [number, number];
   allowMultiMarked?: boolean;
+  scanZone?: ScanZoneJson;
+}
+
+export interface ScanZoneJson {
+  dimensions: [number, number];
+  margins: { top: number; bottom: number; left: number; right: number };
 }
 
 export interface OutputColumnsJson {
@@ -66,6 +75,7 @@ export interface TemplateField {
 }
 
 const BUBBLES_THRESHOLD = "BUBBLES_THRESHOLD";
+const TEXT_DETECTION_TYPES: readonly string[] = ["OCR", "BARCODE_QR"];
 
 // Python parse_fields: each entry expands to labels, and no label may repeat across entries.
 export function expandFieldLabels(fieldStrings: string[]): string[] {
@@ -115,6 +125,9 @@ export function loadTemplateFields(
   const [bubbleWidth, bubbleHeight] = template.bubbleDimensions;
   const fields: TemplateField[] = [];
   for (const [blockName, block] of Object.entries(template.fieldBlocks)) {
+    if (TEXT_DETECTION_TYPES.includes(block.fieldDetectionType)) {
+      continue;
+    }
     if (block.fieldDetectionType !== BUBBLES_THRESHOLD) {
       throw new Error(`Unsupported field detection type: ${block.fieldDetectionType}`);
     }
@@ -165,8 +178,46 @@ export function loadTemplateFields(
   return fields;
 }
 
+// Python TextField: one scan zone per OCR or barcode block (origin and scanZone; no label grid).
+// The zone is the scan zone grown by its margins, as ShapeUtils.compute_scan_zone_rectangle returns it.
+export function loadTextFields(template: TemplateJson): TextFieldBox[] {
+  const boxes: TextFieldBox[] = [];
+  for (const [blockName, block] of Object.entries(template.fieldBlocks)) {
+    if (!TEXT_DETECTION_TYPES.includes(block.fieldDetectionType)) {
+      continue;
+    }
+    const labels = expandFieldLabels(block.fieldLabels);
+    if (labels.length !== 1) {
+      throw new Error(
+        `${blockName} must have exactly one field label, found ${labels.length}`,
+      );
+    }
+    if (block.scanZone === undefined) {
+      throw new Error(`${blockName} has no scanZone`);
+    }
+    const { dimensions, margins } = block.scanZone;
+    const corners = compute_scan_zone_corners(
+      new LayoutPoint(block.origin[0], block.origin[1]),
+      dimensions[0],
+      dimensions[1],
+      margins.left,
+      margins.right,
+      margins.top,
+      margins.bottom,
+      true,
+    );
+    boxes.push({
+      label: labels[0] ?? blockName,
+      detectionType: block.fieldDetectionType as TextDetectionType,
+      rectangle: corners_to_lists(corners),
+    });
+  }
+  return boxes;
+}
+
 export interface ValidatedLayout {
   fields: TemplateField[];
+  textFields: TextFieldBox[];
   customLabels: Record<string, string[]>;
   // The CSV response columns in output order (TemplateLayout.output_columns).
   responseColumns: string[];
@@ -212,13 +263,18 @@ export function loadValidatedLayout(
 ): ValidatedLayout {
   const checked = openTemplateWithDefaults(userTemplate) as TemplateJson;
   const fields = loadTemplateFields(checked, builtinTypes);
+  const textFields = loadTextFields(checked);
   const customLabels = expandCustomLabels(checked.customLabels ?? {});
   return {
     fields,
+    textFields,
     customLabels,
     responseColumns: responseColumnsFrom(
       checked,
-      fields.map((field) => field.label),
+      [
+        ...fields.map((field) => field.label),
+        ...textFields.map((field) => field.label),
+      ],
       customLabels,
     ),
   };

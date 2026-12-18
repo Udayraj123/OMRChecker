@@ -400,6 +400,74 @@
           "src/algorithm/template/detection/base/detection.py"
         ]
       }
+    },
+    {
+      "python": "src/algorithm/template/detection/text_normalize.py",
+      "functions": [
+        "is_python_space",
+        "clean_text",
+        "filter_text",
+        "strip_text",
+        "collapse_space_runs",
+        "normalize_text"
+      ],
+      "types": []
+    },
+    {
+      "python": "src/algorithm/template/detection/text_candidate.py",
+      "functions": [],
+      "types": [
+        "TextCandidate"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/detection/schedule/pass_plan.py",
+      "functions": [
+        "pass_plan_for",
+        "file_wave_schedule"
+      ],
+      "types": [
+        "PassWave",
+        "PassPlan"
+      ],
+      "constants": [
+        "PHASE_DETECT",
+        "PHASE_REDUCE",
+        "PHASE_INTERPRET",
+        "PHASE_PRODUCE",
+        "PHASE_ANALYTICS",
+        "KIND_BUBBLES_THRESHOLD",
+        "KIND_OCR",
+        "KIND_BARCODE_QR"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/detection/schedule/aggregates_bag.py",
+      "types": [
+        "FieldContribution",
+        "AggregatesBag"
+      ],
+      "functions": [
+        "empty_bag",
+        "bag_extend",
+        "values_by_label",
+        "confidence_by_label",
+        "any_multi_marked"
+      ]
+    },
+    {
+      "python": "src/algorithm/template/detection/bubbles_threshold/bubble_pass_schedule.py",
+      "types": [
+        "BubbleFileContext",
+        "BubbleScheduleResult"
+      ],
+      "functions": [
+        "detect_bubble_field",
+        "reduce_bubble_file_context",
+        "interpret_bubble_field",
+        "contribution_from_decision",
+        "schedule_bubble_sheet"
+      ]
     }
   ]
 }

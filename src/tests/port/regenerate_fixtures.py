@@ -73,6 +73,9 @@ def _write_python_fixtures() -> None:
     from src.tests.port.crop_page_error_fixture import (  # noqa: PLC0415
         write_fixture as write_crop_error_fixture,
     )
+    from src.tests.port.field_op_projections_fixture import (  # noqa: PLC0415
+        write_fixture as write_field_op_projections_fixture,
+    )
     from src.tests.port.field_string_fixture import (  # noqa: PLC0415
         write_fixture as write_field_string_fixture,
     )
@@ -134,6 +137,7 @@ def _write_python_fixtures() -> None:
     write_pandas_csv_fixture()
     write_bgr_colour_fixture()
     write_threshold_plot_fixture()
+    write_field_op_projections_fixture()
 
 
 def _write_pytest_fixtures() -> None:

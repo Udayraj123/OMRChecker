@@ -68,10 +68,9 @@ const declaredTypeOwner = new Map(Object.entries(manifest.declaredTypes ?? {}));
 // import calls into another generated module (python2ts only emits its own runtime imports).
 const ownerOf = new Map(
   manifest.modules.flatMap((entry) =>
-    [...entry.functions, ...(entry.types ?? [])].map((name) => [
-      name,
-      mirrorTs(entry.python),
-    ]),
+    [...entry.functions, ...(entry.types ?? []), ...(entry.constants ?? [])].map(
+      (name) => [name, mirrorTs(entry.python)],
+    ),
   ),
 );
 
@@ -83,6 +82,8 @@ function postProcess(raw, pythonPath, functions, ownTs) {
   text = text.replace(/^\/\/ noqa: TC003\n/m, "");
   // A Python dict annotation is a plain object here; pythonlib's dict is a constructor, not a type.
   text = text.replace(/: dict\b/g, ": Record<string, unknown>");
+  // python2ts maps dict[str, object] to Record<string, object>, which rejects string/number values.
+  text = text.replace(/Record<string, object>/g, "Record<string, unknown>");
   // Names the runtime provides come from py_runtime.js, so the pythonlib import keeps only the rest.
   text = text.replace(/^import \{([^}]+)\} from "pythonlib"\n/m, (line, names) => {
     const kept = names

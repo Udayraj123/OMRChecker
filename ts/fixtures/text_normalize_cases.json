@@ -1,0 +1,4666 @@
+{
+  "spaceRanges": [
+    [
+      9,
+      13
+    ],
+    [
+      28,
+      32
+    ],
+    [
+      133,
+      133
+    ],
+    [
+      160,
+      160
+    ],
+    [
+      5760,
+      5760
+    ],
+    [
+      8192,
+      8202
+    ],
+    [
+      8232,
+      8233
+    ],
+    [
+      8239,
+      8239
+    ],
+    [
+      8287,
+      8287
+    ],
+    [
+      12288,
+      12288
+    ]
+  ],
+  "cases": [
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "   ",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "   ",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "   ",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "   ",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "   ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "   ",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "  ab  cd ",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "ab  cd"
+    },
+    {
+      "text": "  ab  cd ",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "ab cd"
+    },
+    {
+      "text": "  ab  cd ",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "ab "
+    },
+    {
+      "text": "  ab  cd ",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "  ab  cd ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "ab "
+    },
+    {
+      "text": "  ab  cd ",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "a\tb",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a\tb"
+    },
+    {
+      "text": "a\tb",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a\tb"
+    },
+    {
+      "text": "a\tb",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a\tb"
+    },
+    {
+      "text": "a\tb",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "a\tb",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "ab"
+    },
+    {
+      "text": "a\tb",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "a\t\tb",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a\t\tb"
+    },
+    {
+      "text": "a\t\tb",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a b"
+    },
+    {
+      "text": "a\t\tb",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a b"
+    },
+    {
+      "text": "a\t\tb",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "a\t\tb",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a b"
+    },
+    {
+      "text": "a\t\tb",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "\u00a0x\u3000\u3000y\u00a0",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "xy"
+    },
+    {
+      "text": "\u00a0x\u3000\u3000y\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "xy"
+    },
+    {
+      "text": "\u00a0x\u3000\u3000y\u00a0",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "xy"
+    },
+    {
+      "text": "\u00a0x\u3000\u3000y\u00a0",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0x\u3000\u3000y\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\u00a0x\u3000\u3000y\u00a0",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "M\u00e9-42",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "M-42"
+    },
+    {
+      "text": "M\u00e9-42",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "M-42"
+    },
+    {
+      "text": "M\u00e9-42",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "M-4"
+    },
+    {
+      "text": "M\u00e9-42",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "M\u00e9-42",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "M\u00e9-42",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00 ok",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": " ok"
+    },
+    {
+      "text": "\ud83d\ude00 ok",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": " ok"
+    },
+    {
+      "text": "\ud83d\ude00 ok",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": " ok"
+    },
+    {
+      "text": "\ud83d\ude00 ok",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00 ok",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " "
+    },
+    {
+      "text": "\ud83d\ude00 ok",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u001c\u001d a \u001f",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\u001c\u001d a \u001f",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\u001c\u001d a \u001f",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\u001c\u001d a \u001f",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u001c\u001d a \u001f",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "\u001c\u001d a \u001f",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "a\u2028\u2029b",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "ab"
+    },
+    {
+      "text": "a\u2028\u2029b",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "ab"
+    },
+    {
+      "text": "a\u2028\u2029b",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "ab"
+    },
+    {
+      "text": "a\u2028\u2029b",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "a\u2028\u2029b",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "ab"
+    },
+    {
+      "text": "a\u2028\u2029b",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "\t\u3000\u3000 \u001c7\u00a0\t",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "7"
+    },
+    {
+      "text": "\u2028",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "-7\u001c\u001c--7\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7 7"
+    },
+    {
+      "text": "\u4e2da\u00e9\u00e9\ud83d\ude00\u001cB \u3000B\n\u00a0",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\n\u00a0\t\u00a0\n\u4e2d\u00a0a",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\u00a0\u4e2d \u2028 B\u3000\t\ud83d\ude00\nB\t",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": " B B"
+    },
+    {
+      "text": "a\u00a0\u3000\u00a0\u00a0\u3000 ",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7\u3000\tB\u3000B\u2028\na\u3000a",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7aa"
+    },
+    {
+      "text": "\u001c",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\n\u00e97",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "a\ud83d\ude00\u2028 7 -",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a 7 -"
+    },
+    {
+      "text": "B7\u00e9\u4e2d\u3000\u001c-",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B7\u001c-"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "-\t\u3000 \u2028\na\u00a0\t\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " a"
+    },
+    {
+      "text": "\ta\n-\u00e9",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a\n-"
+    },
+    {
+      "text": "B7",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u001c\u00a0\u2028\ud83d\ude00\u00a0B\n\u3000\u4e2d\u00e9\t\u00a0",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B\n"
+    },
+    {
+      "text": "\tB\u2028 \u2028",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B"
+    },
+    {
+      "text": "\u00e9",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u00a0B\t\u3000a\ud83d\ude00-\u00a0\u4e2d",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u00e9\ud83d\ude00\u00a0--B\u30007",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "\t-BB\u4e2d77\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "BB"
+    },
+    {
+      "text": "\u4e2d\u3000\u2028\u2028Baa",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "Baa"
+    },
+    {
+      "text": "\u00e9\u3000\u00a0BaB\u4e2d\ud83d\ude007B\u4e2d",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "BaB7B"
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u2028\ud83d\ude00\u20287\tB\ud83d\ude00\n\u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "\n\t\ud83d\ude00\u3000\ud83d\ude00\t\t\t",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u001c\u00e9\u001c7\ud83d\ude00\t\u3000",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "7"
+    },
+    {
+      "text": "\n",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00\u3000\t7-\u2028--\u3000",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\t7---"
+    },
+    {
+      "text": "\ud83d\ude00\na7\na-aBa\u001c\t",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "\na7"
+    },
+    {
+      "text": "B\u2028\u3000\u00e9\t\ud83d\ude00\u4e2d\u00e9\u00a0",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "B\u00a0B\u001c\u4e2d\u00e9",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "BB\u001c"
+    },
+    {
+      "text": "7a\t 7-\ud83d\ude00\u3000\u3000aB",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7a 7-aB"
+    },
+    {
+      "text": "\u2028a\ud83d\ude00\u001c\u30007\u00e9\t\n\t",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a7"
+    },
+    {
+      "text": "\u4e2d\u4e2d\u001c B\u00e9\ud83d\ude00 \u3000\t\u2028",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\u001c B"
+    },
+    {
+      "text": "\u2028- \t\ta",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7a\ud83d\ude00\nB\n\u3000",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t-\n7\u3000 \ud83d\ude00\u00a0\u001c \u2028\u00e9",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-\n7 "
+    },
+    {
+      "text": "\ud83d\ude00Ba-- \ud83d\ude00\ud83d\ude007",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "Ba-- 7"
+    },
+    {
+      "text": "a",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\u3000\u4e2d\ud83d\ude00-7\u00e9B\ud83d\ude00 \n",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "\n\u001c \u2028\t\ud83d\ude00",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7-\u3000 \u001ca\n\ud83d\ude00",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7- \u001ca\n"
+    },
+    {
+      "text": "B\ud83d\ude0077aa\u00a0\u00a0\t\u2028",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\u001cB\u4e2d\t\n\u001c \n",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\n7 \n-\u2028\u4e2d\u00a0\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7 "
+    },
+    {
+      "text": " \u2028\u001c\u4e2d\u4e2d- \t\u001c7a",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " 7a"
+    },
+    {
+      "text": "\t\u4e2d\u2028\t\ud83d\ude00\u00a0\u00a07\t",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\t7"
+    },
+    {
+      "text": "\ud83d\ude00\ud83d\ude00B\u00e9\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\u3000\n",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\n\t7-B\ud83d\ude00\u20287\u4e2d\u00a0\n\u00e9",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "7-B"
+    },
+    {
+      "text": "\u3000\ud83d\ude00\u001c\ud83d\ude00\n",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "\u001c"
+    },
+    {
+      "text": "\u3000 \u4e2d- aB\ud83d\ude00\u4e2d",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "- aB"
+    },
+    {
+      "text": "\ud83d\ude00\u001c\t\u2028\ud83d\ude00",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\u001c\t"
+    },
+    {
+      "text": "\u4e2d\u00e9-\u00a0\u001c\u4e2d ",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-\u001c"
+    },
+    {
+      "text": "\n\u4e2d",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7 \ud83d\ude00\u3000aB\u001c\u300077",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7 a77"
+    },
+    {
+      "text": "a\ud83d\ude00B\n\u3000\n",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "aB"
+    },
+    {
+      "text": "a\t\u00e9\t\t\u00a0\t-B\u00a0\u4e2d",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a\t\t\t\t-B"
+    },
+    {
+      "text": "\u20287\u00e9\t",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u4e2d\t\u001c\n- \u30007\u00e9 B",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": " - 7 B"
+    },
+    {
+      "text": "a7 \n\t\u2028B\n",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a7 "
+    },
+    {
+      "text": "-\n",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "\u00a0\t\ud83d\ude007-",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "a\u3000-7",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a7"
+    },
+    {
+      "text": "\ud83d\ude00-\u001c",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\n\t\u2028a7\t",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t \u3000\u2028B7",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "\u2028\u3000\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "-\ud83d\ude007a\u00a0\tB\n\n",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7a"
+    },
+    {
+      "text": "B\u3000\n\u00e9B\n",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B\nB"
+    },
+    {
+      "text": "\u2028\u4e2d\u4e2d\t\u3000 \u001c\u001c \u00e9B\n",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " "
+    },
+    {
+      "text": "\n\t\u00e9\u2028\ud83d\ude00\n\u3000",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u20287",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "Ba \u2028\u30007\u00a0\u001c \u00e9",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a 7 "
+    },
+    {
+      "text": "7Ba\u001c\t\u001c7\u30007\u00a0\ta",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "Baa"
+    },
+    {
+      "text": "\u00e9\u00a0 B\u4e2d\u001c\t\n",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": " B"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00\u001c-\n-7BB",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "\u001c-\n"
+    },
+    {
+      "text": "-\u00e9",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "\tB\ud83d\ude00B\u2028\u001c \u001c\u00a0 \u3000",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\n7\u4e2da7\u001c\u4e2d\nB \u001c\u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aB"
+    },
+    {
+      "text": "\n7\u4e2d \u3000B\ud83d\ude00\u4e2d\u00a0\ud83d\ude00\u00a0",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "aa\u3000\u001c B\u00e9",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aaB"
+    },
+    {
+      "text": "B\u4e2d\t\u4e2dB\ud83d\ude00\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\u3000\u00a0\ud83d\ude00 \t7\u3000",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u001c\u4e2d7\u3000\ud83d\ude007",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u00a0\u2028\t \u001c\u00a0\u00e9\n\u3000\u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "7\n\u00e9B\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7\nB"
+    },
+    {
+      "text": "7\u00e9-\u3000\u00a0\u00e9a7 ",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7-a7"
+    },
+    {
+      "text": "a\ud83d\ude00",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "B \u00a0- ",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B -"
+    },
+    {
+      "text": "\u3000\tB\ud83d\ude007\u00a0\u4e2dBaa-",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7aa"
+    },
+    {
+      "text": "\u00a0\u4e2d\u4e2d\nB\n\u00e9\u4e2d\u001c\t\u3000a",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0 \u00a0 \n-B\t7\u001c\u4e2d7",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "77"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7\n\n\ud83d\ude00-\u001c\n-\u2028a\u3000\u00a0",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "7 -"
+    },
+    {
+      "text": "\u3000",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\u3000\ud83d\ude00\u00e9\t-\u00a0",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\t-"
+    },
+    {
+      "text": "\u4e2d\na\u4e2d\u4e2d\n\u00e9\u001c\u00e9",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a "
+    },
+    {
+      "text": "\u3000\u3000\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00e97 ",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "B\u001c\ud83d\ude00\u2028B\u3000",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B\u001cB"
+    },
+    {
+      "text": "7 \u00e9\u3000\n\u3000\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7 "
+    },
+    {
+      "text": "\u00a0\u001c\u4e2dB\n\u00a0\n\ud83d\ude007\ud83d\ude00\u3000-",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B\n\n7-"
+    },
+    {
+      "text": "\u2028\u001c\u2028\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\t",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "B\t7-\u3000\u00a0\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B\t7-"
+    },
+    {
+      "text": "\u00a0 \u3000\u00e9",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u3000\u00a0\u00a0\nB \ud83d\ude00",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B "
+    },
+    {
+      "text": "a\u00e9B\u3000\ud83d\ude00-\u2028\ud83d\ude00\ud83d\ude00\u4e2dBB",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aBBB"
+    },
+    {
+      "text": "\u00e9 7\nB\ud83d\ude00\ud83d\ude00 a\n",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": " 7\n"
+    },
+    {
+      "text": " \u2028\u00e9\ud83d\ude00 -7\u00e9\u3000\u00a0",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": " -7"
+    },
+    {
+      "text": "\t \u2028\ud83d\ude00 \u3000\u00a0\ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": " "
+    },
+    {
+      "text": " \u00e9\u001c\u3000\n\t\u00a0-\u4e2d",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u4e2d\u20287-a7\u3000\ud83d\ude007\u3000\u2028\u4e2d",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "\t\ta\u2028\ud83d\ude00\u001c\t\u2028\u00e9\u3000\u4e2da",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a a"
+    },
+    {
+      "text": "\ud83d\ude00\t\u001c\ud83d\ude00a\u2028-\u3000a\t",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\t\u001ca-a"
+    },
+    {
+      "text": " 77\u3000",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "B\u3000\u3000",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": " \t\u00a0",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u3000\u00e9",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "777\u3000",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00BB-\t\u3000",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "BB"
+    },
+    {
+      "text": "a-BB\u4e2d\u001c\u00a07\u00e9\ud83d\ude00",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a-BB\u001c7"
+    },
+    {
+      "text": "\u2028\n\u3000a",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": " aB\u00a0a-a\ud83d\ude00\u00a0\ud83d\ude00",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "aBa"
+    },
+    {
+      "text": "\u4e2d\n\u2028 \u00e9-\u00a0\t7\u00a07",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " 77"
+    },
+    {
+      "text": "\n\ta\u00a0\u00e9\u00e9B\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "aB"
+    },
+    {
+      "text": "-",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "\n7a\u3000",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7a"
+    },
+    {
+      "text": "\u2028\u3000\u001c\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u00e9\t\u00e97 \u2028 ",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\t7"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "B",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "B \u001c\u4e2dBB\u4e2d\ud83d\ude00 \ud83d\ude00",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "BBB"
+    },
+    {
+      "text": "\u3000\u2028  7\u001c\u3000\u4e2d\ud83d\ude00\n\u00e9",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\n\ud83d\ude00\n\u00e9\t\u2028\u001c \n\u00a0a",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": " a"
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\n\n-a\u3000\u4e2d\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "7\u4e2d\t",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "7"
+    },
+    {
+      "text": " ",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u20287",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "7\ud83d\ude00\u00e9 ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "aa-\ud83d\ude00B\u4e2d\u00e9a\u20287",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aaBa"
+    },
+    {
+      "text": "\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t\n\u4e2d\u2028B-\t\t\n- ",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "B\ud83d\ude00 7\u00e9\u4e2d\n\u00e9\u2028\t\u00a0-",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "\ud83d\ude007-\u001c\u001c\ud83d\ude00",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "7- "
+    },
+    {
+      "text": "\u4e2d \u3000-\u4e2d\u00a0-7\n\n\u001c",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": " --"
+    },
+    {
+      "text": "  \ud83d\ude00",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00\ud83d\ude00\u3000B\u2028\t-\u001c\u2028B\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\u4e2d\u00a0\u3000-\u001c\n",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u001c\u2028\n\u00e9",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u00a0\u00a0\n ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "a-\u4e2d\ud83d\ude00\u00a0\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "\t\u00a0\ud83d\ude00\n\u00a0a\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\na"
+    },
+    {
+      "text": "\t \u001cB\u00a0a\u00e9\u00a0",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "Ba"
+    },
+    {
+      "text": "\u00e9aB \u00a0a\u4e2d",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aBa"
+    },
+    {
+      "text": "\u001c\u00e9a\n\u001c\ta\u2028\u4e2d\t",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a a"
+    },
+    {
+      "text": "-\u4e2d\u3000\u00a0-\u001c\u00e9\u3000\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "--\u001c"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "--a\u3000 \ud83d\ude00a\u00a0",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "--a a"
+    },
+    {
+      "text": " \ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\n\u00a0",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "---\u001c\u2028\u001c\u00e9\ud83d\ude00\u4e2da",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "--- a"
+    },
+    {
+      "text": "\n\u2028a7\u30007\ud83d\ude007",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00a  -a",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aa"
+    },
+    {
+      "text": "\u3000 B\u2028\ud83d\ude00\u2028\u2028-\ud83d\ude00-",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "B\t\u00e9\u00a0a\t \u00a0",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B\ta"
+    },
+    {
+      "text": "-a\u20287",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "-a7"
+    },
+    {
+      "text": "\u00e9\u2028\u4e2d",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u3000\n\t7",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "\u4e2dB\u2028\u00a0\u001c \t\u001c-B\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "BB"
+    },
+    {
+      "text": "\u00e9",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0a\u4e2d",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\u001c\u4e2d\u001cB\ud83d\ude00\u3000\u001c\u00e9\u00a0\u00e9",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "\ud83d\ude00 \u2028\u3000\t",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "a\u4e2d\u4e2d",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\u4e2d\t\u00e9\u001c",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7a- ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7a"
+    },
+    {
+      "text": "\t\u001ca7-\u4e2d\u3000\u00e9-a",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a7--a"
+    },
+    {
+      "text": "\u00a0\u00a0\u3000",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u3000",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\n\u001caa\n\u2028\u00e9a\u2028a\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aaaa"
+    },
+    {
+      "text": "\u4e2d\u00e9\ud83d\ude00\t\u3000-a-BBa",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aBBa"
+    },
+    {
+      "text": "B",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B"
+    },
+    {
+      "text": "-\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "\u2028\n\u001cB\u00e9- \u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u001c",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": " \u00a0\u00e9\n\t \u2028\ud83d\ude00\t\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " "
+    },
+    {
+      "text": "-\u3000\u4e2d\u4e2d\u3000B\n-",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-B\n-"
+    },
+    {
+      "text": "\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "B\u001c\t\u00a0\u00e9\t\u3000\u001cB\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B B"
+    },
+    {
+      "text": "\ud83d\ude00\u001c\u00e9\u2028",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\u001c"
+    },
+    {
+      "text": "\u4e2d\u3000B\ud83d\ude00\u001c7\n\n\ud83d\ude00",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B\u001c7"
+    },
+    {
+      "text": "\u3000\u00a0\u3000\ud83d\ude00\u2028B",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "7\u00e9\n",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t\t7\taB\n\ta\u00a0",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aBa"
+    },
+    {
+      "text": "-\n7\t",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-\n7"
+    },
+    {
+      "text": " \u001c\u00e9\n",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "a7",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": " ",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00e9\ud83d\ude00\u001c\u2028\n\u00a0 \u00e9 \u00a0\u3000",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "77a\n\n\n",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "77a"
+    },
+    {
+      "text": "\u00e9\n",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "B \u3000\u30007\u00e9",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t\n \t\u00e9\n\u4e2d\na ",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "a\ud83d\ude00\n\u00e9a- \u001cB B",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a\na- \u001cB B"
+    },
+    {
+      "text": "a",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\t\u00e9\u001ca\na\u2028B--\u001c\ud83d\ude00",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "-",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "\u00e9B7  ",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B7"
+    },
+    {
+      "text": "\n-\u4e2d",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "B\t \u3000-B\n\n\t\u00a0\u3000",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00e9 7 ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " 7"
+    },
+    {
+      "text": "\u00a0\u00a0\u3000\ud83d\ude00\u2028\u00a0\u2028\u3000a\u3000B ",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "aB"
+    },
+    {
+      "text": "\n\n",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\ud83d\ude00\n",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\u00a07",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "aBa\ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "aBa"
+    },
+    {
+      "text": "\u2028\tB7",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B7"
+    },
+    {
+      "text": "\u4e2d-\u4e2d\u3000-\u00e9",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "--"
+    },
+    {
+      "text": "\t-",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\u3000\u4e2d",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": " B\u00e9-BB\n\ud83d\ude00",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "BBB"
+    },
+    {
+      "text": "B\na\ud83d\ude00\t\n",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "Ba"
+    },
+    {
+      "text": "\t",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t\u00e9",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028\n\u3000\u4e2d\u2028a\u2028B",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "aB"
+    },
+    {
+      "text": "\u3000\ud83d\ude00\n\tB",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " "
+    },
+    {
+      "text": "\u00e9\t\t-\u00e9\u2028 \u4e2d\u00a0\n",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t-\n\u4e2d\u2028\u4e2d",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u2028\t",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7\u4e2d",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": " \u4e2d\u3000\u001ca\u00e9\ud83d\ude00",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "\u001ca"
+    },
+    {
+      "text": "\u4e2d\u4e2d\u2028",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\n ",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00e9a\t\t\u00a07a\u00e9 ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a 7a"
+    },
+    {
+      "text": "\u00e97-\u00a0",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7-"
+    },
+    {
+      "text": "\n\u00a0B\u3000-\n\u3000a\u00e97\u00a0",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B-\n"
+    },
+    {
+      "text": "\u00a0\u4e2d\u001c\t\ud83d\ude00B\u3000\t\u00a0\u001c\u00e9\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "  "
+    },
+    {
+      "text": "\t\u3000a\u00e9\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "\n\u2028\nB\t\u00a0\ud83d\ude00\u001c7-B\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B 7-B"
+    },
+    {
+      "text": " \t \u00a0a\n\ud83d\ude00aa\u4e2d ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "aaa"
+    },
+    {
+      "text": "7\t\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00-\ud83d\ude00\t\u00a0\u00a0\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "a\u4e2d\t--B\u00a0",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aB"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u001c\u001c\n7\u00e9\u4e2da\t\u2028B\ud83d\ude00\n",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7a\tB"
+    },
+    {
+      "text": "BB\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "BB"
+    },
+    {
+      "text": "\t\n\t\u4e2da\u001c\u001c\u00a0\u4e2d\u4e2d\u4e2d",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "- ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "  \u001ca\u3000\n\n\u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "\u001c\u3000\u00a0\n7\n\ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "\u00a0\u3000\ud83d\ude00\u2028 \u00e9\t\u3000 \u2028",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": " "
+    },
+    {
+      "text": "\u00e9\u4e2d\u2028\t\u001c\n\ud83d\ude00 \ud83d\ude00",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u00e9\u001c-a\n \u00e9-\u00e9\u00e9\ud83d\ude00 ",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "B",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\n\ud83d\ude00\ud83d\ude00\u001c",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t7B\t-a\u4e2d",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "7B\t"
+    },
+    {
+      "text": "\ud83d\ude00\u30007\u2028\u00a0B\t\u2028\u3000\u00e9",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7B\t"
+    },
+    {
+      "text": "\u4e2d\t\n\u00e9a\u00e9\na\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aa"
+    },
+    {
+      "text": "\u2028\u00e9",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00\u2028\n\u2028\ud83d\ude00 a\u20287\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": " a7"
+    },
+    {
+      "text": "\u001c",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00e9B\n\u3000 7",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "\u00e9\u4e2d\u00a0\u2028\u2028B\u00e9\t\t\u001c",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "B\u00e9",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "\u001c\u4e2d\ud83d\ude00\u00a0\na\t-",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "\na\t"
+    },
+    {
+      "text": "\t",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "B ",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B"
+    },
+    {
+      "text": "\u00e9\u4e2d\u4e2d7\u4e2d\ud83d\ude00\u001c",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u3000 \ud83d\ude00",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028  7\u001c\ud83d\ude00\t\u30007",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7 7"
+    },
+    {
+      "text": "\u00a07 B\u4e2d-\n\u2028  ",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7 B-"
+    },
+    {
+      "text": "Ba\ud83d\ude00B\u4e2d\n\u2028-",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "7 \ud83d\ude00\n\t7\u2028B-\u3000\u2028",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00e97-\u3000 \n\ud83d\ude00\u3000B7",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7 7"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u3000\n\u3000\u4e2da",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "\u2028\ud83d\ude00\t\u001c\u2028\t\u00a0\u3000a\u3000a",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " aa"
+    },
+    {
+      "text": "B\t77\u3000\u00e9BB\n",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u3000\u4e2d\u4e2d\u3000 -\t-\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": " -\t-"
+    },
+    {
+      "text": "\u4e2d \u001c7B7\u00e97\u001c\u00e9 ",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": " \u001c7B77\u001c"
+    },
+    {
+      "text": "\u00e9\u00a0\u001c\u3000\ud83d\ude00",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t-a aB\u2028\ud83d\ude00\u20287",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-a aB7"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\n\ud83d\ude00\t \u001c\u00a07a\u2028\u00e9\ud83d\ude007",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "aa",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "aa"
+    },
+    {
+      "text": " \u00e9  B\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " "
+    },
+    {
+      "text": "\u00e9-\u00e9a-\u3000\t\u00a0 ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "--",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u00e9aB-\u4e2d-7B-\u4e2d-\u00a0",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t\n",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\u2028\u00e9\u001c",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\t\u3000a",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\nB\u00a077\u3000a\u00a0\u001c\u00a0\u3000",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B77"
+    },
+    {
+      "text": "  a",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\n \u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u00a07\u4e2d7B\u00e9\u3000 7\u2028a",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "77B 7a"
+    },
+    {
+      "text": "\u00a0\u3000\u4e2da",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "BBa",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "BBa"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00\u00a0\u4e2d\u3000\u00e9\u4e2d\u4e2d\u3000\n\u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u3000\u00e9",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": " ",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00e9-7 \u3000\ud83d\ude00\ud83d\ude00\t\ud83d\ude00 ",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-7 "
+    },
+    {
+      "text": "\u00e9\u001c\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\t\u2028\t\u2028\ud83d\ude00 \u00e9\t B \u3000",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": " B"
+    },
+    {
+      "text": "7\t7\u3000-7\u2028\u00e9\u00e9\u3000\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "777"
+    },
+    {
+      "text": "\u4e2dB7\u00e9a\n\n\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7a"
+    },
+    {
+      "text": "\u3000\u00e9-7\ud83d\ude00\u4e2d",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u00e9 \u30007\u2028-\t\u001c7",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": " 7-"
+    },
+    {
+      "text": "\u2028B\ud83d\ude00\ud83d\ude00\u00e9",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B"
+    },
+    {
+      "text": "-\u00e9",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "B\ud83d\ude00\t\u202877\ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "77"
+    },
+    {
+      "text": "\n\u00e9\u00e9-BB\u4e2d\n\u3000\u4e2da",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "\u4e2d7-\u3000-",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "-\u001ca",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-\u001ca"
+    },
+    {
+      "text": "Ba\ud83d\ude00\u001cB- ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "-\u00a0a\u00a0\u2028 \u2028\nB",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a "
+    },
+    {
+      "text": " ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "7B\u00e9\u2028\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "\nB\t\u3000\u001c\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B"
+    },
+    {
+      "text": "\u4e2d\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0B\u3000\ud83d\ude00\u4e2d7\u001c",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u001c7",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00e9\ud83d\ude00",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\t\u4e2d\u4e2dB\u00a0\u2028",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "-\ud83d\ude00 \u001c\n\ud83d\ude00\u4e2d\t\ud83d\ude00\ud83d\ude007\u4e2d",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\n\t",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u2028-B\ud83d\ude00-",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "a\ud83d\ude00 ",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\u4e2d\t",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t \u00a0\u4e2d\u3000a\n\u00e9-",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "7\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7"
+    },
+    {
+      "text": "\u00a0\u00e9\u4e2dB-\t\n\u001c\u3000\u001c",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": " \n\u3000\n\ud83d\ude00 \n",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "a\u00a0",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "-\u3000B\u00a0B\u001c\u2028a\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-BB\u001ca"
+    },
+    {
+      "text": "\u001cB\u2028",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B"
+    },
+    {
+      "text": "B\u00a0a ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u001ca\n7",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a\n7"
+    },
+    {
+      "text": "\n \ud83d\ude00-\u4e2d",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "\u00e9\u00e9  7-\n\u4e2d\u3000\u001c\n",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": " 7-\n"
+    },
+    {
+      "text": "7 \n7\u00e9\u4e2d\u00a0\n\u00e9",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7 7\n"
+    },
+    {
+      "text": "-\t\u00a0\u00a0-\u00e9\u3000",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-\t-"
+    },
+    {
+      "text": "B-\u00a0\u00a0B-\t\u001c -",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B-B- -"
+    },
+    {
+      "text": "B-\ud83d\ude00\ud83d\ude00\u4e2d\n\n\u001c\u00e9\n",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B-\n\n\u001c"
+    },
+    {
+      "text": "\u2028-\u00a0B\n\u3000\u00a0\u2028 \ud83d\ude00",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "B\ud83d\ude00",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B"
+    },
+    {
+      "text": "-7\u3000\tB",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-7\tB"
+    },
+    {
+      "text": "\na\u00e9\u4e2d\u001c\u001c--\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "\u001c-\ud83d\ude00\u00a0\u4e2d\n7a\u00a0\ud83d\ude00\u001c\u001c",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "-\n7"
+    },
+    {
+      "text": "\u00a0\n\u00e9\u4e2d\u4e2d-B\u001c\u3000 \n",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-B"
+    },
+    {
+      "text": "\ud83d\ude00B\u4e2d77",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B77"
+    },
+    {
+      "text": " \u4e2d\u001c\ud83d\ude00\u00e9",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": " BB\ud83d\ude00\u3000-\na\u001c\ud83d\ude00\u3000a",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "BB-\na\u001ca"
+    },
+    {
+      "text": "\t\ud83d\ude00\n B\u2028\u001c7B\u00a0 \ud83d\ude00",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": " B\u001c"
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\u3000\u30007\u00e9\n\ud83d\ude00\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "\ud83d\ude00\n\u00e9\u2028\u3000-\u4e2d\u2028\t\u4e2d\u2028",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "\n-\t"
+    },
+    {
+      "text": "-\u00a0B\u00a0\u00a0 a\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-B a"
+    },
+    {
+      "text": "\t-7\n\u3000\u00e9 \u2028\n",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-7\n"
+    },
+    {
+      "text": "a\ud83d\ude00 \u4e2d\u001cB-",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aB"
+    },
+    {
+      "text": "\u4e2d\n\n\u001c\u00a0a",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "   \u00e9\ud83d\ude00\n7\ud83d\ude00",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "a\u00a0-\u3000-\t",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a--"
+    },
+    {
+      "text": "\u00a0\u2028\u00a0 \u001c--\n-aa",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7\n\u00e9\t\u3000-\ud83d\ude00B-\u00e9\u4e2d\u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "7 \n\u2028a- \u2028\u00e9B",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7 \na- B"
+    },
+    {
+      "text": "\n\u00a07 B\u3000\u4e2da",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "Ba"
+    },
+    {
+      "text": "\u2028\u001ca \t-\u00e9\u20287",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a -7"
+    },
+    {
+      "text": "\n",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "a \u00a07B\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a 7"
+    },
+    {
+      "text": "\u00a0\u001c",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00\u4e2d \ta7\u3000 \n\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " a7"
+    },
+    {
+      "text": "7a \u4e2dB\ud83d\ude00\u001c",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aB"
+    },
+    {
+      "text": "\u2028\u3000a\n\t \u4e2d\u2028\u4e2d",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a "
+    },
+    {
+      "text": "\u2028BB\u4e2dB\u4e2d\u00a0\u2028\nB",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "BBB\nB"
+    },
+    {
+      "text": "\u00e9a\ud83d\ude007\u00a0\n\u3000\t\t-",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a7 "
+    },
+    {
+      "text": "\n  \ud83d\ude00aa",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "aa"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "\t\n\t-\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u001c\u3000\ud83d\ude007",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": " ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\ta\t\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "-\u00a0B\u4e2dB\u001c77B",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "-BB"
+    },
+    {
+      "text": " \n\t-\u3000-7-\u2028\n\u4e2d",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "B\u2028a\u00e9\u20287\u2028\u00a0\ud83d\ude00\u00e9\n7",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "Ba7\n7"
+    },
+    {
+      "text": "\u3000\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "B\u3000\u00a0\u00a0 \ud83d\ude00\u00a0B",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "aa7\u001c",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aa"
+    },
+    {
+      "text": "7\u2028\ta\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7a"
+    },
+    {
+      "text": " a\u00e9\ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "\u001c",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u00e9a\u3000a\u2028\u3000\u00e9\u00a0\ud83d\ude00a\ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "aaa"
+    },
+    {
+      "text": " --7\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "--7"
+    },
+    {
+      "text": "\u4e2d7\u00a0\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "B-\u2028\u00a0-\u00e9",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B--"
+    },
+    {
+      "text": "\u2028-\u2028\u00e9B\u00a0\u3000a\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "-\u2028\n\u00e9-\u2028\u30007\ud83d\ude00\u3000\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u001c\t\ud83d\ude00\ud83d\ude00\n-\u00e9\u001c\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "B-",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B-"
+    },
+    {
+      "text": "-\u2028\t\u4e2d\u4e2d- \ud83d\ude00\t ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " "
+    },
+    {
+      "text": "\u2028\u2028a",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\u001cB\ud83d\ude00",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B"
+    },
+    {
+      "text": "B ",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7\n -\u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\ud83d\ude00-\u3000 \ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "- "
+    },
+    {
+      "text": "aB7",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a7"
+    },
+    {
+      "text": "\ud83d\ude00\u001c-\u3000a\t\u00e9a",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "\u001c-a"
+    },
+    {
+      "text": "\u00e9--\u4e2d",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028 \u00e9-\u001c\u001c\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "\u00a0a\u2028\u001c-\t\u00e9",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u4e2d\u001cB \n7",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "\u001cB "
+    },
+    {
+      "text": "7\u00a07\t\ud83d\ude00\u4e2da\u2028\u00a0",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028\n\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00\u00a0",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t\u3000  \na\u3000 ",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "-\u4e2d7\u00a0\u2028\n\ud83d\ude00\u2028\u4e2d7",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-7\n7"
+    },
+    {
+      "text": "\u3000\u4e2d\t",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "-\u3000\u001ca B\u2028\u001c\u00a0\u001c",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-\u001ca B"
+    },
+    {
+      "text": "\u00e9\u00a0\ta\u001c7- \u00a0\u3000\u00a0\ud83d\ude00",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "\ta\u001c"
+    },
+    {
+      "text": "\u2028\na\ud83d\ude00\u00a0B ",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aB"
+    },
+    {
+      "text": " a\u2028\u00e97",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a7"
+    },
+    {
+      "text": "\u4e2d-\u2028\t7",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "\u20287a\u00a0-\n\nB\t",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "7a-"
+    },
+    {
+      "text": "7",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7"
+    },
+    {
+      "text": "7\u00e9 \u001c\u2028\n",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7"
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\ud83d\ude00",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": " \u001c\u00e97-\u3000\u001c\t\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7- "
+    },
+    {
+      "text": "\u001c\ud83d\ude007\t \t\u00a07 \u00e9\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7 7 "
+    },
+    {
+      "text": "\u00a0 \u4e2d\u00e9\u4e2d\n\u3000B\n7\ud83d\ude00",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028 -\u00e9B\u001c7BB",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-B\u001c7BB"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "-\u2028\t\u3000\u001c \u2028\t",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "B\n\n\ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " "
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t7\u3000\ud83d\ude00\n\ud83d\ude00",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7\n"
+    },
+    {
+      "text": "a\u001c ",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "a\u00e9\u00a0a\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "aa"
+    },
+    {
+      "text": "\ud83d\ude00\ud83d\ude00\u00a07B",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "\u00a0\na B \u00e9\u2028 \u00e9B",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a  "
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "a",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "a\u3000\u00a0",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\u2028\u001c\u3000B7 B",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "BB"
+    },
+    {
+      "text": "a\u00e9\u3000\u2028",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u3000\u00a0 \u001ca\n ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "aa\n\ud83d\ude00 \u001c\na \u001c",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "aa\n \u001c\na"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\tBB -\u4e2d\u4e2d\u00e9",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "BB -"
+    },
+    {
+      "text": " -\u00e9\u00a0-",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "--"
+    },
+    {
+      "text": "\t\ud83d\ude00--- \u001caB7a",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " a7a"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u001c\u001c\u2028\u001c\t\n\n\u001c\n",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "B",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B"
+    },
+    {
+      "text": "\n7",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a07\ud83d\ude00\t\u4e2d",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "\ud83d\ude007\n\n\ud83d\ude00aa\t\u00a0a\ud83d\ude00",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u001c\ud83d\ude00\u00e9\u00a0\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "-Ba",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "Ba"
+    },
+    {
+      "text": "\u001c\n\t\u3000B-\u2028\u001c",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B-"
+    },
+    {
+      "text": "\u00e9-\u00a0",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "\nB\ud83d\ude00\u2028\u3000\n\u2028",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B"
+    },
+    {
+      "text": "\t77-\u2028\t\u3000B\u2028\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "77-\tB"
+    },
+    {
+      "text": "B\u00e9\u4e2d\u00e9\u2028\u00e9\u001c\n B\t ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " "
+    },
+    {
+      "text": " a\u3000a",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "aa"
+    },
+    {
+      "text": "\na\u00e9\u001c 7\u4e2dB \u00e9\n",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a\u001c 7B "
+    },
+    {
+      "text": "\ud83d\ude00\u001ca\u00e9\t\u00a0B\ud83d\ude00\n\nB\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\u001ca\tB B"
+    },
+    {
+      "text": "\na\n\u00a0-\tBB \n",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aBB"
+    },
+    {
+      "text": "7\u2028\n\u00a0\u001c\u20287\t",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7\n\u001c7"
+    },
+    {
+      "text": "\u00a0\u2028\t\n\u2028\u3000-\u4e2d",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "\t \u001c\u001c\u3000 ",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u001c7-\u001c\u00e9  \u4e2d\u2028B",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7- B"
+    },
+    {
+      "text": "\u3000",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\u2028\n\t",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u001c-B\u001c-\ud83d\ude00\n  \u001c\u2028\ud83d\ude00",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": "\u3000\u001ca\u4e2d\u00e9-\ud83d\ude00\t",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a-"
+    },
+    {
+      "text": "\u001c\u001c\u00e9\n\u001c\u00e9 \u4e2d\n",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "aaB\u00a0\u4e2dBa\u001c\u00e9\u4e2d\u4e2d\t",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "aaB"
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "a-\u00e9\u3000\u4e2d\u4e2d\u001c\u4e2d\u4e2d\nB",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a-\u001c\nB"
+    },
+    {
+      "text": "B\u00e9",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\u4e2d\t",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00e9\n7\t\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\n7"
+    },
+    {
+      "text": "\n\u4e2d\n\u4e2d\ud83d\ude00\u001ca\u4e2d\u4e2d\u00a0-",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\n\u001ca-"
+    },
+    {
+      "text": "\u3000",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u4e2d\u00a0\n\ud83d\ude00\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "\t\u001c\u00a0\u00e9-\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-"
+    },
+    {
+      "text": "7B7\u001c\u3000B\u001c\ud83d\ude00\ud83d\ude00\u001c",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "a\u2028\u00e9\ud83d\ude00\u001c\u00a0",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u001c B\u001c\u00e9\u2028\u4e2d",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u4e2d\u00e9\n\t",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u00e9B-\t- ",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B-\t-"
+    },
+    {
+      "text": " 7BBB\u00a0a\u00a0\u2028 ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7a"
+    },
+    {
+      "text": "B-",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": " \ta\u00a0",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "a\t",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u3000\u4e2da\u001cBa ",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u30007",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "7"
+    },
+    {
+      "text": "\u4e2d ",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "7Ba7B",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7a7"
+    },
+    {
+      "text": "a\u3000\ud83d\ude00\u00a0",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": " \u4e2d-B\u3000 \n\u001c\u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "B"
+    },
+    {
+      "text": " \ud83d\ude00\u001cB\t\u2028aa\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\u001cB\taa"
+    },
+    {
+      "text": "\u4e2d\u4e2d  a 77\u00e9 B",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": " a 77 B"
+    },
+    {
+      "text": " \u001c\u00a0",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "-\ud83d\ude00\t\u001c",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u4e2da\tB",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a\tB"
+    },
+    {
+      "text": "\u4e2d\u2028",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\u3000\t\u4e2da\n",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u20287\nBa7a\u3000\u2028\u2028\t",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7\nBa7a"
+    },
+    {
+      "text": "",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "-Ba ",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": " \ud83d\ude00\u20287\u00e9\u4e2d -\u00e9",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "7 -"
+    },
+    {
+      "text": "\n7\u2028\ud83d\ude00\u3000\ud83d\ude00B",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "7B"
+    },
+    {
+      "text": " a\n",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\u2028\u2028\ud83d\ude00",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "B\u2028\ud83d\ude00 7\n7\u001c\t\n\u00e9\u2028",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B 7\n7 "
+    },
+    {
+      "text": "\n\t\u001c\ud83d\ude00a\u00e9 \u001c",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "a-\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "a"
+    },
+    {
+      "text": "-7\t\ud83d\ude00B7\u00a0a\ud83d\ude00\ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "-7\tB7a"
+    },
+    {
+      "text": "\t- -\u2028a\n\u2028\u001c-",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u2028\u00e9\t\n7\tB",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": " 7\tB"
+    },
+    {
+      "text": "",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\n\ud83d\ude00\u00a0a\u00e9\n\u3000",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "a"
+    },
+    {
+      "text": "B7\u00a0\u00e9 \ud83d\ude00 \t7\u2028\u3000a",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "Ba"
+    },
+    {
+      "text": "\u001ca7\n\u2028\u4e2d\u00a0 ",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a7\n"
+    },
+    {
+      "text": "\ud83d\ude007 \u3000\ud83d\ude00\ta\u00e9a\u001c-",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u3000\u00e9\u00a0\n\ud83d\ude00\u001c\u3000\tB\n\u2028",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\u2028 7\u4e2d",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u3000\u3000\u00a0\u3000",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0 a\u00e9\ud83d\ude00\n",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00a0\nB\u00a0-7",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "-B\u00e9\n-Ba",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "-B\n"
+    },
+    {
+      "text": "\ud83d\ude00\na\ud83d\ude00\ud83d\ude00BB-B\ud83d\ude007a",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\naBB-B7a"
+    },
+    {
+      "text": "\ud83d\ude007-\u00a0\t\taa\u4e2d\u2028B\u00e9",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aaB"
+    },
+    {
+      "text": " ",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\u00e9aa",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "aa"
+    },
+    {
+      "text": "\u4e2d\u2028\u4e2d\u001c\u2028",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": " \u3000\u4e2d\u3000 \t\n\u2028-\t",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": ""
+    },
+    {
+      "text": "\t7\u00e9\u001c\n\u2028\u00a0a\u4e2d7",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": " \u2028\u00e9 \t \u00a0\ud83d\ude00",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": " "
+    },
+    {
+      "text": "\u001c\u00a0B\u2028\n\u2028-",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "B\n-"
+    },
+    {
+      "text": "\ud83d\ude00\ud83d\ude00\u00a0\u2028a\u4e2d\u00e9\ud83d\ude00-\nB\u00a0",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aB"
+    },
+    {
+      "text": "\u001ca\ud83d\ude00\n\u001cBB\u001c",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a BB"
+    },
+    {
+      "text": "\na \u3000\u4e2dB",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a B"
+    },
+    {
+      "text": "\u001cB\n\u001ca\u2028\u4e2d7\u00e9",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "B a7"
+    },
+    {
+      "text": "\u00a0B",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": ""
+    },
+    {
+      "text": "a\u00a0\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a"
+    },
+    {
+      "text": "\n\u3000\ta\u3000\t\u3000",
+      "clear": false,
+      "maxLength": 0,
+      "charset": null,
+      "expected": ""
+    },
+    {
+      "text": "\t\u00a0\u4e2d\u00a0\u4e2d\u00e9\u00a0\n\u4e2d\ud83d\ude00\n\u3000",
+      "clear": true,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\n"
+    },
+    {
+      "text": " \u2028a\tB\t7 \u4e2d\u001c\u001c",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "a\tB\t7 "
+    },
+    {
+      "text": "\u00a0\u00a07\u00e9a\u3000\t\n\n",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "7a"
+    },
+    {
+      "text": "\t\t\u00a0\ta--\u00e9a\u00e9",
+      "clear": false,
+      "maxLength": 4,
+      "charset": "aB\u00e9",
+      "expected": "aa"
+    },
+    {
+      "text": "\u4e2d\u001c\u4e2d\u00e9\u00e9\n\n\ud83d\ude00\u3000B",
+      "clear": false,
+      "maxLength": null,
+      "charset": null,
+      "expected": "\u001c\n\nB"
+    },
+    {
+      "text": "\n\u20287\u2028-",
+      "clear": true,
+      "maxLength": null,
+      "charset": "ab7 ",
+      "expected": "7"
+    },
+    {
+      "text": "\n\u2028\u00e9\ud83d\ude00-\n\u20287\u00a0\ud83d\ude00\u001c",
+      "clear": true,
+      "maxLength": 3,
+      "charset": null,
+      "expected": "-\n7"
+    }
+  ]
+}
