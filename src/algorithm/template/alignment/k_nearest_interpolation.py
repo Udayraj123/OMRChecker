@@ -40,6 +40,8 @@ def apply_k_nearest_interpolation_inplace(  # noqa: PLR0913
     margins,
     config,
     k=4,
+    *,
+    write_shifts: bool = True,
 ) -> np.ndarray:
     field_block_name = field_block.name
     displacement_pairs = SiftMatcher.get_matches(
@@ -67,15 +69,18 @@ def apply_k_nearest_interpolation_inplace(  # noqa: PLR0913
         )
         field_block.shifts = old_shifts
 
-    # modify bubble level shifts
     average_shifts = shift_by_field_blocks(
-        field_block, block_image_shifts, anchors_with_displacements, k
+        field_block,
+        block_image_shifts,
+        anchors_with_displacements,
+        k,
+        write_shifts=write_shifts,
     )
 
     if config.outputs.show_image_level >= DebugLevel.ALL:
         block_gray_image_after = block_gray_image.copy()
         old_shifts = field_block.shifts.copy()
-        field_block.shifts = block_image_shifts  # MathUtils.add_points(block_image_shifts, average_shifts)
+        field_block.shifts = block_image_shifts
         FieldBlockDrawing(field_block).draw_field_block(
             block_gray_image_after, shifted=True, thickness=2
         )
@@ -88,14 +93,17 @@ def apply_k_nearest_interpolation_inplace(  # noqa: PLR0913
             ),
         )
 
-    # Method 2: Get affine transform on the bubble coordinates
-
-    # Note: we've assigned shifts to scan boxes already above(shift_by_field_blocks)
     return average_shifts
 
 
-def shift_by_field_blocks(
-    field_block, block_image_shifts, anchors_with_displacements, k, centered=False
+def shift_by_field_blocks(  # noqa: PLR0913
+    field_block,
+    block_image_shifts,
+    anchors_with_displacements,
+    k,
+    centered=False,
+    *,
+    write_shifts: bool = True,
 ):
     # Take average position of all bubbles
     field_block_position = (
@@ -121,15 +129,14 @@ def shift_by_field_blocks(
         field_block_position, anchors_with_displacements, k
     )
 
-    # Method 1: Get average displacement
     average_shifts = np.average(
         [displacement for _anchor_point, displacement in nearest_anchors],
         axis=0,
     ).astype(np.int32)
 
-    # Shift all bubbles
-    for field in field_block.fields:
-        for scan_box in field.scan_boxes:
-            scan_box.shifts = average_shifts
+    if write_shifts:
+        for field in field_block.fields:
+            for scan_box in field.scan_boxes:
+                scan_box.shifts = average_shifts
 
     return average_shifts

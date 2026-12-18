@@ -91,3 +91,63 @@ def plot_global_threshold(
 
     plt.title(plot_title)
     plt.show()
+
+
+def plot_field_local_threshold(
+    items,
+    plot_title: str,
+    local_threshold: float,
+    file_fallback_threshold: float | None = None,
+) -> None:
+    """Per-field mean bars + local_threshold (show_image_level >= ALL / 6)."""
+    if not get_runtime_capabilities().supports_gui_windows:
+        return
+    if not items:
+        return
+    plot_items = sorted(items, key=lambda item: item.mean_value)
+    _, ax = plt.subplots()
+    plot_values = [x.mean_value for x in plot_items]
+    plot_labels = [
+        getattr(getattr(x, "item_reference", None), "name", None)
+        or getattr(getattr(x, "item_reference", None), "bubble_value", None)
+        or str(index)
+        for index, x in enumerate(plot_items)
+    ]
+    bar_container = ax.bar(
+        range(len(plot_items)),
+        plot_values,
+        color="#38bdf8",
+        label=plot_labels,
+    )
+    low = min(plot_values)
+    high = max(plot_values)
+    for line_value in (local_threshold, file_fallback_threshold):
+        if line_value is None:
+            continue
+        low = min(low, float(line_value))
+        high = max(high, float(line_value))
+    margin_factor = 0.1
+    span = high - low
+    plt.ylim(
+        (
+            float(math.ceil(low - margin_factor * span)),
+            float(math.ceil(high + margin_factor * span)),
+        )
+    )
+    ax.bar_label(bar_container, labels=[str(label) for label in plot_labels])
+    ax.set_title(plot_title)
+    ax.axhline(local_threshold, color="green", ls="--", linewidth=4).set_label(
+        f"local_threshold={round(float(local_threshold), 1)}"
+    )
+    if file_fallback_threshold is not None:
+        ax.axhline(
+            float(file_fallback_threshold),
+            color="gray",
+            ls=":",
+            linewidth=2,
+        ).set_label(f"file_fallback={round(float(file_fallback_threshold), 1)}")
+    ax.legend()
+    ax.set_ylabel("Mean intensity")
+    ax.set_xlabel("Bubble (sorted by mean)")
+    plt.title(plot_title)
+    plt.show()

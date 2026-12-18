@@ -106,22 +106,25 @@ class SiftMatcher:
             dst = cv2.perspectiveTransform(pts, homography_matrix)
             logger.debug(f"SIFT: {field_block_name}: homography dst points", dst)
 
-            gray_image = cv2.polylines(
-                gray_image,
-                [dst.astype(np.int32)],
-                True,  # noqa: FBT003
-                155,
-                3,
-                cv2.LINE_AA,
-            )
-
         else:
             logger.critical(
                 f"Not enough matches are found - {len(good)}/{MIN_MATCH_COUNT}"
             )
             matches_mask = None
+            dst = None
 
         if config.outputs.show_image_level >= DebugLevel.ALL:
+            # Crop is a view of the page — never draw on gray_image in place.
+            display_gray = gray_image.copy()
+            if dst is not None:
+                cv2.polylines(
+                    display_gray,
+                    [dst.astype(np.int32)],
+                    True,  # noqa: FBT003
+                    155,
+                    3,
+                    cv2.LINE_AA,
+                )
             draw_params = {
                 "matchColor": (0, 255, 0),  # draw matches in green color
                 "singlePointColor": None,
@@ -133,7 +136,7 @@ class SiftMatcher:
             display_feature_matches = cv2.drawMatches(
                 alignment_image,
                 source_features,
-                gray_image,
+                display_gray,
                 destination_features,
                 good,
                 None,

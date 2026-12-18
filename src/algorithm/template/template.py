@@ -127,7 +127,13 @@ class Template:
     def get_evaluations_dir(self):
         return self.directory_handler.path_utils.evaluations_dir
 
-    def read_omr_response(self, input_gray_image, colored_image, file_path):
+    def read_omr_response(
+        self,
+        input_gray_image,
+        colored_image,
+        file_path,
+        event_trace=None,
+    ):
         # Convert posix path to string
         file_path = str(file_path)
 
@@ -143,7 +149,7 @@ class Template:
         gray_image, colored_image = ImageUtils.normalize(gray_image, colored_image)
 
         raw_omr_response = self.template_file_runner.read_omr_and_update_metrics(
-            file_path, gray_image, colored_image
+            file_path, gray_image, colored_image, event_trace=event_trace
         )
 
         concatenated_omr_response = self.get_concatenated_omr_response(raw_omr_response)

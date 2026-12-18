@@ -15,10 +15,22 @@ from src.algorithm.template.layout.output_columns import (
     missing_output_columns,
     sorted_output_columns,
 )
+from src.core.run_log.kinds import (
+    KIND_FILE_LOCATED,
+    preprocessor_kind,
+    preprocessor_step_kind,
+)
+from src.core.run_log.preprocessor_preview import (
+    should_export_preview_steps,
+    write_preprocessor_previews,
+)
+from src.core.run_log.topology import preprocessor_junction_id
+from src.core.run_log.trace import optional_span
 from src.processors.constants import FieldDetectionType
 from src.processors.manager import PROCESSOR_MANAGER
 from src.utils.constants import BUILTIN_BUBBLE_FIELD_TYPES
 from src.utils.exceptions import InputConfigurationError
+from src.utils.file import PathUtils
 from src.utils.image import ImageUtils
 from src.utils.interaction import InteractionUtils
 from src.utils.logger import logger
@@ -150,14 +162,84 @@ class TemplateLayout:
                     ),
                 )
 
-            # Apply filter
-            (
-                gray_image,
-                colored_image,
-                next_template_layout,
-            ) = pre_processor.resize_and_apply_filter(
-                gray_image, colored_image, next_template_layout, file_path
+            # Apply filter (optional hierarchical span under omr.file.preprocessing)
+            trace = sheet_context.event_trace
+            pp_kind = preprocessor_kind(pre_processor_name)
+            step = _preprocessor_primary_step(pre_processor_name, pre_processor)
+            junction_bay = preprocessor_junction_id(pre_processor_name)
+            pp_attrs: dict[str, object] = {
+                "preprocessor": pre_processor_name,
+                "bay": junction_bay,
+            }
+            step_attrs: dict[str, object] = dict(pp_attrs)
+            # Enter bay when work starts so parallel sheets show on pp.* while
+            # cropping; post_preprocessing located moves them to detect after.
+            if trace is not None:
+                trace.mark_point(
+                    KIND_FILE_LOCATED,
+                    attrs={
+                        "bay": junction_bay,
+                        "junction": pp_kind,
+                        "preprocessor": pre_processor_name,
+                    },
+                )
+            # Capture before resize_and_apply_filter so pre|post includes
+            # per-processor processingImageShape resizes in the loop.
+            preview_pre_image = (
+                gray_image.copy()
+                if (
+                    sheet_context.preprocessor_preview_dir is not None
+                    and trace is not None
+                )
+                else None
             )
+            with (
+                optional_span(trace, pp_kind, attrs=pp_attrs) as pp_span,
+                optional_span(
+                    trace,
+                    preprocessor_step_kind(pre_processor_name, step),
+                    parent_id=pp_span,
+                    attrs=step_attrs,
+                ),
+            ):
+                (
+                    gray_image,
+                    colored_image,
+                    next_template_layout,
+                ) = pre_processor.resize_and_apply_filter(
+                    gray_image,
+                    colored_image,
+                    next_template_layout,
+                    file_path,
+                )
+                metrics = _preprocessor_run_metrics(pre_processor)
+                if metrics and trace is not None:
+                    pp_attrs.update(metrics)
+                    step_attrs.update(metrics)
+                if (
+                    preview_pre_image is not None
+                    and sheet_context.preprocessor_preview_dir is not None
+                    and trace is not None
+                ):
+                    sheet_stem = PathUtils.remove_non_utf_characters(
+                        Path(file_path).stem
+                    )
+                    pp_snake = pp_kind.removeprefix("omr.file.preprocessor.")
+                    mid_steps = getattr(pre_processor, "last_preview_steps", None) or []
+                    preview_attrs = write_preprocessor_previews(
+                        pre_image=preview_pre_image,
+                        post_image=gray_image,
+                        preview_dir=sheet_context.preprocessor_preview_dir,
+                        sheet_stem=sheet_stem or "sheet",
+                        preprocessor_snake=pp_snake,
+                        mid_steps=mid_steps,
+                        include_steps=should_export_preview_steps(
+                            config.outputs,
+                            pre_processor_name,
+                        ),
+                    )
+                    pp_attrs.update(preview_attrs)
+                    step_attrs.update(preview_attrs)
 
             # Show After Preview
             if show_preprocessors_diff[pre_processor_name]:
@@ -463,3 +545,27 @@ class TemplateLayout:
                 # "global_empty_val",
             ]
         }
+
+
+def _preprocessor_primary_step(name: str, pre_processor: object) -> str:
+    """Map known preprocessors onto the hierarchical step name under that processor."""
+    if name == "CropOnMarkers":
+        options = getattr(pre_processor, "options", {})
+        marker_type = options.get("type") if isinstance(options, dict) else None
+        if marker_type == "FOUR_MARKERS":
+            return "detect_markers"
+        return "extract_points"
+    if name == "FeatureBasedAlignment":
+        return "match_features"
+    return "apply_transform"
+
+
+def _preprocessor_run_metrics(pre_processor: object) -> dict[str, object]:
+    metrics = getattr(pre_processor, "last_run_metrics", None)
+    if isinstance(metrics, dict) and metrics:
+        return dict(metrics)
+    nested = getattr(pre_processor, "instance", None)
+    nested_metrics = getattr(nested, "last_run_metrics", None)
+    if isinstance(nested_metrics, dict) and nested_metrics:
+        return dict(nested_metrics)
+    return {}

@@ -23,6 +23,7 @@ from src.algorithm.template.detection.bubbles_threshold.bubble_interpretation im
     read_bubble,
 )
 from src.algorithm.template.detection.bubbles_threshold.global_threshold_plot import (
+    plot_field_local_threshold,
     plot_global_threshold,
 )
 from src.algorithm.template.detection.bubbles_threshold.interpretation import (
@@ -140,6 +141,7 @@ class BubblesFieldInterpretation(FieldInterpretation):
 
         # TODO: find a better lifecycle hook to call this function -
         self.update_common_interpretations()
+        self._maybe_plot_field_local_threshold()
 
     def initialize_from_file_level_aggregates(
         self,
@@ -197,6 +199,18 @@ class BubblesFieldInterpretation(FieldInterpretation):
     def update_common_interpretations(self) -> None:
         self.is_multi_marked = is_multi_marked(
             [bool(item.is_attempted) for item in self.bubble_interpretations]
+        )
+
+    def _maybe_plot_field_local_threshold(self) -> None:
+        # Level 6 (ALL): same series the detect-room flipbook paints.
+        if self.tuning_config.outputs.show_image_level < DebugLevel.ALL:
+            return
+        field_label = getattr(self.field, "field_label", None) or "field"
+        plot_field_local_threshold(
+            self.field_bubble_means,
+            f"Field means · {field_label}",
+            float(self.local_threshold_for_field),
+            float(self.file_level_fallback_threshold),
         )
 
 

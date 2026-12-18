@@ -49,6 +49,11 @@ PORT_SCOPE_MODULES = (
     "src/processors/crop_page_options.py",
     "src/processors/custom_markers.py",
     "src/processors/marker_crop.py",
+    "src/algorithm/template/detection/text_normalize.py",
+    "src/algorithm/template/detection/text_candidate.py",
+    "src/algorithm/template/detection/schedule/pass_plan.py",
+    "src/algorithm/template/detection/schedule/aggregates_bag.py",
+    f"{BUBBLES_THRESHOLD}/bubble_pass_schedule.py",
 )
 
 # Generated modules that still break some port rules. Their violation count may only go down:
@@ -59,11 +64,14 @@ PORT_SCOPE_RATCHET: dict[str, int] = {}
 PURE_MODULES = (
     f"{BUBBLES_THRESHOLD}/thresholds.py",
     f"{BUBBLES_THRESHOLD}/bubble_decisions.py",
+    f"{BUBBLES_THRESHOLD}/bubble_pass_schedule.py",
     "src/algorithm/template/layout/field_block/dispatch.py",
     "src/algorithm/template/layout/layout_geometry.py",
     "src/utils/corner_geometry.py",
     "src/utils/contour_arc.py",
     "src/utils/field_string.py",
+    "src/algorithm/template/detection/schedule/pass_plan.py",
+    "src/algorithm/template/detection/schedule/aggregates_bag.py",
 )
 
 # Calls the port may use, keyed by qualified name, valued by the TS counterpart.

@@ -1,11 +1,16 @@
 # Copyright (c) 2024-present Udayraj Deshmukh and other contributors
 # SPDX-License-Identifier: MIT
 
-import operator
 from typing import TYPE_CHECKING, Any, override
 
 from src.algorithm.template.detection.barcode.lib.text_barcode import TextBarcode
 from src.algorithm.template.detection.base.detection import TextDetection
+from src.algorithm.template.detection.text_candidate import (
+    TextCandidate,
+    best_candidate,
+    filter_candidates,
+    sort_candidates,
+)
 from src.utils.logger import logger
 from src.utils.math import MathUtils
 
@@ -26,14 +31,16 @@ class PyZBar(TextBarcode):
     @override
     @staticmethod
     def get_all_text_detections(image, confidence_threshold=0.8, clear_whitespace=True):
-        filtered_texts_with_boxes = PyZBar.read_texts_with_boxes(
-            image, confidence_threshold
-        )
+        candidates = PyZBar.read_texts_with_boxes(image, confidence_threshold)
         return [
             PyZBar.convert_to_text_detection(
-                box, text, score, polygon, clear_whitespace
+                candidate.box,
+                candidate.text,
+                candidate.confidence,
+                candidate.polygon,
+                clear_whitespace,
             )
-            for (box, text, score, polygon) in filtered_texts_with_boxes
+            for candidate in candidates
         ]
 
     @override
@@ -41,23 +48,20 @@ class PyZBar(TextBarcode):
     def get_single_text_detection(
         image, confidence_threshold=0.8, clear_whitespace=True
     ):
-        filtered_texts_with_boxes = PyZBar.read_texts_with_boxes(
-            image, confidence_threshold, sort_by_score=True
-        )
-
-        if len(filtered_texts_with_boxes) == 0:
-            return None
-
-        box, text, score, polygon = filtered_texts_with_boxes[0]
-        if score <= confidence_threshold:
+        candidate = best_candidate(PyZBar.read_candidates(image), confidence_threshold)
+        if candidate is None:
             return None
 
         return PyZBar.convert_to_text_detection(
-            box, text, score, polygon, clear_whitespace
+            candidate.box,
+            candidate.text,
+            candidate.confidence,
+            candidate.polygon,
+            clear_whitespace,
         )
 
     @staticmethod
-    def parse_result_to_standard_form(result):
+    def parse_result_to_standard_form(result) -> TextCandidate:
         rect = result.rect
         bounding_box = MathUtils.get_rectangle_points(
             rect.left, rect.top, rect.width, rect.height
@@ -66,32 +70,32 @@ class PyZBar(TextBarcode):
         score = float(result.quality)
         rotated_rectangle = [[point.x, point.y] for point in result.polygon]
 
-        return (bounding_box, detected_text, score, rotated_rectangle)
+        return TextCandidate(
+            text=detected_text,
+            box=bounding_box,
+            polygon=rotated_rectangle,
+            confidence=score,
+        )
 
     @override
     @staticmethod
     def read_texts_with_boxes(image, confidence_threshold=0.8, sort_by_score=True):
-        # Lazy loading
+        filtered = filter_candidates(
+            PyZBar.read_candidates(image), confidence_threshold
+        )
+        return sort_candidates(filtered) if sort_by_score else filtered
+
+    @staticmethod
+    def read_candidates(image) -> list[TextCandidate]:
+        # The only library call: every decoded result, with no threshold applied.
         decode_barcode = PyZBar.decode_barcode
         if decode_barcode is None:
             logger.info("Initializing PyZBar reader...")
             decode_barcode = PyZBar.initialize()
-
-        text_results = decode_barcode(image)
-        if len(text_results) == 0:
-            return []
-
-        filtered_texts_with_boxes = [
+        return [
             PyZBar.parse_result_to_standard_form(result)
-            for result in text_results
-            if result.quality >= confidence_threshold
+            for result in decode_barcode(image)
         ]
-
-        if sort_by_score:
-            return sorted(
-                filtered_texts_with_boxes, key=operator.itemgetter(2), reverse=True
-            )
-        return filtered_texts_with_boxes
 
     @staticmethod
     def convert_to_text_detection(box, text, score, polygon, clear_whitespace):
