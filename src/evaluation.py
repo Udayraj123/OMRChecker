@@ -22,12 +22,34 @@ from src.utils.parsing import (
 )
 
 
+class QuestionResponse:
+    """
+    The answer marked for a question on one sheet, along with its own empty value
+    """
+
+    def __init__(self, field_label, marked_answer, field_empty_vals):
+        self.field_label = field_label
+        self.marked_answer = marked_answer
+        # A question made from a custom label has one empty value per field
+        self.field_empty_vals = field_empty_vals
+        # A blank answer reads as these, concatenated in the same way as the response
+        self.empty_val = "".join(field_empty_vals)
+        self.is_empty = marked_answer == self.empty_val
+        # An answer with a blank field contains the empty value of that field.
+        # For "" that can only be seen when the whole answer is blank
+        self.has_empty_field = any(
+            re.search(
+                rf"{re.escape(empty_val)}+" if empty_val != "" else r"^$",
+                marked_answer,
+            )
+            for empty_val in field_empty_vals
+        )
+
+
 class AnswerMatcher:
-    def __init__(self, answer_item, section_marking_scheme, empty_val):
+    def __init__(self, answer_item, section_marking_scheme):
         self.section_marking_scheme = section_marking_scheme
         self.answer_item = answer_item
-        # What a blank answer to this question reads as
-        self.empty_val = empty_val
         self.answer_type = self.validate_and_get_answer_type(answer_item)
         self.set_defaults_from_scheme(section_marking_scheme)
 
@@ -103,40 +125,44 @@ class AnswerMatcher:
         elif answer_type == "multiple-correct-weighted":
             return f"Custom: {self.marking}"
 
-    def get_verdict_marking(self, marked_answer):
+    def get_verdict_marking(self, question_response):
         answer_type = self.answer_type
         question_verdict = "incorrect"
         if answer_type == "standard":
-            question_verdict = self.get_standard_verdict(marked_answer)
+            question_verdict = self.get_standard_verdict(question_response)
         elif answer_type == "multiple-correct":
-            question_verdict = self.get_multiple_correct_verdict(marked_answer)
+            question_verdict = self.get_multiple_correct_verdict(question_response)
         elif answer_type == "multiple-correct-weighted":
-            question_verdict = self.get_multiple_correct_weighted_verdict(marked_answer)
+            question_verdict = self.get_multiple_correct_weighted_verdict(
+                question_response
+            )
         return question_verdict, self.marking[question_verdict]
 
-    def get_standard_verdict(self, marked_answer):
+    def get_standard_verdict(self, question_response):
         allowed_answer = self.answer_item
-        if marked_answer == self.empty_val:
+        if question_response.is_empty:
             return "unmarked"
-        elif marked_answer == allowed_answer:
+        elif question_response.marked_answer == allowed_answer:
             return "correct"
         else:
             return "incorrect"
 
-    def get_multiple_correct_verdict(self, marked_answer):
+    def get_multiple_correct_verdict(self, question_response):
         allowed_answers = self.answer_item
-        if marked_answer == self.empty_val:
+        marked_answer = question_response.marked_answer
+        if question_response.is_empty:
             return "unmarked"
         elif marked_answer in allowed_answers:
             return f"correct-{marked_answer}"
         else:
             return "incorrect"
 
-    def get_multiple_correct_weighted_verdict(self, marked_answer):
+    def get_multiple_correct_weighted_verdict(self, question_response):
         allowed_answers = [
             allowed_answer for allowed_answer, _answer_score in self.answer_item
         ]
-        if marked_answer == self.empty_val:
+        marked_answer = question_response.marked_answer
+        if question_response.is_empty:
             return "unmarked"
         elif marked_answer in allowed_answers:
             return f"correct-{marked_answer}"
@@ -177,9 +203,9 @@ class SectionMarkingScheme:
 
         return parsed_marking
 
-    def match_answer(self, marked_answer, answer_matcher):
+    def match_answer(self, question_response, answer_matcher):
         question_verdict, verdict_marking = answer_matcher.get_verdict_marking(
-            marked_answer
+            question_response
         )
 
         return verdict_marking, question_verdict
@@ -200,14 +226,7 @@ class EvaluationConfig:
         self.enable_evaluation_table_to_csv = options.get(
             "enable_evaluation_table_to_csv", False
         )
-        self.custom_labels = template.custom_labels
-        # Every bubble holds the empty value of its field block
-        self.field_empty_vals = {
-            bubble.field_label: bubble.empty_val
-            for field_block in template.field_blocks
-            for field_bubbles in field_block.traverse_bubbles
-            for bubble in field_bubbles
-        }
+        self.template = template
 
         if source_type == "csv":
             csv_path = curr_dir.joinpath(options["answer_key_csv_path"])
@@ -259,17 +278,7 @@ class EvaluationConfig:
                     save_dir=None,
                 )
                 omr_response = get_concatenated_response(response_dict, template)
-
-                def has_empty_answer(question):
-                    # An answer is empty if it contains the empty value of any of its
-                    # fields. For "" that can only be seen when the whole answer is blank
-                    return any(
-                        re.search(
-                            rf"{re.escape(empty_val)}+" if empty_val != "" else r"^$",
-                            omr_response[question],
-                        )
-                        for empty_val in self.get_empty_vals(question)
-                    )
+                question_responses = self.parse_question_responses(omr_response)
 
                 if "questions_in_order" in options:
                     self.questions_in_order = self.parse_questions_in_order(
@@ -278,11 +287,18 @@ class EvaluationConfig:
                     empty_answered_questions = [
                         question
                         for question in self.questions_in_order
-                        if has_empty_answer(question)
+                        if question_responses[question].has_empty_field
                     ]
                     if len(empty_answered_questions) > 0:
+                        empty_vals = sorted(
+                            {
+                                empty_val
+                                for q in empty_answered_questions
+                                for empty_val in question_responses[q].field_empty_vals
+                            }
+                        )
                         logger.error(
-                            f"Found empty answers for questions: {empty_answered_questions}"
+                            f"Found empty answers for questions: {empty_answered_questions}, empty values used: {empty_vals}"
                         )
                         raise Exception(
                             f"Found empty answers in file '{image_path}'. Please check your template again in the --setLayout mode."
@@ -296,8 +312,8 @@ class EvaluationConfig:
                     # only the marked ones (the "non-empty values") make up the answer key.
                     self.questions_in_order = sorted(
                         question
-                        for question in omr_response
-                        if not has_empty_answer(question)
+                        for question, question_response in question_responses.items()
+                        if not question_response.has_empty_field
                     )
                 answers_in_order = [
                     omr_response[question] for question in self.questions_in_order
@@ -336,6 +352,8 @@ class EvaluationConfig:
     # Externally called methods have higher abstraction level.
     def prepare_and_validate_omr_response(self, omr_response):
         self.reset_explanation_table()
+        # Whether an answer is empty is decided here, once for the sheet
+        self.question_responses = self.parse_question_responses(omr_response)
 
         omr_response_questions = set(omr_response.keys())
         all_questions = set(self.questions_in_order)
@@ -357,17 +375,32 @@ class EvaluationConfig:
                 f"No answer given for potential questions in OMR response: {missing_prefixed_questions}"
             )
 
-    def get_empty_vals(self, question):
-        # A custom label is made up of multiple fields, possibly from different blocks
-        field_labels = self.custom_labels.get(question, [question])
-        # A question that is not in the template is reported once a sheet is evaluated
-        return [
-            self.field_empty_vals.get(field_label, "") for field_label in field_labels
-        ]
+    def parse_question_responses(self, concatenated_response):
+        template = self.template
+        # Each field has the empty value of its field block
+        field_empty_vals = {
+            field_label: field_block.empty_val
+            for field_block in template.field_blocks
+            for field_label in field_block.parsed_field_labels
+        }
+        return {
+            question: QuestionResponse(
+                question,
+                marked_answer,
+                # A custom label is made up of multiple fields, possibly from different blocks
+                [
+                    field_empty_vals[field_label]
+                    for field_label in template.custom_labels.get(question, [question])
+                ],
+            )
+            for question, marked_answer in concatenated_response.items()
+        }
 
     def match_answer_for_question(self, current_score, question, marked_answer):
         answer_matcher = self.question_to_answer_matcher[question]
-        question_verdict, delta = answer_matcher.get_verdict_marking(marked_answer)
+        question_verdict, delta = answer_matcher.get_verdict_marking(
+            self.question_responses[question]
+        )
         self.conditionally_add_explanation(
             answer_matcher,
             delta,
@@ -483,13 +516,7 @@ class EvaluationConfig:
         question_to_answer_matcher = {}
         for question, answer_item in zip(self.questions_in_order, answers_in_order):
             section_marking_scheme = self.get_marking_scheme_for_question(question)
-            # A blank answer reads as the empty values of the question's fields,
-            # concatenated in the same way as the response
-            answer_matcher = AnswerMatcher(
-                answer_item,
-                section_marking_scheme,
-                "".join(self.get_empty_vals(question)),
-            )
+            answer_matcher = AnswerMatcher(answer_item, section_marking_scheme)
             question_to_answer_matcher[question] = answer_matcher
             if (
                 answer_matcher.answer_type == "multiple-correct-weighted"

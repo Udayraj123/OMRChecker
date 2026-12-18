@@ -5,6 +5,8 @@ from time import localtime, strftime
 import pandas as pd
 from freezegun import freeze_time
 
+from src.evaluation import QuestionResponse
+from src.logger import logger
 from src.tests.test_samples.sample2.boilerplate import (
     CONFIG_BOILERPLATE,
     EVALUATION_BOILERPLATE,
@@ -168,6 +170,30 @@ def test_field_block_empty_value_in_answer_key_image(mocker):
     assert get_score() == 2
 
     # Neither a blank answer nor an answer with a blank field can be an answer key
+    log_error = mocker.spy(logger, "error")
     for question in ["q172_173", "q174", "q168_169"]:
         exception = run_with_questions(["q170_171", question])
         assert exception.startswith("Found empty answers in file")
+        log_error.assert_called_with(
+            f"Found empty answers for questions: ['{question}'], empty values used: ['-']"
+        )
+
+
+def test_question_response_empty_values():
+    def get_emptiness(marked_answer, field_empty_vals):
+        question_response = QuestionResponse("q1_2", marked_answer, field_empty_vals)
+        return question_response.is_empty, question_response.has_empty_field
+
+    # A blank answer reads as the empty values of its fields, concatenated
+    assert get_emptiness("--", ["-", "-"]) == (True, True)
+    assert get_emptiness("D-", ["-", "-"]) == (False, True)
+    assert get_emptiness("DB", ["-", "-"]) == (False, False)
+
+    # Fields from blocks with different empty values
+    assert get_emptiness("-_", ["-", "_"]) == (True, True)
+    assert get_emptiness("D_", ["-", "_"]) == (False, True)
+
+    # A blank field cannot be seen in an answer when its empty value is ""
+    assert get_emptiness("", ["", ""]) == (True, True)
+    assert get_emptiness("D", ["", ""]) == (False, False)
+    assert get_emptiness("-", ["", "-"]) == (True, True)
