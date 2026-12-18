@@ -1,0 +1,137 @@
+name: Docker
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - Dockerfile
+      - Dockerfile.editor
+      - docker-compose.yml
+      - "docker/**"
+      - .devcontainer/Dockerfile
+      - "src/frontend/**"
+  pull_request:
+    branches: [master]
+    paths:
+      - Dockerfile
+      - Dockerfile.editor
+      - docker-compose.yml
+      - "docker/**"
+      - .devcontainer/Dockerfile
+      - "src/frontend/**"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Lint Dockerfile
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile
+
+  lint-devcontainer:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Lint Dockerfile
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: .devcontainer/Dockerfile
+
+  lint-editor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Lint Dockerfile
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile.editor
+
+  compose-config:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Compose configuration
+        run: docker compose config
+
+  build:
+    runs-on: ubuntu-latest
+
+    needs: lint
+    if: ${{ success() }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: false
+          tags: latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  build-devcontainer:
+    runs-on: ubuntu-latest
+
+    needs: lint-devcontainer
+    if: ${{ success() }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: .devcontainer/Dockerfile
+          push: false
+          tags: latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  build-editor:
+    runs-on: ubuntu-latest
+
+    needs: lint-editor
+    if: ${{ success() }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.editor
+          push: false
+          tags: omrchecker-editor:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

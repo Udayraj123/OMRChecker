@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OMRChecker pipeline.v1 playground</title>
+    <style>
+      body {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        margin: 1.5rem;
+        max-width: 960px;
+      }
+      #stage {
+        border: 1px solid #ccc;
+        min-height: 220px;
+        padding: 1rem;
+        margin: 1rem 0;
+      }
+      .node {
+        display: inline-block;
+        margin: 0.4rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        background: #eef2ff;
+      }
+      .sink {
+        background: #ecfdf5;
+      }
+      #hud {
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      input {
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>pipeline.v1 playground</h1>
+    <p>
+      Load a saved <code>run_events.ndjson</code> (from
+      <code>outputs.save_run_events</code>). Plugin config changes do not rewrite the
+      event log.
+    </p>
+    <p>
+      <input id="file" type="file" accept=".ndjson,.jsonl,.json,text/plain" />
+      <button id="play" type="button" disabled>Play</button>
+      <button id="pause" type="button" disabled>Pause</button>
+      <button id="step" type="button" disabled>Step</button>
+      <label
+        >Seek <input id="seek" type="range" min="0" max="0" value="0" disabled
+      /></label>
+      <span id="hud"></span>
+    </p>
+    <div id="stage"></div>
+    <pre id="locations"></pre>
+    <script>
+      const defaultTopology = {
+        version: 1,
+        nodes: [
+          { id: "ingress", role: "source" },
+          { id: "detect", role: "bay" },
+          { id: "evaluate", role: "bay" },
+          { id: "Results", role: "sink" },
+          { id: "MultiMarked", role: "sink" },
+          { id: "Errors", role: "sink" },
+        ],
+      };
+      let events = [];
+      let maxSeq = 0;
+      let cursor = 0;
+      let playing = false;
+      let timer = null;
+      const stage = document.getElementById("stage");
+      const hud = document.getElementById("hud");
+      const locationsEl = document.getElementById("locations");
+      const seek = document.getElementById("seek");
+      const controls = ["play", "pause", "step", "seek"];
+
+      function setEnabled(on) {
+        for (const id of controls) document.getElementById(id).disabled = !on;
+      }
+
+      function parseNdjson(text) {
+        return text
+          .split(/\r?\n/)
+          .filter(Boolean)
+          .map((line) => JSON.parse(line));
+      }
+
+      function project(cursorSeq) {
+        const locations = {};
+        let planned = 0;
+        const processed = { Results: 0, MultiMarked: 0, Errors: 0 };
+        for (const event of events) {
+          if ((event.seq || 0) > cursorSeq) break;
+          if (event.kind === "run.transition" && event.status === "started") {
+            planned = event.sheets_planned || 0;
+          } else if (event.kind === "sheet.transition" && event.status === "started") {
+            locations[event.sheet_id] = "detect";
+          } else if (event.kind === "sheet.routed") {
+            locations[event.sheet_id] = event.destination;
+            if (processed[event.destination] !== undefined)
+              processed[event.destination] += 1;
+          }
+        }
+        return { planned, processed, locations };
+      }
+
+      function render() {
+        const state = project(cursor);
+        stage.innerHTML = defaultTopology.nodes
+          .map((n) => {
+            const cls = n.role === "sink" ? "node sink" : "node";
+            return `<span class="${cls}">${n.id}</span>`;
+          })
+          .join("");
+        hud.textContent =
+          `seq ${cursor} / ${maxSeq} | planned ${state.planned} | ` +
+          `R ${state.processed.Results} M ${state.processed.MultiMarked} E ${state.processed.Errors}`;
+        locationsEl.textContent = JSON.stringify(state.locations, null, 2);
+        seek.value = String(cursor);
+      }
+
+      document.getElementById("file").onchange = async (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const text = await file.text();
+        events = parseNdjson(text);
+        maxSeq = events.reduce((m, e) => Math.max(m, e.seq || 0), 0);
+        seek.max = String(maxSeq);
+        cursor = 0;
+        setEnabled(true);
+        render();
+      };
+      document.getElementById("play").onclick = () => {
+        playing = true;
+        if (timer) return;
+        timer = setInterval(() => {
+          if (!playing) return;
+          if (cursor >= maxSeq) {
+            playing = false;
+            return;
+          }
+          cursor += 1;
+          render();
+        }, 200);
+      };
+      document.getElementById("pause").onclick = () => {
+        playing = false;
+      };
+      document.getElementById("step").onclick = () => {
+        playing = false;
+        cursor = Math.min(cursor + 1, maxSeq);
+        render();
+      };
+      seek.oninput = () => {
+        playing = false;
+        cursor = Number(seek.value);
+        render();
+      };
+    </script>
+  </body>
+</html>

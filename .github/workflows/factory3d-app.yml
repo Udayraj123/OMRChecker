@@ -1,0 +1,42 @@
+name: factory3d-app
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "docs/v2/factory3d-app/**"
+      - "docs/v2/factory3d/**"
+      - ".github/workflows/factory3d-app.yml"
+  pull_request:
+    branches: [master]
+    paths:
+      - "docs/v2/factory3d-app/**"
+      - "docs/v2/factory3d/**"
+      - ".github/workflows/factory3d-app.yml"
+
+jobs:
+  factory3d-app:
+    name: "factory3d-app: typecheck, lint, test, build"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: docs/v2/factory3d-app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: docs/v2/factory3d-app
+
+      - name: Typecheck, ESLint, Prettier
+        run: npm run check
+        working-directory: docs/v2/factory3d-app
+
+      - name: Production build
+        run: npm run build
+        working-directory: docs/v2/factory3d-app

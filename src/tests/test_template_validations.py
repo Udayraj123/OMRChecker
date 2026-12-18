@@ -1,158 +1,152 @@
-import os
+# Copyright (c) 2024-present Udayraj Deshmukh and other contributors
+# SPDX-License-Identifier: MIT
+
+import re
+import shutil
 from pathlib import Path
 
+import pytest
+
+from src.tests.constants import CURRENT_DIR
 from src.tests.test_samples.sample1.boilerplate import TEMPLATE_BOILERPLATE
 from src.tests.utils import (
     generate_write_jsons_and_run,
     run_entry_point,
     setup_mocker_patches,
 )
+from src.utils.exceptions import InputConfigurationError
+from src.utils.validations import SchemaValidationError
 
-FROZEN_TIMESTAMP = "1970-01-01"
-CURRENT_DIR = Path("src/tests")
-BASE_SAMPLE_PATH = CURRENT_DIR.joinpath("test_samples", "sample1")
-BASE_SAMPLE_TEMPLATE_PATH = BASE_SAMPLE_PATH.joinpath("template.json")
-
-
-def run_sample(mocker, input_path):
-    setup_mocker_patches(mocker)
-    output_dir = os.path.join("outputs", input_path)
-    run_entry_point(input_path, output_dir)
-
+SAMPLE_PATH = CURRENT_DIR.joinpath("test_samples", "sample1")
 
 write_jsons_and_run = generate_write_jsons_and_run(
-    run_sample,
-    sample_path=BASE_SAMPLE_PATH,
-    template_boilerplate=TEMPLATE_BOILERPLATE,
+    sample_path=SAMPLE_PATH, template_boilerplate=TEMPLATE_BOILERPLATE
 )
 
 
-def test_no_input_dir(mocker):
-    try:
-        run_sample(mocker, "X")
-    except Exception as e:
-        assert str(e) == "Given input directory does not exist: 'X'"
+def set_field_block_value(key, value):
+    def modify_template(template) -> None:
+        template["fieldBlocks"]["MCQ_Block_1"][key] = value
+
+    return modify_template
 
 
-def test_no_template(mocker):
-    if os.path.exists(BASE_SAMPLE_TEMPLATE_PATH):
-        os.remove(BASE_SAMPLE_TEMPLATE_PATH)
-    try:
-        run_sample(mocker, BASE_SAMPLE_PATH)
-    except Exception as e:
-        assert str(e) == (
-            "No template file found in the directory tree of " + str(BASE_SAMPLE_PATH)
-        )
+def set_template_value(key, value):
+    def modify_template(template) -> None:
+        template[key] = value
+
+    return modify_template
 
 
-def test_empty_template(mocker):
-    def modify_template(_):
-        return {}
-
-    exception = write_jsons_and_run(mocker, modify_template=modify_template)
-    assert (
-        str(exception)
-        == f"Provided Template JSON is Invalid: '{BASE_SAMPLE_TEMPLATE_PATH}'"
-    )
+def add_overlapping_field_block(template) -> None:
+    template["fieldBlocks"]["New_Block"] = {
+        **template["fieldBlocks"]["MCQ_Block_1"],
+        "fieldLabels": ["q5"],
+    }
 
 
-def test_invalid_field_type(mocker):
-    def modify_template(template):
-        template["fieldBlocks"]["MCQ_Block_1"]["fieldType"] = "X"
-
-    exception = write_jsons_and_run(mocker, modify_template=modify_template)
-    assert (
-        str(exception)
-        == f"Provided Template JSON is Invalid: '{BASE_SAMPLE_TEMPLATE_PATH}'"
-    )
+def test_no_input_dir(mocker, tmp_path: Path) -> None:
+    setup_mocker_patches(mocker)
+    with pytest.raises(
+        FileNotFoundError, match="Given input directory does not exist: 'X'"
+    ):
+        run_entry_point("X", tmp_path)
 
 
-def test_overflow_labels(mocker):
-    def modify_template(template):
-        template["fieldBlocks"]["MCQ_Block_1"]["fieldLabels"] = ["q1..100"]
-
-    exception = write_jsons_and_run(mocker, modify_template=modify_template)
-    assert (
-        str(exception)
-        == "Overflowing field block 'MCQ_Block_1' with origin [65, 60] and dimensions [189, 5173] in template with dimensions [300, 400]"
-    )
-
-
-def test_overflow_safe_dimensions(mocker):
-    def modify_template(template):
-        template["pageDimensions"] = [255, 400]
-
-    exception = write_jsons_and_run(mocker, modify_template=modify_template)
-    assert str(exception) == "No Error"
+def test_no_template(mocker, tmp_path: Path) -> None:
+    setup_mocker_patches(mocker)
+    input_dir = tmp_path / "sample1"
+    input_dir.mkdir()
+    shutil.copy(SAMPLE_PATH / "sample.png", input_dir)
+    with pytest.raises(
+        FileNotFoundError,
+        match=re.escape(f"No template file found in the directory tree of {input_dir}"),
+    ):
+        run_entry_point(input_dir, tmp_path / "outputs")
 
 
-def test_field_strings_overlap(mocker):
-    def modify_template(template):
-        template["fieldBlocks"] = {
-            **template["fieldBlocks"],
-            "New_Block": {
-                **template["fieldBlocks"]["MCQ_Block_1"],
-                "fieldLabels": ["q5"],
-            },
-        }
-
-    exception = write_jsons_and_run(mocker, modify_template=modify_template)
-    assert str(exception) == (
-        "The field strings for field block New_Block overlap with other existing fields"
-    )
-
-
-def test_custom_label_strings_overlap_single(mocker):
-    def modify_template(template):
-        template["customLabels"] = {
-            "label1": ["q1..2", "q2..3"],
-        }
-
-    exception = write_jsons_and_run(mocker, modify_template=modify_template)
-    assert (
-        str(exception)
-        == "Given field string 'q2..3' has overlapping field(s) with other fields in 'Custom Label: label1': ['q1..2', 'q2..3']"
-    )
+@pytest.mark.parametrize(
+    "modify_template",
+    [
+        pytest.param(lambda _: {}, id="empty"),
+        pytest.param(set_field_block_value("bubbleFieldType", "X"), id="bubble_type"),
+        pytest.param(
+            set_template_value("outputColumns", {"sortType": "ABC"}), id="sort_type"
+        ),
+        pytest.param(
+            set_template_value("outputColumns", {"sortOrder": "ABC"}), id="sort_order"
+        ),
+    ],
+)
+def test_schema_invalid_template(mocker, tmp_path: Path, modify_template) -> None:
+    template_path = Path("sample1", "template.json")
+    with pytest.raises(
+        SchemaValidationError,
+        match=re.escape(f"Provided Template JSON is Invalid: '{template_path}'"),
+    ):
+        write_jsons_and_run(mocker, tmp_path, modify_template=modify_template)
 
 
-def test_custom_label_strings_overlap_multiple(mocker):
-    def modify_template(template):
-        template["customLabels"] = {
-            "label1": ["q1..2"],
-            "label2": ["q2..3"],
-        }
+@pytest.mark.parametrize(
+    ("modify_template", "message"),
+    [
+        pytest.param(
+            set_field_block_value("fieldLabels", ["q1..100"]),
+            "Overflowing field block 'MCQ_Block_1' with origin [65.0, 60.0] and dimensions [189.0, 5173.0] in template with dimensions [300, 400]",
+            id="overflow",
+        ),
+        pytest.param(
+            add_overlapping_field_block,
+            "The field strings for field block New_Block overlap with other existing fields: {'q5'}",
+            id="field_overlap",
+        ),
+        pytest.param(
+            set_template_value("customLabels", {"label1": ["q1..2", "q2..3"]}),
+            "Given field string 'q2..3' has overlapping field(s) with other fields in 'Custom Label: label1': ['q1..2', 'q2..3']",
+            id="custom_label_overlap_single",
+        ),
+        pytest.param(
+            set_template_value(
+                "customLabels", {"label1": ["q1..2"], "label2": ["q2..3"]}
+            ),
+            "The field strings for custom label 'label2' overlap with other existing custom labels",
+            id="custom_label_overlap_multiple",
+        ),
+        pytest.param(
+            set_template_value("customLabels", {"Combined": ["qX", "qY"]}),
+            "Missing field block label(s) in the given template for ['qX', 'qY'] from 'Combined'",
+            id="missing_field_block_labels",
+        ),
+        pytest.param(
+            set_template_value(
+                "outputColumns", {"sortType": "CUSTOM", "customOrder": ["qX", "q1..5"]}
+            ),
+            "Some columns are missing in the field blocks for the given output columns",
+            id="missing_output_columns",
+        ),
+    ],
+)
+def test_inconsistent_template(
+    mocker, tmp_path: Path, modify_template, message
+) -> None:
+    with pytest.raises(InputConfigurationError) as error:
+        write_jsons_and_run(mocker, tmp_path, modify_template=modify_template)
+    assert str(error.value) == message
 
-    exception = write_jsons_and_run(mocker, modify_template=modify_template)
-    assert (
-        str(exception)
-        == "The field strings for custom label 'label2' overlap with other existing custom labels"
-    )
 
-
-def test_missing_field_block_labels(mocker):
-    def modify_template(template):
-        template["customLabels"] = {"Combined": ["qX", "qY"]}
-
-    exception = write_jsons_and_run(mocker, modify_template=modify_template)
-    assert (
-        str(exception)
-        == "Missing field block label(s) in the given template for ['qX', 'qY'] from 'Combined'"
-    )
-
-
-def test_missing_output_columns(mocker):
-    def modify_template(template):
-        template["outputColumns"] = ["qX", "q1..5"]
-
-    exception = write_jsons_and_run(mocker, modify_template=modify_template)
-    assert str(exception) == (
-        "Some columns are missing in the field blocks for the given output columns"
-    )
-
-
-def test_safe_missing_label_columns(mocker):
-    def modify_template(template):
-        template["outputColumns"] = ["q1..4"]
-
-    exception = write_jsons_and_run(mocker, modify_template=modify_template)
-    assert str(exception) == "No Error"
+@pytest.mark.parametrize(
+    "modify_template",
+    [
+        pytest.param(
+            set_template_value("templateDimensions", [255, 400]), id="overflow_safe"
+        ),
+        pytest.param(
+            set_template_value(
+                "outputColumns", {"sortType": "CUSTOM", "customOrder": ["q1..4"]}
+            ),
+            id="partial_output_columns",
+        ),
+    ],
+)
+def test_valid_template_edge_case(mocker, tmp_path: Path, modify_template) -> None:
+    write_jsons_and_run(mocker, tmp_path, modify_template=modify_template)

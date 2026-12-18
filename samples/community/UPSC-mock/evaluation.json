@@ -1,18 +1,40 @@
 {
-  "source_type": "csv",
+  "source_type": "image_and_csv",
   "options": {
-    "answer_key_csv_path": "answer_key.csv",
     "answer_key_image_path": "answer_key.jpg",
+    "answer_key_csv_path": "answer_key.csv",
     "questions_in_order": [
       "q1..100"
-    ],
-    "should_explain_scoring": true
+    ]
   },
   "marking_schemes": {
     "DEFAULT": {
       "correct": "2",
       "incorrect": "-2/3",
       "unmarked": "0"
+    },
+    "PART_A": {
+      "questions": [
+        "q1..50"
+      ],
+      "marking": {
+        "correct": "2",
+        "incorrect": "-2/3",
+        "unmarked": "0"
+      }
+    },
+    "PART_B": {
+      "questions": [
+        "q51..100"
+      ],
+      "marking": {
+        "correct": "2.5",
+        "incorrect": "-0.5",
+        "unmarked": "0"
+      }
     }
+  },
+  "outputs_configuration": {
+    "should_explain_scoring": true
   }
 }

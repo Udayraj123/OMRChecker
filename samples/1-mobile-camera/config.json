@@ -1,0 +1,29 @@
+{
+  "processing": {
+    "max_parallel_workers": 2
+  },
+  "outputs": {
+    "show_image_level": 0,
+    "save_image_level": 0,
+    "colored_outputs_enabled": true,
+    "watermark": {
+      "enabled": true,
+      "text": "OMRChecker \u00b7 Roll {Roll}",
+      "position": "top-left",
+      "opacity": 0.7,
+      "font_scale": 0.9,
+      "color": [
+        0,
+        140,
+        0
+      ]
+    },
+    "share_gif": {
+      "enabled": true,
+      "sample_count": 5,
+      "max_width": 480,
+      "duration_ms": 450,
+      "end_card_count": 2
+    }
+  }
+}

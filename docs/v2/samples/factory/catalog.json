@@ -1,0 +1,55 @@
+{
+  "default": "experimental/7-auto-rotate/conditional-sets",
+  "samples": [
+    {
+      "id": "1-mobile-camera",
+      "label": "1-mobile-camera (1 sheet)",
+      "file": "1-mobile-camera.ndjson",
+      "events": 120,
+      "relative": "samples/factory/1-mobile-camera.ndjson"
+    },
+    {
+      "id": "experimental/7-auto-rotate/conditional-sets",
+      "label": "conditional-sets (4 sheets, CropPage+CropOnMarkers)",
+      "file": "experimental__7-auto-rotate__conditional-sets.ndjson",
+      "events": 654,
+      "relative": "samples/factory/experimental__7-auto-rotate__conditional-sets.ndjson"
+    },
+    {
+      "id": "community/celin-mampilly",
+      "label": "celin-mampilly (1 sheet)",
+      "file": "community__celin-mampilly.ndjson",
+      "events": 80,
+      "relative": "samples/factory/community__celin-mampilly.ndjson"
+    },
+    {
+      "id": "community/DomBrzezinski",
+      "label": "DomBrzezinski (2 sheets)",
+      "file": "community__DomBrzezinski.ndjson",
+      "events": 140,
+      "relative": "samples/factory/community__DomBrzezinski.ndjson"
+    },
+    {
+      "id": "community/UPSC-mock",
+      "label": "UPSC-mock (3 sheets)",
+      "file": "community__UPSC-mock.ndjson",
+      "events": 1135,
+      "relative": "samples/factory/community__UPSC-mock.ndjson"
+    },
+    {
+      "id": "community/UPSC-mock-10",
+      "label": "UPSC-mock x10 dummy sheets",
+      "file": "community__UPSC-mock-10.ndjson",
+      "events": 3760,
+      "relative": "samples/factory/community__UPSC-mock-10.ndjson"
+    },
+    {
+      "id": "community/EricSoOSU",
+      "label": "EricSoOSU (1 sheet, RTL)",
+      "file": "community__EricSoOSU.ndjson",
+      "events": 54,
+      "relative": "samples/factory/community__EricSoOSU.ndjson"
+    }
+  ],
+  "bay_activity_host": "bay_activity_host.json"
+}

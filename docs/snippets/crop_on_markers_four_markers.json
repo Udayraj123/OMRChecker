@@ -1,0 +1,21 @@
+{
+  "name": "CropOnMarkers",
+  "options": {
+    "processingImageShape": [
+      900,
+      650
+    ],
+    "type": "FOUR_MARKERS",
+    "referenceImage": "omr_marker.jpg",
+    "tuningOptions": {
+      "marker_rescale_range": [
+        80,
+        120
+      ]
+    },
+    "markerDimensions": [
+      35,
+      35
+    ]
+  }
+}

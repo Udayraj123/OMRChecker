@@ -1,0 +1,96 @@
+name: Pyodide
+
+on:
+  push:
+    paths:
+      - "pyodide/**"
+      - "src/**/*.py"
+      - "samples/**"
+      - "ts/fixtures/sample_cases.json"
+      - "ts/fixtures/oracle/**"
+      - ".github/workflows/pyodide.yml"
+      - "scripts/run_pyodide_demo.sh"
+  pull_request:
+    paths:
+      - "pyodide/**"
+      - "src/**/*.py"
+      - "samples/**"
+      - "ts/fixtures/sample_cases.json"
+      - "ts/fixtures/oracle/**"
+      - ".github/workflows/pyodide.yml"
+      - "scripts/run_pyodide_demo.sh"
+
+jobs:
+  node-smoke:
+    name: Node smoke + short batch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: pyodide/package-lock.json
+
+      - name: Install
+        run: npm ci
+        working-directory: pyodide
+
+      - name: Prepare runtime + source bundle
+        run: npm run demo:prepare
+        working-directory: pyodide
+
+      - name: Smoke one gate sample
+        run: npm run smoke
+        working-directory: pyodide
+
+      - name: Smoke alternate gate sample
+        run: npm run smoke
+        working-directory: pyodide
+        env:
+          OMR_SMOKE_SAMPLE: community/celin-mampilly
+
+      - name: Short gate batch
+        run: npm run batch
+        working-directory: pyodide
+        env:
+          OMR_BATCH_LIMIT: "3"
+          OMR_BATCH_SKIP_EXPERIMENTAL: "1"
+
+  browser-smoke:
+    name: Browser demo smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: pyodide/package-lock.json
+
+      - name: Install
+        run: npm ci
+        working-directory: pyodide
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: pyodide
+
+      - name: Prepare runtime + source bundle
+        run: npm run demo:prepare
+        working-directory: pyodide
+
+      - name: Demo browser smoke (directory, multi-sheet)
+        run: npm run demo:smoke
+        working-directory: pyodide
+        env:
+          OMR_DEMO_SMOKE_SAMPLE: community/DomBrzezinski
+          OMR_DEMO_SMOKE_ENTRY: "0"

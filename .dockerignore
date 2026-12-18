@@ -1,0 +1,58 @@
+# OMRChecker large directories (not needed in container)
+inputs
+outputs
+samples
+htmlcov
+
+# Documentation and project files (not needed at runtime)
+docs
+mkdocs.yml
+README.md
+LICENSE
+ruff.toml
+pyrightconfig.json
+.pre-commit-config.yaml
+OMRChecker.wiki
+
+# Development and testing (not needed in production)
+scripts/local
+tests
+src/tests
+**/node_modules
+pytest.ini
+*.log
+
+# Version control
+.git
+.github
+
+# IDE and editor files
+.vscode
+.devcontainer
+
+# Python caches and compiled files
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+**/.mypy_cache/
+**/.pytest_cache/
+**/.pytype/
+**/.pyre/
+
+# Python virtual environments (Docker provides its own)
+**/.venv
+**/venv/
+**/env/
+**/.env
+
+# Distribution and packaging
+**/build/
+**/dist/
+**/*.egg-info/
+**/*.egg
+
+# Docker (prevent circular references)
+**/docker-compose.yml
+**/compose.yml
+**/*Dockerfile
+.dockerignore

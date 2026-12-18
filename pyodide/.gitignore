@@ -1,0 +1,9 @@
+node_modules/
+runtime/
+wheels/
+src_bundle.zip
+.pyodide-cache/
+.pyodide-cache-*/
+last_batch_report.json
+playwright-report/
+test-results/

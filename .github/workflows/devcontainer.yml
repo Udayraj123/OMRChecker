@@ -1,0 +1,52 @@
+name: Dev container
+
+on:
+  push:
+    branches: [master, dev]
+    paths:
+      - ".devcontainer/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/devcontainer.yml"
+  pull_request:
+    paths:
+      - ".devcontainer/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/devcontainer.yml"
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build the dev container and run a smoke test inside it
+        uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: |
+            uv run python -c "import cv2, pyzbar.pyzbar"
+            uv run main.py -i samples/1-mobile-camera -o outputs/devcontainer-smoke
+            uv run pytest -q -p no:randomly --no-cov src/tests/architecture
+            ./scripts/run_template_editor.sh --background
+            curl -sf http://127.0.0.1:8000/health
+            curl -sf -o /dev/null http://127.0.0.1:5173/
+            content_type="$(
+              curl -sf -D - -o /dev/null http://127.0.0.1:5173/template/editor-options |
+                tr -d '\r' |
+                grep -i '^Content-Type:' |
+                head -n 1 |
+                sed 's/^[Cc]ontent-[Tt]ype:[[:space:]]*//'
+            )"
+            case "$content_type" in
+              application/json*) ;;
+              *) echo "proxy Content-Type='$content_type'" >&2; exit 1 ;;
+            esac
+            shell_sid="$(ps -o sid= -p $$ | tr -d ' ')"
+            for service in api editor; do
+              service_pid="$(cat "/tmp/omrchecker-demo/${service}.pid")"
+              test -n "$(ps -p "$service_pid" -o pid=)"
+              test "$(ps -o sid= -p "$service_pid" | tr -d ' ')" != "$shell_sid"
+            done

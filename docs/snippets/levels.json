@@ -1,0 +1,7 @@
+{
+  "name": "Levels",
+  "options": {
+    "low": 0.7,
+    "high": 0.8
+  }
+}

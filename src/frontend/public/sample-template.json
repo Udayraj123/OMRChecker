@@ -1,0 +1,127 @@
+{
+  "templateDimensions": [
+    800,
+    1000
+  ],
+  "bubbleDimensions": [
+    35,
+    35
+  ],
+  "fieldBlocks": [
+    {
+      "name": "Q1",
+      "fields": [
+        {
+          "position": [
+            100,
+            100,
+            35,
+            35
+          ],
+          "answer": "A",
+          "fieldType": "standard"
+        },
+        {
+          "position": [
+            150,
+            100,
+            35,
+            35
+          ],
+          "answer": "B",
+          "fieldType": "standard"
+        },
+        {
+          "position": [
+            200,
+            100,
+            35,
+            35
+          ],
+          "answer": "C",
+          "fieldType": "standard"
+        },
+        {
+          "position": [
+            250,
+            100,
+            35,
+            35
+          ],
+          "answer": "D",
+          "fieldType": "standard"
+        }
+      ]
+    },
+    {
+      "name": "Q2",
+      "fields": [
+        {
+          "position": [
+            100,
+            200,
+            35,
+            35
+          ],
+          "answer": "A",
+          "fieldType": "standard"
+        },
+        {
+          "position": [
+            150,
+            200,
+            35,
+            35
+          ],
+          "answer": "B",
+          "fieldType": "standard"
+        },
+        {
+          "position": [
+            200,
+            200,
+            35,
+            35
+          ],
+          "answer": "C",
+          "fieldType": "standard"
+        },
+        {
+          "position": [
+            250,
+            200,
+            35,
+            35
+          ],
+          "answer": "D",
+          "fieldType": "standard"
+        }
+      ]
+    },
+    {
+      "name": "Q3",
+      "fields": [
+        {
+          "position": [
+            100,
+            300,
+            35,
+            35
+          ],
+          "answer": "A",
+          "fieldType": "standard"
+        },
+        {
+          "position": [
+            150,
+            300,
+            35,
+            35
+          ],
+          "answer": "B",
+          "fieldType": "standard"
+        }
+      ]
+    }
+  ]
+}

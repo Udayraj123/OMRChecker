@@ -1,0 +1,24 @@
+{
+  "outputs": {
+    "display_image_dimensions": [
+      2400,
+      1800
+    ],
+    "show_image_level": 0,
+    "watermark": {
+      "enabled": true,
+      "text": "CSV answer-key sample",
+      "position": "center",
+      "opacity": 0.35,
+      "font_scale": 1.2,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    },
+    "share_gif": {
+      "enabled": false
+    }
+  }
+}

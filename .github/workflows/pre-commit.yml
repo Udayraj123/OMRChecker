@@ -6,24 +6,34 @@ jobs:
   pre-commit:
     runs-on: ubuntu-latest
     env:
+      # Media hooks are local authoring tools that rewrite sample fixtures.
+      SKIP: convert-images,resize-images,optimize-png,optimize-jpg
       TZ: Asia/Kolkata
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - name: Setup Python 3.14 with uv
+        uses: ./.github/actions/setup-python-with-uv
         with:
-          python-version: "3.11"
+          python-version: "3.14"
+          include-optional-dependencies: "true"
 
-      - name: Install dependencies
-        run: pip install -r requirements.dev.txt opencv-python-headless
+      # The TS hooks (eslint, prettier, generator check) run the locally installed toolchain.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: ts/package-lock.json
+
+      - name: Install TypeScript dependencies
+        run: npm ci
+        working-directory: ts
 
       - name: Run pre-commit (commit stage)
-        uses: pre-commit/action@v3.0.1
+        run: uv run pre-commit run --all-files
 
       - name: Run pre-commit (push stage)
-        uses: pre-commit/action@v3.0.1
-        with:
-          extra_args: --hook-stage push --all-files
+        run: uv run pre-commit run --hook-stage pre-push --all-files

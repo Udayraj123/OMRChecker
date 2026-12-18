@@ -1,0 +1,3 @@
+"file_id","input_path","output_path","score","Roll","q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14","q15","q16","q17","q18","q19","q20","q21"
+"set-1.jpg","samples/3-answer-key/conditional-sets/set-1.jpg","/tmp/oracle_run/3-answer-key_conditional-sets/CheckedOMRs/set-1.jpg","16.0","JEE196000230","B","D","A","B","B","C","C","D","B","A","2","9","2","9","0","9","5","0","8","3","A"
+"set-2.jpg","samples/3-answer-key/conditional-sets/set-2.jpg","/tmp/oracle_run/3-answer-key_conditional-sets/CheckedOMRs/set-2.jpg","10.0","JER190000001","B","C","B","A","A","A","B","B","B","C","01","23","83","64","63","24","01","19","18","92","B"

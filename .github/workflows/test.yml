@@ -5,21 +5,55 @@ on:
     branches: [master]
     paths:
       - "src/**/*.py"
-      - "tests/**/*.py"
+      - "src/tests/**/*.py"
+      - "src/frontend/**"
+      - "pyproject.toml"
+      - "uv.lock"
   pull_request:
     branches: [master]
     # paths:
     #   - "src/**/*.py"
-    #   - "tests/**/*.py"
+    #   - "src/tests/**/*.py"
 
 jobs:
+  frontend:
+    name: "Frontend"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: src/frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: src/frontend
+
+      - name: Run frontend tests
+        run: npm test
+        working-directory: src/frontend
+
+      - name: Type-check frontend
+        run: npm run typecheck
+        working-directory: src/frontend
+
+      - name: Build frontend
+        run: npm run build
+        working-directory: src/frontend
+
   test-and-coverage:
     name: "Test and Coverage"
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        python-version: ["3.11"]
+        python-version: ["3.14"]
 
     steps:
       - name: Checkout
@@ -29,9 +63,20 @@ jobs:
         uses: ./.github/actions/setup-python-with-uv
         with:
           python-version: ${{ matrix.python-version }}
+          include-optional-dependencies: "true"
+
+      - name: Install native zbar for the QR code sample
+        run: sudo apt-get install -y libzbar0
 
       - name: Creating .github-pytest and coverage folders
         run: mkdir -p ./.github-pytest/coverage
+
+      # Port fixtures are git-ignored; the TS gates and several Python port tests read them.
+      - name: Generate TS port fixtures from Python
+        run: uv run python -m src.tests.port.regenerate_fixtures
+        env:
+          OMR_CHECKER_CONTAINER: true
+          TZ: Asia/Kolkata
 
       - name: Run pytest
         run: |
