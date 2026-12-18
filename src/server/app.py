@@ -9,7 +9,7 @@ import json
 import tempfile
 import uuid
 from contextlib import contextmanager
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from time import perf_counter
 from typing import TYPE_CHECKING, Annotated, Any
@@ -19,7 +19,10 @@ import numpy as np
 from fastapi import Body, FastAPI, File, Form, HTTPException, Response, UploadFile
 
 from src.core.checked_sheet import apply_checked_watermark, draw_checked_images
+from src.core.directory_runner import sheet_destination_for
 from src.core.estimate_run import estimate_run
+from src.core.metrics.registry import CONTENT_TYPE
+from src.core.metrics.telemetry import DEFAULT_TELEMETRY
 from src.core.process_sheet import open_processed_sheet
 from src.core.sheet_diagnosis import build_timeout_diagnosis
 from src.core.template_generator import generate_bubble_template_from_body
@@ -33,7 +36,9 @@ from src.processors.exceptions import SheetDetectionError
 from src.schemas import SCHEMA_JSONS
 from src.utils.constants import BUILTIN_BUBBLE_FIELD_TYPES
 from src.utils.exceptions import InputConfigurationError
+from src.utils.file import PathUtils
 from src.utils.image import ImageReadError
+from src.utils.logging_context import bind_logging_context
 from src.utils.sheet_context import SheetTimeoutError
 from src.utils.validations import SchemaValidationError
 
@@ -260,17 +265,129 @@ def validate_reference_upload(
     }
 
 
+@dataclass(frozen=True)
+class SheetUpload:
+    image: UploadFile
+    template_json: UploadFile
+    config_json: UploadFile | None
+    evaluation_json: UploadFile | None
+    assets: list[UploadFile]
+    include_marked_image: str
+
+
+def run_uploaded_sheet(
+    response: Response, upload: SheetUpload, sheet_timeout_seconds: float
+) -> dict[str, Any] | Response:
+    """Process one uploaded sheet, recording run metrics and a Server-Timing header."""
+    image_name = validate_upload_name(upload.image)
+    sheet_id = str(PathUtils.remove_non_utf_characters(image_name))
+    request_id = uuid.uuid4().hex
+    with bind_logging_context(sheet_id=sheet_id, request_id=request_id):
+        DEFAULT_TELEMETRY.bind_run(request_id)
+        return _run_uploaded_sheet_bound(
+            response, upload, sheet_timeout_seconds, image_name, sheet_id
+        )
+
+
+def _run_uploaded_sheet_bound(
+    response: Response,
+    upload: SheetUpload,
+    sheet_timeout_seconds: float,
+    image_name: str,
+    sheet_id: str,
+) -> dict[str, Any] | Response:
+    DEFAULT_TELEMETRY.mark_sheet_started(sheet_id=sheet_id)
+    started_at = perf_counter()
+    destination = "Errors"
+    uploaded_at = started_at
+    processed_at = started_at
+    result: dict[str, Any] | Response = Response(status_code=500)
+    try:
+        with (
+            tempfile.TemporaryDirectory(prefix="omr-sheet-") as work_dir_name,
+            map_input_errors_to_http(),
+        ):
+            work_dir = Path(work_dir_name)
+            template_path, config_path = write_template_request(
+                work_dir,
+                upload.template_json,
+                upload.config_json,
+                [upload.image, *upload.assets],
+            )
+            evaluation_path = upload.evaluation_json and write_json_file(
+                work_dir / "evaluation.json",
+                parse_json_upload(
+                    read_upload_bytes(upload.evaluation_json), "evaluation_json"
+                ),
+            )
+            uploaded_at = perf_counter()
+            processed = open_processed_sheet(
+                image=work_dir / image_name,
+                template_json=template_path,
+                config_json=config_path,
+                evaluation_json=evaluation_path,
+                output_dir=work_dir / "outputs",
+                timeout_seconds=sheet_timeout_seconds,
+            )
+            processed_at = perf_counter()
+            destination = sheet_destination_for(
+                processed, processed.template.tuning_config
+            )
+            result = checked_sheet_response(processed, upload.include_marked_image)
+    finally:
+        DEFAULT_TELEMETRY.mark_sheet_finished(
+            destination, perf_counter() - started_at, sheet_id=sheet_id
+        )
+    server_timing = _server_timing(started_at, uploaded_at, processed_at)
+    if isinstance(result, Response):
+        result.headers["Server-Timing"] = server_timing
+    else:
+        response.headers["Server-Timing"] = server_timing
+    return result
+
+
+def _server_timing(started_at: float, uploaded_at: float, processed_at: float) -> str:
+    milliseconds = 1000
+    return ", ".join(
+        [
+            f"upload;dur={(uploaded_at - started_at) * milliseconds:.1f}",
+            f"sheet;dur={(processed_at - uploaded_at) * milliseconds:.1f}",
+            f"total;dur={(perf_counter() - started_at) * milliseconds:.1f}",
+        ]
+    )
+
+
+def add_operations_routes(app: FastAPI) -> None:
+    """Liveness, readiness and Prometheus metrics."""
+
+    @app.get("/health")
+    def get_health() -> dict[str, Any]:
+        """Liveness: the process answers."""
+        return {"status": "ok"}
+
+    @app.get("/ready")
+    def get_ready() -> dict[str, Any]:
+        """Readiness: the schemas that every request needs are loaded."""
+        if not SCHEMA_JSONS:
+            raise HTTPException(status_code=503, detail="schemas are not loaded")
+        return {"status": "ready"}
+
+    @app.get("/metrics")
+    def get_metrics() -> Response:
+        """Prometheus text: sheets in flight, finished by destination, and durations."""
+        return Response(DEFAULT_TELEMETRY.render_prometheus(), media_type=CONTENT_TYPE)
+
+
 def create_app(
     sheet_timeout_seconds: float = DEFAULT_SHEET_TIMEOUT_SECONDS,
 ) -> FastAPI:
     app = FastAPI(title="OMRChecker", description="Process one OMR sheet per request")
 
-    @app.get("/health")
-    def get_health() -> dict[str, Any]:
-        return {"status": "ok"}
+    add_operations_routes(app)
 
     @app.post("/process-sheet", response_model=None)
     def process_uploaded_sheet(  # noqa: PLR0913
+        response: Response,
         image: Annotated[UploadFile, File()],
         template_json: Annotated[UploadFile, File()],
         config_json: Annotated[UploadFile | None, File()] = None,
@@ -279,29 +396,18 @@ def create_app(
         include_marked_image: Annotated[str, Form()] = "",
     ) -> dict[str, Any] | Response:
         """Assets travel with the template. `true` also returns the checked PNG."""
-        with (
-            tempfile.TemporaryDirectory(prefix="omr-sheet-") as work_dir_name,
-            map_input_errors_to_http(),
-        ):
-            work_dir = Path(work_dir_name)
-            template_path, config_path = write_template_request(
-                work_dir, template_json, config_json, [image, *(assets or [])]
-            )
-            evaluation_path = evaluation_json and write_json_file(
-                work_dir / "evaluation.json",
-                parse_json_upload(
-                    read_upload_bytes(evaluation_json), "evaluation_json"
-                ),
-            )
-            processed = open_processed_sheet(
-                image=work_dir / validate_upload_name(image),
-                template_json=template_path,
-                config_json=config_path,
-                evaluation_json=evaluation_path,
-                output_dir=work_dir / "outputs",
-                timeout_seconds=sheet_timeout_seconds,
-            )
-            return checked_sheet_response(processed, include_marked_image)
+        return run_uploaded_sheet(
+            response,
+            SheetUpload(
+                image=image,
+                template_json=template_json,
+                config_json=config_json,
+                evaluation_json=evaluation_json,
+                assets=assets or [],
+                include_marked_image=include_marked_image,
+            ),
+            sheet_timeout_seconds,
+        )
 
     @app.get("/template/schema")
     def get_template_schema() -> dict[str, Any]:
