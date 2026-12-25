@@ -26,31 +26,25 @@ class BubblesFieldInterpretationDrawing(FieldInterpretationDrawing):
     ) -> None:
         field_label = self.field.field_label
         bubble_interpretations = self.field_interpretation.bubble_interpretations
-        should_draw_question_verdicts = (
-            evaluation_meta is not None and evaluation_config_for_response is not None
-        )
-        question_has_verdict = (
-            evaluation_meta is not None
-            and field_label in evaluation_meta["questions_meta"]
-        )
-
-        # linked_custom_labels = [custom_label if (field_label in field_labels) else None for (custom_label, field_labels) in template.custom_labels.items()]
-        # is_part_of_custom_label = len(linked_custom_labels) > 0
-        # TODO: replicate verdict: question_has_verdict = len([if field_label in questions_meta else None for field_label in linked_custom_labels])
-
+        custom_label = self.field.custom_label
+        question_meta = None
         if (
-            should_draw_question_verdicts
-            and question_has_verdict
+            evaluation_meta is not None
+            and evaluation_config_for_response is not None
             and evaluation_config_for_response.draw_question_verdicts["enabled"]
         ):
-            question_meta = evaluation_meta["questions_meta"][field_label]
-            # Draw answer key items
+            question_meta = evaluation_meta["questions_meta"].get(
+                custom_label if custom_label is not None else field_label
+            )
+
+        if question_meta is not None:
             self.draw_bubbles_and_detections_with_verdicts(
                 marked_image,
                 image_type,
                 bubble_interpretations,
                 question_meta,
                 evaluation_config_for_response,
+                draw_answer_key=custom_label is None,
             )
         else:
             self.draw_bubbles_and_detections_without_verdicts(
@@ -66,8 +60,11 @@ class BubblesFieldInterpretationDrawing(FieldInterpretationDrawing):
         bubble_interpretations: list[BubbleInterpretation],
         question_meta,
         evaluation_config_for_response,
+        *,
+        draw_answer_key=True,
     ) -> None:
-        # TODO: check whether the custom label(if any) using this field was part of a correct answer
+        # A concatenated answer gives one verdict, but does not identify which
+        # field each character came from (fields can be blank or multi-marked).
         for bubble_interpretation in bubble_interpretations:
             BubblesFieldInterpretationDrawing.draw_unit_bubble_interpretation_with_verdicts(
                 bubble_interpretation,
@@ -75,9 +72,13 @@ class BubblesFieldInterpretationDrawing(FieldInterpretationDrawing):
                 evaluation_config_for_response,
                 question_meta,
                 image_type,
+                draw_answer_key=draw_answer_key,
             )
 
-        if evaluation_config_for_response.draw_answer_groups["enabled"]:
+        if (
+            draw_answer_key
+            and evaluation_config_for_response.draw_answer_groups["enabled"]
+        ):
             BubblesFieldInterpretationDrawing.draw_answer_groups_for_bubbles(
                 marked_image,
                 image_type,
@@ -140,6 +141,8 @@ class BubblesFieldInterpretationDrawing(FieldInterpretationDrawing):
         question_meta,
         image_type,
         thickness_factor=1 / 12,
+        *,
+        draw_answer_key=True,
     ) -> None:
         bonus_type = question_meta["bonus_type"]
 
@@ -148,10 +151,10 @@ class BubblesFieldInterpretationDrawing(FieldInterpretationDrawing):
         shifted_position = tuple(bubble.get_shifted_position())
         bubble_value = str(bubble.bubble_value)
 
-        # TODO: support for customLabels may change this logic
-
         # Enhanced bounding box for expected answer:
-        if AnswerMatcher.is_part_of_some_answer(question_meta, bubble_value):
+        if draw_answer_key and AnswerMatcher.is_part_of_some_answer(
+            question_meta, bubble_value
+        ):
             DrawingUtils.draw_box(
                 marked_image,
                 shifted_position,
