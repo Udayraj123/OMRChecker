@@ -107,8 +107,19 @@ When `draw_question_verdicts` is enabled, the output images will contain the ans
 ![evaluation-outputs-export](https://github.com/Udayraj123/OMRChecker/assets/16881051/844895f4-c3ce-47dc-9688-60cd9bc6a3e3)
 
 
-Note: As of now the output notations for keys using `customLabels` are yet to be supported and will not be shown visually, but used in the score calculation directly.
+#### Verdicts for custom labels
 
+For example, with `"customLabels": {"pair": ["q1", "q2"]}` and an answer key of `"AB"` for `pair`, marking A then B earns credit once. Both marks show the same verdict. Marking B then A gives both marks the verdict for the reversed answer.
+
+| Combined result | What appears on the sheet |
+| --- | --- |
+| Positive, negative or zero score change | Each marked bubble shows `+`, `-` or `o`, respectively, using the configured colors. |
+| Partially filled or multiple marks | Each mark shows the verdict for the concatenated response. Empty positions stay unmarked. |
+| Blank response | No verdict symbols appear unless a bonus applies. |
+| Bonus | The usual bonus rules apply to each field, including its unmarked bubbles. |
+| Label absent from the answer key or verdicts disabled | Only the usual detection marks appear. |
+
+A combined answer does not record where each field ends. To avoid suggesting that a character is correct in every position, the image omits individual answer-key outlines and answer-group edges for combined labels.
 
 ### Outputs Configuration
 

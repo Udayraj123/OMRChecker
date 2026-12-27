@@ -280,7 +280,7 @@ class TemplateLayout:
 
     # TODO: see if labels part can be moved out of template layout?
     def parse_custom_labels(self, custom_labels_object) -> None:
-        all_parsed_custom_labels = set()
+        custom_label_by_field = {}
         self.custom_labels = {}
         for custom_label, label_strings in custom_labels_object.items():
             parsed_labels = parse_fields(f"Custom Label: {custom_label}", label_strings)
@@ -297,18 +297,21 @@ class TemplateLayout:
                 msg = f"Missing field block label(s) in the given template for {missing_custom_labels} from '{custom_label}'"
                 raise Exception(msg)
 
-            if not all_parsed_custom_labels.isdisjoint(parsed_labels_set):
+            if not custom_label_by_field.keys().isdisjoint(parsed_labels_set):
                 # Note: this can be made a warning, but it's a choice
                 logger.critical(
-                    f"field strings overlap for labels: {label_strings} and existing custom labels: {all_parsed_custom_labels}"
+                    f"field strings overlap for labels: {label_strings} and existing custom labels: {set(custom_label_by_field)}"
                 )
                 msg = f"The field strings for custom label '{custom_label}' overlap with other existing custom labels"
                 raise Exception(msg)
 
-            all_parsed_custom_labels.update(parsed_labels)
+            custom_label_by_field.update(dict.fromkeys(parsed_labels, custom_label))
+
+        for field in self.all_fields:
+            field.custom_label = custom_label_by_field.get(field.field_label)
 
         self.non_custom_labels = self.all_parsed_labels.difference(
-            all_parsed_custom_labels
+            custom_label_by_field
         )
 
     def get_concatenated_omr_response(self, raw_omr_response):
