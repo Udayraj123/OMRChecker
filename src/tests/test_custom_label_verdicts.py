@@ -16,12 +16,20 @@ from src.utils.drawing import DrawingUtils
 
 
 @pytest.mark.parametrize(
-    ("response", "symbols", "expected_score"),
-    [("AB", "++", 1), ("BA", "--", -1), ("A", "-", -1), ("", "", 0)],
+    ("response", "mode", "expected"),
+    [
+        ("AB", "standard", ("++", 1)),
+        ("BA", "standard", ("--", -1)),
+        ("A", "standard", ("-", -1)),
+        ("", "standard", ("", 0)),
+        # Both fields have five bubbles. A blank bonus answer earns points once.
+        ("", "bonus", ("+" * 10, 3)),
+        ("AB", "disabled", ("", 1)),
+        ("AB", "ungraded", ("+", 1)),
+    ],
 )
-def test_custom_label_verdicts(
-    tmp_path, mocker, response, symbols, expected_score
-) -> None:
+def test_custom_label_verdicts(tmp_path, mocker, response, mode, expected) -> None:
+    symbols, expected_score = expected
     template_path = tmp_path / "template.json"
     template_path.write_text(
         json.dumps(
@@ -33,13 +41,22 @@ def test_custom_label_verdicts(
     )
     template = Template(template_path, CONFIG_DEFAULTS)
     evaluation_path = tmp_path / "evaluation.json"
+    # Grade only the unrelated mark in q3 when the pair is absent from the key.
+    question, answer = ("q3", "A") if mode == "ungraded" else ("pair", "AB")
+    marking = {"correct": "1", "incorrect": "-1", "unmarked": "0"}
+    if mode == "bonus":
+        marking = {"correct": "3", "incorrect": "3", "unmarked": "3"}
     evaluation_path.write_text(
         json.dumps(
             {
                 "source_type": "local",
-                "options": {"questions_in_order": ["pair"], "answers_in_order": ["AB"]},
-                "marking_schemes": {
-                    "DEFAULT": {"correct": "1", "incorrect": "-1", "unmarked": "0"}
+                "options": {
+                    "questions_in_order": [question],
+                    "answers_in_order": [answer],
+                },
+                "marking_schemes": {"DEFAULT": marking},
+                "outputs_configuration": {
+                    "draw_question_verdicts": {"enabled": mode != "disabled"}
                 },
             }
         )
@@ -68,12 +85,18 @@ def test_custom_label_verdicts(
                 for bubble in field.scan_boxes
             ],
         )
+        draw_box.reset_mock()
         BubblesFieldInterpretationDrawing(interpretation).draw_field_interpretation(
             image, "COLORED", meta, config
         )
 
+        if field.custom_label == "pair":
+            # An answer key for the pair cannot identify per-field outlines.
+            boxes = [call.kwargs for call in draw_box.call_args_list]
+            assert all(box["thickness_factor"] != 0 for box in boxes)
+            if mode in {"disabled", "ungraded"}:
+                assert sum(box["style"] == "BOX_FILLED" for box in boxes) == 1
+
     assert [call.args[1] for call in draw_symbol.call_args_list] == list(symbols)
-    # Matching a character anywhere in "AB" must not outline it in both fields.
-    assert all(call.kwargs["thickness_factor"] != 0 for call in draw_box.call_args_list)
     assert score == expected_score
-    assert list(meta["questions_meta"]) == ["pair"]
+    assert list(meta["questions_meta"]) == [question]
