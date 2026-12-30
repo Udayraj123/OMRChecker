@@ -1,0 +1,163 @@
+.grade-view {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px 32px;
+  background: #f6f7f9;
+  color: #222;
+}
+
+.grade-header h1 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.grade-lede {
+  margin: 0 0 16px;
+  max-width: 62rem;
+  color: #444;
+  line-height: 1.4;
+}
+
+.grade-panel {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.grade-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.grade-field select {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  max-width: 36rem;
+}
+
+.grade-hint {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #555;
+}
+
+.grade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.grade-actions button,
+.grade-options .check {
+  font: inherit;
+}
+
+.grade-actions button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #2f6fed;
+  background: #2f6fed;
+  color: #fff;
+  cursor: pointer;
+}
+
+.grade-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.grade-actions button.ghost {
+  background: #fff;
+  color: #234;
+  border-color: #ccc;
+}
+
+.grade-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.grade-options .check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.grade-status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.grade-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.grade-results .grade-panel {
+  margin-bottom: 0;
+}
+
+.grade-results h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.grade-timing {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.grade-timing th,
+.grade-timing td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid #eee;
+}
+
+.grade-timing .is-total td {
+  font-weight: 700;
+}
+
+.grade-timing .empty {
+  color: #777;
+}
+
+.grade-csv {
+  margin: 0;
+  max-height: 280px;
+  overflow: auto;
+  padding: 10px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: pre;
+}
+
+.grade-preview {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #111;
+}
