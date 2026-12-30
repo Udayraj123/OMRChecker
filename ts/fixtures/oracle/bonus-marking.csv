@@ -1,0 +1,2 @@
+"file_id","input_path","output_path","score","q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11"
+"IMG_20201116_143512.jpg","samples/3-answer-key/bonus-marking/IMG_20201116_143512.jpg","/tmp/oracle_run/3-answer-key_bonus-marking/CheckedOMRs/IMG_20201116_143512.jpg","33.0","B","D","C","B","D","C","BC","A","C","D","C"

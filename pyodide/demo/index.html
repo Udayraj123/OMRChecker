@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OMRChecker in the browser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">OMRChecker · Pyodide</p>
+        <h1>Grade sheets in the browser</h1>
+        <p class="lede">
+          Runs the real Python pipeline (<code>entry_point</code> /
+          <code>process_sheet</code>) in this tab. Sheets stay on your machine —
+          pick a bundled sample or open a local folder.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="row between">
+          <label for="sample">Bundled sample</label>
+          <span id="sample-meta" class="meta"></span>
+        </div>
+        <select id="sample" aria-describedby="sample-meta"></select>
+
+        <div class="row actions">
+          <button id="run" type="button" disabled>Run sample</button>
+          <button id="pick-folder" type="button" disabled>Open local folder…</button>
+          <button id="download-csv" type="button" class="ghost" disabled>
+            Download CSV
+          </button>
+        </div>
+
+        <div class="row options">
+          <label class="check">
+            <input id="use-entry" type="checkbox" checked />
+            Full entry (Results CSV + artifacts)
+          </label>
+          <label class="check">
+            <input id="checked" type="checkbox" checked />
+            Preview first checked image (skip encoding the rest)
+          </label>
+        </div>
+
+        <div class="row actions">
+          <button id="reload-sources" type="button" class="ghost" disabled>
+            Reload Python sources
+          </button>
+          <button id="copy-timing" type="button" class="ghost" disabled>
+            Copy timings
+          </button>
+        </div>
+
+        <p id="status" class="status" role="status">Starting…</p>
+        <p id="caps" class="caps" hidden></p>
+      </section>
+
+      <section class="panel">
+        <div class="row between">
+          <h2>Step timings</h2>
+          <span id="timing-total" class="meta"></span>
+        </div>
+        <table id="timing-table" class="timing-table">
+          <thead>
+            <tr>
+              <th scope="col">Step</th>
+              <th scope="col">Seconds</th>
+            </tr>
+          </thead>
+          <tbody id="timing-body">
+            <tr>
+              <td colspan="2" class="empty">Timings appear after each action.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <div class="row between">
+          <h2>Results CSV</h2>
+        </div>
+        <pre id="csv" aria-live="polite"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>Checked sheet</h2>
+        <img id="preview" alt="Checked sheet preview will appear here" />
+      </section>
+
+      <section class="panel muted">
+        <h2>What this runtime supports</h2>
+        <ul>
+          <li>
+            Bubbles, CropPage, CropOnMarkers, blur/contrast, AutoRotate,
+            FeatureBasedAlignment, evaluation scores, and entry CSV routing
+          </li>
+          <li>
+            Refused here (clear errors, not silent stubs): PDF, barcode, OCR,
+            setLayout ROI, share.gif, OpenCV GUI windows
+          </li>
+        </ul>
+        <p class="fineprint">
+          Deep-link with <code>?sample=&lt;sampleDir&gt;</code>. Add
+          <code>&amp;run=1</code> to start once ready. Optional:
+          <code>&amp;entry=0</code> (directory path) and
+          <code>&amp;checked=0</code>.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

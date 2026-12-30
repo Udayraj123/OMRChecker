@@ -1,0 +1,27 @@
+{
+  "name": "omrchecker-pyodide",
+  "version": "1.0.0",
+  "description": "Browser and Node runners for the Python OMRChecker pipeline via Pyodide",
+  "scripts": {
+    "smoke": "node run_smoke.mjs",
+    "batch": "node run_samples.mjs",
+    "verify:live": "node verify_live_source.mjs",
+    "demo:prepare": "node prepare_runtime.mjs && node build_src_manifest.mjs",
+    "demo:prepare:offline": "npm run demo:prepare && node prepare_wheels.mjs",
+    "demo:serve": "npm run demo:prepare && node serve_demo.mjs",
+    "demo": "npm run demo:serve",
+    "demo:smoke": "node demo_browser_smoke.mjs",
+    "smoke:alt": "OMR_SMOKE_SAMPLE=community/celin-mampilly node run_smoke.mjs",
+    "demo:smoke:directory": "OMR_DEMO_SMOKE_SAMPLE=community/DomBrzezinski OMR_DEMO_SMOKE_ENTRY=0 node demo_browser_smoke.mjs"
+  },
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "pyodide": "^314.0.8",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.1"
+  }
+}

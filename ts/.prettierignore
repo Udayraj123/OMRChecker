@@ -1,0 +1,9 @@
+dist
+node_modules
+fixtures
+package-lock.json
+*.md
+demo/dist
+demo/assets
+wasm/*/*.mjs
+*.json
