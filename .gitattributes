@@ -1,0 +1,2 @@
+# Append-only ledger: keep the lines from both sides of a merge.
+docs/v2/naming-judge/verdicts.jsonl merge=union
