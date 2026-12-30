@@ -1,0 +1,18 @@
+{
+  "id": "clear-field",
+  "description": "Every bubble mean is far from the decision threshold: no confusion.",
+  "decision_threshold": 150,
+  "global_threshold_margin": 10,
+  "means": [
+    40,
+    210,
+    215,
+    220
+  ],
+  "expected_in_confusion_zone": [
+    false,
+    false,
+    false,
+    false
+  ]
+}

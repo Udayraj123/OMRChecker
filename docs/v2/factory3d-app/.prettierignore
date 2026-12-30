@@ -1,0 +1,10 @@
+dist/
+node_modules/
+public/samples/
+package-lock.json
+
+# JSON below is formatted by the repository-wide pretty-format-json hook, which expands
+# short arrays that prettier would keep on one line.
+knip.json
+tsconfig.json
+src/fixtures/

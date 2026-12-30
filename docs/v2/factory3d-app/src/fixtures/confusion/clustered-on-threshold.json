@@ -1,0 +1,18 @@
+{
+  "id": "clustered-on-threshold",
+  "description": "All means cluster around the threshold: every bubble is confused.",
+  "decision_threshold": 150,
+  "global_threshold_margin": 10,
+  "means": [
+    145,
+    148,
+    152,
+    155
+  ],
+  "expected_in_confusion_zone": [
+    true,
+    true,
+    true,
+    true
+  ]
+}

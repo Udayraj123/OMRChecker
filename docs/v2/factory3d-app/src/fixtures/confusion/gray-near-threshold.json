@@ -1,0 +1,18 @@
+{
+  "id": "gray-near-threshold",
+  "description": "A mid-gray bubble just outside the distance band is confused through its fill grayness; a clearly dark or light one is not.",
+  "decision_threshold": 150,
+  "global_threshold_margin": 10,
+  "means": [
+    128,
+    40,
+    215,
+    170
+  ],
+  "expected_in_confusion_zone": [
+    true,
+    false,
+    false,
+    false
+  ]
+}
