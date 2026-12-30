@@ -1,0 +1,54 @@
+{
+  "name": "CropOnMarkers",
+  "options": {
+    "processingImageShape": [
+      1132,
+      800
+    ],
+    "tuningOptions": {
+      "lineThreshold": 140,
+      "lineKernel": [
+        5,
+        80
+      ],
+      "lineBlurKernel": [
+        5,
+        5
+      ]
+    },
+    "type": "TWO_LINES",
+    "defaultSelector": "OUTER_CORNERS",
+    "leftLine": {
+      "origin": [
+        40,
+        170
+      ],
+      "dimensions": [
+        14,
+        840
+      ],
+      "margins": {
+        "top": 35,
+        "right": 25,
+        "bottom": 40,
+        "left": 10
+      }
+    },
+    "rightLine": {
+      "origin": [
+        768,
+        170
+      ],
+      "dimensions": [
+        14,
+        840
+      ],
+      "margins": {
+        "top": 40,
+        "right": 12,
+        "bottom": 30,
+        "left": 10
+      }
+    }
+  }
+}

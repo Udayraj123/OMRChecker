@@ -1,0 +1,6 @@
+{
+  "name": "MedianBlur",
+  "options": {
+    "kSize": 5
+  }
+}

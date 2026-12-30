@@ -1,0 +1,10 @@
+{
+  "name": "GaussianBlur",
+  "options": {
+    "kSize": [
+      3,
+      3
+    ],
+    "sigmaX": 0
+  }
+}
