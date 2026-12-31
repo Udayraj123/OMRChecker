@@ -1,24 +1,52 @@
 {
-  "pageDimensions": [340, 500],
-  "bubbleDimensions": [20, 20],
-
+  "templateDimensions": [
+    340,
+    500
+  ],
+  "bubbleDimensions": [
+    20,
+    20
+  ],
+  "customBubbleFieldTypes": {
+    "CUSTOM_MCQ7_RTL": {
+      "bubbleValues": [
+        "G",
+        "F",
+        "E",
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      "direction": "horizontal"
+    }
+  },
   "fieldBlocks": {
-    
     "MCQBlock_RTL_Builtin": {
-      "fieldType": "QTYPE_MCQ4_RTL",
-      "fieldLabels": ["q1..5"],
+      "fieldDetectionType": "BUBBLES_THRESHOLD",
+      "bubbleFieldType": "QTYPE_MCQ4_RTL",
+      "fieldLabels": [
+        "q1..5"
+      ],
       "bubblesGap": 40,
       "labelsGap": 50,
-      "origin": [50, 50]
+      "origin": [
+        50,
+        50
+      ]
     },
-
     "MCQBlock_RTL_Custom": {
-      "bubbleValues": ["G", "F", "E", "D", "C", "B", "A"],
-      "direction": "horizontal",
-      "fieldLabels": ["q6..7"],
+      "fieldDetectionType": "BUBBLES_THRESHOLD",
+      "bubbleFieldType": "CUSTOM_MCQ7_RTL",
+      "fieldLabels": [
+        "q6..7"
+      ],
       "bubblesGap": 42,
       "labelsGap": 50,
-      "origin": [30, 380]
+      "origin": [
+        30,
+        380
+      ]
     }
   },
   "preProcessors": []

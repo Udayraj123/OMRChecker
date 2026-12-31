@@ -1,0 +1,55 @@
+name: factory3d-app
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "docs/v2/factory3d-app/**"
+      - "docs/v2/factory3d/**"
+      - "docs/v2/samples/**"
+      - ".github/workflows/factory3d-app.yml"
+  pull_request:
+    branches: [master]
+    paths:
+      - "docs/v2/factory3d-app/**"
+      - "docs/v2/factory3d/**"
+      - "docs/v2/samples/**"
+      - ".github/workflows/factory3d-app.yml"
+
+jobs:
+  factory3d-app:
+    name: "factory3d-app: typecheck, lint, test, build, smoke"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: docs/v2/factory3d-app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: docs/v2/factory3d-app
+
+      - name: Typecheck, ESLint, Prettier
+        run: npm run check
+        working-directory: docs/v2/factory3d-app
+
+      - name: Production build
+        run: npm run build
+        working-directory: docs/v2/factory3d-app
+
+      - name: Install headless Chrome
+        run: npx --yes playwright@1.55.1 install --with-deps chromium-headless-shell
+
+      - name: Browser smoke test
+        working-directory: docs/v2/factory3d-app
+        run: |
+          npx vite preview --port 4799 --strictPort &
+          curl --silent --retry 20 --retry-delay 1 --retry-connrefused --output /dev/null http://127.0.0.1:4799/
+          CHROME_BIN="$(find ~/.cache/ms-playwright -type f \( -name chrome-headless-shell -o -name headless_shell \) | head -n 1)" \
+            npm run factory3d:smoke -- http://127.0.0.1:4799/

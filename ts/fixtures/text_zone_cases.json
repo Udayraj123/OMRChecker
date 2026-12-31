@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "template": "samples/experimental/5-ocr/template.json",
+      "block": "OCR_BOOKLET_CODE",
+      "label": "OCR_BOOKLET_CODE",
+      "detectionType": "OCR",
+      "origin": [
+        580,
+        161
+      ],
+      "scanZone": {
+        "margins": {
+          "top": 30,
+          "bottom": 30,
+          "left": 30,
+          "right": 30
+        },
+        "dimensions": [
+          80,
+          80
+        ]
+      },
+      "rectangle": [
+        [
+          550,
+          131
+        ],
+        [
+          690,
+          131
+        ],
+        [
+          690,
+          271
+        ],
+        [
+          550,
+          271
+        ]
+      ]
+    },
+    {
+      "template": "samples/experimental/5-ocr/template.json",
+      "block": "PAPER_BARCODE",
+      "label": "BARCODE",
+      "detectionType": "BARCODE_QR",
+      "origin": [
+        1,
+        1001
+      ],
+      "scanZone": {
+        "margins": {
+          "top": 30,
+          "bottom": 30,
+          "left": 1,
+          "right": 30
+        },
+        "dimensions": [
+          150,
+          450
+        ]
+      },
+      "rectangle": [
+        [
+          0,
+          971
+        ],
+        [
+          181,
+          971
+        ],
+        [
+          181,
+          1481
+        ],
+        [
+          0,
+          1481
+        ]
+      ]
+    },
+    {
+      "template": "samples/experimental/6-qrcode/template.json",
+      "block": "BookletNo",
+      "label": "barcode",
+      "detectionType": "BARCODE_QR",
+      "origin": [
+        220,
+        1255
+      ],
+      "scanZone": {
+        "margins": {
+          "top": 100,
+          "bottom": 100,
+          "left": 100,
+          "right": 100
+        },
+        "dimensions": [
+          180,
+          175
+        ]
+      },
+      "rectangle": [
+        [
+          120,
+          1155
+        ],
+        [
+          500,
+          1155
+        ],
+        [
+          500,
+          1530
+        ],
+        [
+          120,
+          1530
+        ]
+      ]
+    }
+  ]
+}

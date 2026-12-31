@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>OMRChecker pipeline.v1 playground</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1a1a1a;
+      --muted: #555;
+      --line: #d8d4cc;
+      --bay: #eef2ff;
+      --sink: #ecfdf5;
+      --source: #fff7ed;
+      --packet: #0b5fff;
+      --active: #111827;
+    }
+    body {
+      font-family: "IBM Plex Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(160deg, #f4efe6, #eef2f8 45%, #e8eee6);
+      min-height: 100vh;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    h1 { font: 700 1.7rem/1.2 "IBM Plex Serif", Georgia, serif; margin: 0 0 0.4rem; }
+    .lead { color: var(--muted); margin: 0 0 1.1rem; }
+    #controls { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.85rem; }
+    button, input[type="file"] { margin: 0; }
+    #hud { font-variant-numeric: tabular-nums; color: var(--muted); }
+    #stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      min-height: 220px;
+      padding: 1rem;
+      margin: 0.5rem 0 1rem;
+    }
+    .node {
+      flex: 1 1 140px;
+      min-height: 7.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bay);
+      padding: 0.65rem 0.75rem;
+    }
+    .node.source { background: var(--source); }
+    .node.sink { background: var(--sink); }
+    .node.active { outline: 2px solid var(--active); }
+    .node .title { font-weight: 650; margin-bottom: 0.45rem; }
+    .node .role { color: var(--muted); font-size: 0.78rem; margin-bottom: 0.55rem; }
+    .packets { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .packet {
+      background: var(--packet);
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.78rem;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .packet.field { background: #475569; }
+    #empty { color: var(--muted); }
+    pre {
+      background: #f7f4ee;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      overflow: auto;
+      font: 0.82rem/1.4 "IBM Plex Mono", ui-monospace, monospace;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>pipeline.v1 playground</h1>
+    <p class="lead">
+      Auto-loads the demo <code>run_events.ndjson</code> when available (override with the
+      file picker). Sheets walk <code>ingress → detect → evaluate → sink</code> from
+      hierarchical <code>omr.file.*</code> kinds. Plugin config changes do not rewrite the event log.
+    </p>
+    <p id="source" class="lead">Loading demo events…</p>
+    <div id="controls">
+      <input id="file" type="file" accept=".ndjson,.jsonl,.json,text/plain"/>
+      <button id="play" type="button" disabled>Play</button>
+      <button id="pause" type="button" disabled>Pause</button>
+      <button id="step" type="button" disabled>Step</button>
+      <label>Seek <input id="seek" type="range" min="0" max="0" value="0" disabled/></label>
+      <span id="hud"></span>
+    </div>
+    <div id="stage"><div id="empty">Loading demo events…</div></div>
+    <h2>Entity locations</h2>
+    <pre id="locations">{}</pre>
+    <h2>Aggregates</h2>
+    <pre id="aggregates">{}</pre>
+  </main>
+
+
+
+
+  <script type="application/x-ndjson" id="demo-events">
+{"attrs":{},"kind":"omr.directory.process","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":1,"sheets_planned":1,"span_id":"span-1","status":"started"}
+{"attrs":{},"kind":"omr.directory.setup","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":2,"span_id":"span-2","status":"started"}
+{"attrs":{},"kind":"omr.directory.setup.load_template","parent_id":"span-2","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":3,"span_id":"span-3","status":"started"}
+{"attrs":{},"duration_s":2.9040020308457315e-06,"kind":"omr.directory.setup.load_template","parent_id":"span-2","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":4,"span_id":"span-3","status":"finished"}
+{"attrs":{"path":"/tmp/omrchecker-metrics-demo.cGmP4f/input/config.json"},"kind":"omr.directory.setup.load_config","parent_id":"span-2","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":5,"span_id":"span-5","status":"started"}
+{"attrs":{"path":"/tmp/omrchecker-metrics-demo.cGmP4f/input/config.json"},"duration_s":2.152999513782561e-06,"kind":"omr.directory.setup.load_config","parent_id":"span-2","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":6,"span_id":"span-5","status":"finished"}
+{"attrs":{},"duration_s":2.3332999262493104e-05,"kind":"omr.directory.setup","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":7,"span_id":"span-2","status":"finished"}
+{"attrs":{},"kind":"omr.file.process","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":8,"sheet_id":"sheet1.jpg","span_id":"span-8","status":"started"}
+{"attrs":{},"kind":"omr.file.read_image","parent_id":"span-8","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":9,"sheet_id":"sheet1.jpg","span_id":"span-0","status":"started"}
+{"attrs":{},"duration_s":0.001425,"kind":"omr.file.read_image","parent_id":"span-8","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":10,"sheet_id":"sheet1.jpg","span_id":"span-0","status":"finished"}
+{"attrs":{},"kind":"omr.file.preprocessing","parent_id":"span-8","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":11,"sheet_id":"sheet1.jpg","span_id":"span-1","status":"started"}
+{"attrs":{},"kind":"omr.file.preprocessor.crop_page","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":12,"sheet_id":"sheet1.jpg","span_id":"span-2","status":"started"}
+{"attrs":{},"kind":"omr.file.preprocessor.crop_page.apply_transform","parent_id":"span-2","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":13,"sheet_id":"sheet1.jpg","span_id":"span-3","status":"started"}
+{"attrs":{},"duration_s":0.003545,"kind":"omr.file.preprocessor.crop_page.apply_transform","parent_id":"span-2","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":14,"sheet_id":"sheet1.jpg","span_id":"span-3","status":"finished"}
+{"attrs":{},"duration_s":0.00356,"kind":"omr.file.preprocessor.crop_page","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":15,"sheet_id":"sheet1.jpg","span_id":"span-2","status":"finished"}
+{"attrs":{},"kind":"omr.file.preprocessor.crop_on_markers","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":16,"sheet_id":"sheet1.jpg","span_id":"span-4","status":"started"}
+{"attrs":{},"kind":"omr.file.preprocessor.crop_on_markers.detect_markers","parent_id":"span-4","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":17,"sheet_id":"sheet1.jpg","span_id":"span-5","status":"started"}
+{"attrs":{},"duration_s":0.029636,"kind":"omr.file.preprocessor.crop_on_markers.detect_markers","parent_id":"span-4","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":18,"sheet_id":"sheet1.jpg","span_id":"span-5","status":"finished"}
+{"attrs":{},"duration_s":0.029649,"kind":"omr.file.preprocessor.crop_on_markers","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":19,"sheet_id":"sheet1.jpg","span_id":"span-4","status":"finished"}
+{"attrs":{},"duration_s":0.035191,"kind":"omr.file.preprocessing","parent_id":"span-8","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":20,"sheet_id":"sheet1.jpg","span_id":"span-1","status":"finished"}
+{"attrs":{},"kind":"omr.file.detection","parent_id":"span-8","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":21,"sheet_id":"sheet1.jpg","span_id":"span-0","status":"started"}
+{"attrs":{},"kind":"omr.file.detection.bubbles_threshold","parent_id":"span-0","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":22,"sheet_id":"sheet1.jpg","span_id":"span-1","status":"started"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":0.000164,"field_id":"Medium","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":23,"sheet_id":"sheet1.jpg","span_id":"span-2","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":0.000111,"field_id":"roll1","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":24,"sheet_id":"sheet1.jpg","span_id":"span-3","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":7.6e-05,"field_id":"roll2","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":25,"sheet_id":"sheet1.jpg","span_id":"span-4","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":6.7e-05,"field_id":"roll3","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":26,"sheet_id":"sheet1.jpg","span_id":"span-5","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":7e-05,"field_id":"roll4","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":27,"sheet_id":"sheet1.jpg","span_id":"span-6","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":6.6e-05,"field_id":"roll5","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":28,"sheet_id":"sheet1.jpg","span_id":"span-7","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":5.8e-05,"field_id":"roll6","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":29,"sheet_id":"sheet1.jpg","span_id":"span-8","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":5.8e-05,"field_id":"roll7","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":30,"sheet_id":"sheet1.jpg","span_id":"span-9","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":5.8e-05,"field_id":"roll8","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":31,"sheet_id":"sheet1.jpg","span_id":"span-10","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":5.9e-05,"field_id":"roll9","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":32,"sheet_id":"sheet1.jpg","span_id":"span-11","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":8e-05,"field_id":"q5_1","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":33,"sheet_id":"sheet1.jpg","span_id":"span-12","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":5.8e-05,"field_id":"q5_2","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":34,"sheet_id":"sheet1.jpg","span_id":"span-13","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":5.9e-05,"field_id":"q6_1","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":35,"sheet_id":"sheet1.jpg","span_id":"span-14","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":6e-05,"field_id":"q6_2","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":36,"sheet_id":"sheet1.jpg","span_id":"span-15","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":6.1e-05,"field_id":"q7_1","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":37,"sheet_id":"sheet1.jpg","span_id":"span-16","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":5.9e-05,"field_id":"q7_2","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":38,"sheet_id":"sheet1.jpg","span_id":"span-17","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":6.2e-05,"field_id":"q8_1","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":39,"sheet_id":"sheet1.jpg","span_id":"span-18","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":0.000109,"field_id":"q8_2","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":40,"sheet_id":"sheet1.jpg","span_id":"span-19","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":6.9e-05,"field_id":"q9_1","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":41,"sheet_id":"sheet1.jpg","span_id":"span-20","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":5.9e-05,"field_id":"q9_2","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":42,"sheet_id":"sheet1.jpg","span_id":"span-21","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.8e-05,"field_id":"q1","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":43,"sheet_id":"sheet1.jpg","span_id":"span-22","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":4.9e-05,"field_id":"q2","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":44,"sheet_id":"sheet1.jpg","span_id":"span-23","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.5e-05,"field_id":"q3","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":45,"sheet_id":"sheet1.jpg","span_id":"span-24","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.3e-05,"field_id":"q4","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":46,"sheet_id":"sheet1.jpg","span_id":"span-25","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.5e-05,"field_id":"q10","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":47,"sheet_id":"sheet1.jpg","span_id":"span-26","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.3e-05,"field_id":"q11","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":48,"sheet_id":"sheet1.jpg","span_id":"span-27","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.8e-05,"field_id":"q12","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":49,"sheet_id":"sheet1.jpg","span_id":"span-28","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.3e-05,"field_id":"q13","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":50,"sheet_id":"sheet1.jpg","span_id":"span-29","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.7e-05,"field_id":"q14","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":51,"sheet_id":"sheet1.jpg","span_id":"span-30","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.3e-05,"field_id":"q15","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":52,"sheet_id":"sheet1.jpg","span_id":"span-31","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":4e-05,"field_id":"q16","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":53,"sheet_id":"sheet1.jpg","span_id":"span-32","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.8e-05,"field_id":"q17","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":54,"sheet_id":"sheet1.jpg","span_id":"span-33","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.1e-05,"field_id":"q18","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":55,"sheet_id":"sheet1.jpg","span_id":"span-34","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.7e-05,"field_id":"q19","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":56,"sheet_id":"sheet1.jpg","span_id":"span-35","status":"finished"}
+{"attrs":{"pass_index":0,"phase":"detect"},"duration_s":3.6e-05,"field_id":"q20","kind":"omr.file.detection.bubbles_threshold","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":57,"sheet_id":"sheet1.jpg","span_id":"span-36","status":"finished"}
+{"attrs":{},"kind":"omr.file.detection.bubbles_threshold","parent_id":"span-0","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":58,"sheet_id":"sheet1.jpg","span_id":"span-1","status":"finished"}
+{"attrs":{},"duration_s":8.4e-05,"kind":"omr.file.detection","parent_id":"span-8","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":59,"sheet_id":"sheet1.jpg","span_id":"span-0","status":"finished"}
+{"attrs":{},"kind":"omr.file.interpretation","parent_id":"span-8","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":60,"sheet_id":"sheet1.jpg","span_id":"span-37","status":"started"}
+{"attrs":{},"kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-37","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":61,"sheet_id":"sheet1.jpg","span_id":"span-38","status":"started"}
+{"attrs":{},"kind":"omr.file.interpretation.bubbles_threshold.threshold_calculation","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":62,"sheet_id":"sheet1.jpg","span_id":"span-39","status":"started"}
+{"attrs":{},"duration_s":1e-05,"kind":"omr.file.interpretation.bubbles_threshold.threshold_calculation","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":63,"sheet_id":"sheet1.jpg","span_id":"span-39","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":7.4e-05,"field_id":"Medium","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":64,"sheet_id":"sheet1.jpg","span_id":"span-40","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":3.4e-05,"field_id":"roll1","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":65,"sheet_id":"sheet1.jpg","span_id":"span-41","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":6e-05,"field_id":"roll2","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":66,"sheet_id":"sheet1.jpg","span_id":"span-42","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":2.2e-05,"field_id":"roll3","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":67,"sheet_id":"sheet1.jpg","span_id":"span-43","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":2.3e-05,"field_id":"roll4","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":68,"sheet_id":"sheet1.jpg","span_id":"span-44","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.8e-05,"field_id":"roll5","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":69,"sheet_id":"sheet1.jpg","span_id":"span-45","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.9e-05,"field_id":"roll6","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":70,"sheet_id":"sheet1.jpg","span_id":"span-46","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.8e-05,"field_id":"roll7","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":71,"sheet_id":"sheet1.jpg","span_id":"span-47","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":2e-05,"field_id":"roll8","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":72,"sheet_id":"sheet1.jpg","span_id":"span-48","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.9e-05,"field_id":"roll9","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":73,"sheet_id":"sheet1.jpg","span_id":"span-49","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":2.1e-05,"field_id":"q5_1","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":74,"sheet_id":"sheet1.jpg","span_id":"span-50","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.9e-05,"field_id":"q5_2","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":75,"sheet_id":"sheet1.jpg","span_id":"span-51","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.8e-05,"field_id":"q6_1","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":76,"sheet_id":"sheet1.jpg","span_id":"span-52","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.8e-05,"field_id":"q6_2","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":77,"sheet_id":"sheet1.jpg","span_id":"span-53","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.7e-05,"field_id":"q7_1","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":78,"sheet_id":"sheet1.jpg","span_id":"span-54","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.7e-05,"field_id":"q7_2","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":79,"sheet_id":"sheet1.jpg","span_id":"span-55","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.7e-05,"field_id":"q8_1","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":80,"sheet_id":"sheet1.jpg","span_id":"span-56","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.7e-05,"field_id":"q8_2","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":81,"sheet_id":"sheet1.jpg","span_id":"span-57","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":2.6e-05,"field_id":"q9_1","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":82,"sheet_id":"sheet1.jpg","span_id":"span-58","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.7e-05,"field_id":"q9_2","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":83,"sheet_id":"sheet1.jpg","span_id":"span-59","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.3e-05,"field_id":"q1","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":84,"sheet_id":"sheet1.jpg","span_id":"span-60","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.3e-05,"field_id":"q2","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":85,"sheet_id":"sheet1.jpg","span_id":"span-61","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.3e-05,"field_id":"q3","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":86,"sheet_id":"sheet1.jpg","span_id":"span-62","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.2e-05,"field_id":"q4","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":87,"sheet_id":"sheet1.jpg","span_id":"span-63","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.2e-05,"field_id":"q10","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":88,"sheet_id":"sheet1.jpg","span_id":"span-64","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.2e-05,"field_id":"q11","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":89,"sheet_id":"sheet1.jpg","span_id":"span-65","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.3e-05,"field_id":"q12","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":90,"sheet_id":"sheet1.jpg","span_id":"span-66","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.2e-05,"field_id":"q13","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":91,"sheet_id":"sheet1.jpg","span_id":"span-67","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.4e-05,"field_id":"q14","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":92,"sheet_id":"sheet1.jpg","span_id":"span-68","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.2e-05,"field_id":"q15","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":93,"sheet_id":"sheet1.jpg","span_id":"span-69","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.2e-05,"field_id":"q16","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":94,"sheet_id":"sheet1.jpg","span_id":"span-70","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.2e-05,"field_id":"q17","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":95,"sheet_id":"sheet1.jpg","span_id":"span-71","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.4e-05,"field_id":"q18","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":96,"sheet_id":"sheet1.jpg","span_id":"span-72","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.2e-05,"field_id":"q19","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":97,"sheet_id":"sheet1.jpg","span_id":"span-73","status":"finished"}
+{"attrs":{"pass_index":2,"phase":"interpret"},"duration_s":1.2e-05,"field_id":"q20","kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-38","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":98,"sheet_id":"sheet1.jpg","span_id":"span-74","status":"finished"}
+{"attrs":{},"kind":"omr.file.interpretation.bubbles_threshold","parent_id":"span-37","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":99,"sheet_id":"sheet1.jpg","span_id":"span-38","status":"finished"}
+{"attrs":{},"kind":"omr.file.interpretation","parent_id":"span-8","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":100,"sheet_id":"sheet1.jpg","span_id":"span-37","status":"finished"}
+{"attrs":{},"kind":"omr.file.output_generation","parent_id":"span-8","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":101,"sheet_id":"sheet1.jpg","span_id":"span-0","status":"started"}
+{"attrs":{},"kind":"omr.file.output_generation.draw_interpretation","parent_id":"span-0","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":102,"sheet_id":"sheet1.jpg","span_id":"span-1","status":"started"}
+{"attrs":{},"duration_s":0.009084,"kind":"omr.file.output_generation.draw_interpretation","parent_id":"span-0","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":103,"sheet_id":"sheet1.jpg","span_id":"span-1","status":"finished"}
+{"attrs":{},"kind":"omr.file.output_generation.save_marked_image","parent_id":"span-0","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":104,"sheet_id":"sheet1.jpg","span_id":"span-2","status":"finished"}
+{"attrs":{},"kind":"omr.file.output_generation.save_results","parent_id":"span-0","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":105,"sheet_id":"sheet1.jpg","span_id":"span-3","status":"finished"}
+{"attrs":{},"duration_s":0.009102,"kind":"omr.file.output_generation","parent_id":"span-8","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":106,"sheet_id":"sheet1.jpg","span_id":"span-0","status":"finished"}
+{"attrs":{},"duration_s":0.052026,"kind":"omr.file.process","parent_id":"span-1","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":107,"sheet_id":"sheet1.jpg","span_id":"span-8","status":"finished"}
+{"attrs":{"destination":"Results"},"destination":"Results","kind":"omr.file.process.routed","parent_id":"span-8","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":108,"sheet_id":"sheet1.jpg","span_id":"route-span-8","status":"finished"}
+{"attrs":{},"kind":"omr.directory.process","run_id":"3120c6f5078144c7a26e40cb9bc168b8","seq":109,"span_id":"span-1","status":"finished"}
+</script>
+  <script>
+    const defaultTopology = {
+      version: 1,
+      nodes: [
+        {id: "ingress", role: "source"},
+        {id: "detect", role: "bay"},
+        {id: "evaluate", role: "bay"},
+        {id: "Results", role: "sink"},
+        {id: "MultiMarked", role: "sink"},
+        {id: "Errors", role: "sink"},
+      ],
+    };
+    let events = [];
+    let maxSeq = 0;
+    let cursor = 0;
+    let playing = false;
+    let timer = null;
+    const stage = document.getElementById("stage");
+    const hud = document.getElementById("hud");
+    const sourceEl = document.getElementById("source");
+    const locationsEl = document.getElementById("locations");
+    const aggregatesEl = document.getElementById("aggregates");
+    const seek = document.getElementById("seek");
+    const controls = ["play", "pause", "step", "seek"];
+    const DEMO_EVENT_URLS = [
+      "output/MobileCamera/run_events.ndjson",
+      "samples/run_events.mobile_camera.ndjson",
+      "docs/v2/samples/run_events.mobile_camera.ndjson",
+    ];
+
+    function setEnabled(on) {
+      for (const id of controls) document.getElementById(id).disabled = !on;
+    }
+
+    function stopPlay() {
+      playing = false;
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function parseNdjson(text) {
+      return text.split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line));
+    }
+
+    function adoptEvents(text, label) {
+      events = parseNdjson(text);
+      maxSeq = events.reduce((m, e) => Math.max(m, e.seq || 0), 0);
+      seek.max = String(maxSeq);
+      cursor = 0;
+      stopPlay();
+      setEnabled(true);
+      sourceEl.textContent = `Loaded ${events.length} events from ${label}`;
+      render();
+    }
+
+    async function loadDemoEvents() {
+      const embedded = document.getElementById("demo-events");
+      if (embedded && embedded.textContent.trim()) {
+        adoptEvents(embedded.textContent, "embedded demo (MobileCamera)");
+        return;
+      }
+      for (const url of DEMO_EVENT_URLS) {
+        try {
+          const response = await fetch(url, { cache: "no-store" });
+          if (!response.ok) continue;
+          const text = await response.text();
+          if (!text.trim()) continue;
+          adoptEvents(text, url);
+          return;
+        } catch (_error) {
+          // try next candidate
+        }
+      }
+      sourceEl.textContent =
+        "No demo ndjson found nearby — use the file picker, or open this page from the metrics demo hub.";
+      stage.innerHTML = `<div id="empty">Load an event log to begin.</div>`;
+    }
+
+    function bayForKind(kind) {
+      if (
+        kind === "omr.file.read_image" ||
+        kind === "omr.file.preprocessing" ||
+        kind === "omr.file.template_alignment" ||
+        kind.startsWith("omr.file.preprocessor.") ||
+        kind.startsWith("omr.file.detection")
+      ) {
+        return "detect";
+      }
+      if (
+        kind.startsWith("omr.file.interpretation") ||
+        kind.startsWith("omr.file.evaluation") ||
+        kind.startsWith("omr.file.output_generation")
+      ) {
+        return "evaluate";
+      }
+      return null;
+    }
+
+    function fieldKey(event) {
+      const fromAttrs = event.attrs && event.attrs.field_id;
+      const fieldId = event.field_id || fromAttrs;
+      return fieldId ? `field:${fieldId}` : null;
+    }
+
+    function project(cursorSeq) {
+      const locations = {};
+      let planned = 0;
+      const processed = { Results: 0, MultiMarked: 0, Errors: 0 };
+      let inFlight = 0;
+      for (const event of events) {
+        if ((event.seq || 0) > cursorSeq) break;
+        const kind = event.kind || "";
+        const sheetId = event.sheet_id || "";
+        const field = fieldKey(event);
+        if (kind === "omr.directory.process" && event.status === "started") {
+          planned = event.sheets_planned || 0;
+        } else if (kind === "omr.file.process" && event.status === "started") {
+          inFlight += 1;
+          if (sheetId) locations[sheetId] = "ingress";
+        } else if (kind === "omr.file.process" && event.status === "finished") {
+          inFlight = Math.max(inFlight - 1, 0);
+        } else if (kind === "omr.file.process.routed") {
+          const destination = event.destination || (event.attrs && event.attrs.destination) || "Results";
+          if (sheetId) locations[sheetId] = destination;
+          if (processed[destination] !== undefined) processed[destination] += 1;
+        } else {
+          const bay = bayForKind(kind);
+          if (bay) {
+            if (sheetId) locations[sheetId] = bay;
+            if (field) locations[field] = bay;
+          }
+        }
+      }
+      return { planned, processed, inFlight, locations };
+    }
+
+    function render() {
+      if (!events.length) {
+        stage.innerHTML = `<div id="empty">Load an event log to begin.</div>`;
+        return;
+      }
+      const state = project(cursor);
+      const byNode = Object.fromEntries(defaultTopology.nodes.map((n) => [n.id, []]));
+      for (const [entity, nodeId] of Object.entries(state.locations)) {
+        if (!byNode[nodeId]) byNode[nodeId] = [];
+        byNode[nodeId].push(entity);
+      }
+      stage.innerHTML = defaultTopology.nodes.map((n) => {
+        const packets = byNode[n.id] || [];
+        const cls = ["node", n.role, packets.length ? "active" : ""].filter(Boolean).join(" ");
+        const chips = packets.map((id) => {
+          const field = id.startsWith("field:");
+          return `<span class="packet${field ? " field" : ""}" title="${id}">${id}</span>`;
+        }).join("");
+        return `<div class="${cls}">
+          <div class="title">${n.id}</div>
+          <div class="role">${n.role}</div>
+          <div class="packets">${chips || `<span id="empty">—</span>`}</div>
+        </div>`;
+      }).join("");
+      hud.textContent =
+        `seq ${cursor} / ${maxSeq} · planned ${state.planned} · in-flight ${state.inFlight} · ` +
+        `R ${state.processed.Results} M ${state.processed.MultiMarked} E ${state.processed.Errors}`;
+      locationsEl.textContent = JSON.stringify(state.locations, null, 2);
+      aggregatesEl.textContent = JSON.stringify(
+        { sheets_planned: state.planned, sheets_processed: state.processed, in_flight: state.inFlight },
+        null,
+        2,
+      );
+      seek.value = String(cursor);
+    }
+
+    document.getElementById("file").onchange = async (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      adoptEvents(await file.text(), file.name);
+    };
+    document.getElementById("play").onclick = () => {
+      if (cursor >= maxSeq) cursor = 0;
+      playing = true;
+      if (timer) return;
+      timer = setInterval(() => {
+        if (!playing) return;
+        if (cursor >= maxSeq) { stopPlay(); return; }
+        cursor += 1;
+        render();
+      }, 120);
+      render();
+    };
+    document.getElementById("pause").onclick = () => { stopPlay(); };
+    document.getElementById("step").onclick = () => {
+      stopPlay();
+      cursor = Math.min(cursor + 1, maxSeq);
+      render();
+    };
+    seek.oninput = () => {
+      stopPlay();
+      cursor = Number(seek.value);
+      render();
+    };
+    loadDemoEvents();
+  </script>
+</body>
+</html>

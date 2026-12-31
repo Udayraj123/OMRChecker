@@ -1,0 +1,18 @@
+{
+  "id": "near-threshold",
+  "description": "One mean sits inside the margin around the threshold: exactly one confused bubble.",
+  "decision_threshold": 150,
+  "global_threshold_margin": 10,
+  "means": [
+    40,
+    210,
+    215,
+    152
+  ],
+  "expected_in_confusion_zone": [
+    false,
+    false,
+    false,
+    true
+  ]
+}

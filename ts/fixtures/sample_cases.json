@@ -1,0 +1,175 @@
+[
+  {
+    "name": "1-mobile-camera",
+    "sampleDir": "1-mobile-camera",
+    "images": [
+      "MobileCamera/sheet1.jpg"
+    ],
+    "oracle": "1-mobile-camera"
+  },
+  {
+    "name": "community/celin-mampilly",
+    "sampleDir": "community/celin-mampilly",
+    "images": [
+      "MobileCamera/sheet1.jpg"
+    ],
+    "oracle": "celin-mampilly"
+  },
+  {
+    "name": "community/DomBrzezinski",
+    "sampleDir": "community/DomBrzezinski",
+    "images": [
+      "photos/omr_survey_1.jpg",
+      "photos/omr_survey_2.jpg"
+    ],
+    "oracle": "DomBrzezinski"
+  },
+  {
+    "name": "community/dxuian",
+    "sampleDir": "community/dxuian",
+    "images": [
+      "omrcollegesheet.jpg"
+    ],
+    "oracle": "dxuian"
+  },
+  {
+    "name": "community/EricSoOSU",
+    "sampleDir": "community/EricSoOSU",
+    "images": [
+      "RTLSampleBubbleSheet.jpg"
+    ],
+    "oracle": "EricSoOSU"
+  },
+  {
+    "name": "community/ibrahimkilic",
+    "sampleDir": "community/ibrahimkilic",
+    "images": [
+      "yes_no_questionnarie.jpg"
+    ],
+    "oracle": "ibrahimkilic"
+  },
+  {
+    "name": "community/samuelIkoli",
+    "sampleDir": "community/samuelIkoli",
+    "images": [
+      "waec_sample.jpeg"
+    ],
+    "oracle": "samuelIkoli"
+  },
+  {
+    "name": "community/Shamanth",
+    "sampleDir": "community/Shamanth",
+    "images": [
+      "omr_sheet_01.png"
+    ],
+    "oracle": "Shamanth"
+  },
+  {
+    "name": "community/UPSC-mock",
+    "sampleDir": "community/UPSC-mock",
+    "images": [
+      "scan-angles/angle-1.jpg",
+      "scan-angles/angle-2.jpg",
+      "scan-angles/angle-3.jpg"
+    ],
+    "oracle": "UPSC-mock"
+  },
+  {
+    "name": "3-answer-key/using-csv",
+    "sampleDir": "3-answer-key/using-csv",
+    "images": [
+      "adrian_omr.png"
+    ],
+    "oracle": "using-csv"
+  },
+  {
+    "name": "3-answer-key/weighted-answers",
+    "sampleDir": "3-answer-key/weighted-answers",
+    "images": [
+      "images/adrian_omr.png",
+      "images/adrian_omr_2.png"
+    ],
+    "oracle": "weighted-answers"
+  },
+  {
+    "name": "3-answer-key/using-image",
+    "sampleDir": "3-answer-key/using-image",
+    "images": [
+      "UPSC-mock/angle-1.jpg",
+      "UPSC-mock/angle-2.jpg",
+      "UPSC-mock/angle-3.jpg"
+    ],
+    "oracle": "using-image"
+  },
+  {
+    "name": "3-answer-key/using-image-grouping",
+    "sampleDir": "3-answer-key/using-image-grouping",
+    "images": [
+      "angle-1.jpg"
+    ],
+    "oracle": "using-image-grouping"
+  },
+  {
+    "name": "community/Antibodyy",
+    "sampleDir": "community/Antibodyy",
+    "images": [
+      "simple_omr_sheet.jpg"
+    ],
+    "oracle": "Antibodyy"
+  },
+  {
+    "name": "community/JoyChopra1298",
+    "sampleDir": "community/JoyChopra1298",
+    "images": [
+      "JEE Mains OMR 1.jpg",
+      "JEE Mains OMR 2.jpg"
+    ],
+    "oracle": "JoyChopra1298"
+  },
+  {
+    "name": "community/Sandeep-1507",
+    "sampleDir": "community/Sandeep-1507",
+    "images": [
+      "NEET-2021/omr-1.png",
+      "NEET-2021/omr-2.png",
+      "NEET-2021/omr-3.png"
+    ],
+    "oracle": "Sandeep-1507"
+  },
+  {
+    "name": "community/UmarFarootAPS",
+    "sampleDir": "community/UmarFarootAPS",
+    "images": [
+      "scans/scan-type-1.jpg",
+      "scans/scan-type-2.jpg"
+    ],
+    "oracle": "UmarFarootAPS"
+  },
+  {
+    "name": "3-answer-key/bonus-marking",
+    "sampleDir": "3-answer-key/bonus-marking",
+    "images": [
+      "IMG_20201116_143512.jpg"
+    ],
+    "oracle": "bonus-marking"
+  },
+  {
+    "name": "3-answer-key/conditional-sets",
+    "sampleDir": "3-answer-key/conditional-sets",
+    "images": [
+      "set-1.jpg",
+      "set-2.jpg"
+    ],
+    "oracle": "conditional-sets"
+  },
+  {
+    "name": "3-answer-key/bonus-marking-grouping",
+    "sampleDir": "3-answer-key/bonus-marking-grouping",
+    "images": [
+      "IMG_20201116_143512.jpg",
+      "IMG_20201116_150717658.jpg",
+      "IMG_20201116_150750830.jpg"
+    ],
+    "oracle": "bonus-marking-grouping"
+  }
+]

@@ -1,27 +1,35 @@
-name: Setup Python with uv
-description: Set up a Python interpreter and the uv package manager, then install all dependencies into the project's .venv.
+name: Install Python with uv
+description: |
+  This GitHub Action installs Python using the uv tool.
+  It pins the specified Python version, caches uv files, and installs dependencies.
 
 inputs:
   python-version:
-    description: Python version to set up.
+    description: Python version
+    required: true
+  include-optional-dependencies:
+    description: Install every optional dependency extra
     required: false
-    default: "3.11"
+    default: "false"
 
 runs:
   using: composite
+
   steps:
-    - name: Set up Python
-      uses: actions/setup-python@v5
+    - name: Install uv
+      uses: astral-sh/setup-uv@v6
       with:
+        enable-cache: true
         python-version: ${{ inputs.python-version }}
 
-    - name: Install uv
-      uses: astral-sh/setup-uv@v10.2.0
-
-    - name: Create virtual environment
-      run: uv venv .venv
+    - name: Install Dependencies
+      env:
+        INSTALL_OPTIONAL_DEPENDENCIES: ${{ inputs.include-optional-dependencies }}
+      run: |
+        sync_args=(--frozen)
+        if [[ "$INSTALL_OPTIONAL_DEPENDENCIES" == "true" ]]; then
+          sync_args+=(--all-extras)
+        fi
+        uv sync "${sync_args[@]}"
       shell: bash
 
-    - name: Install dependencies
-      run: uv pip install --python .venv -r requirements.dev.txt opencv-python-headless
-      shell: bash

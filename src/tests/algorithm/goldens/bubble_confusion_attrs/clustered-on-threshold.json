@@ -1,0 +1,47 @@
+{
+  "local_threshold_for_field": 150.0,
+  "file_level_fallback_threshold": 150.0,
+  "bubble_items": [
+    {
+      "mean": 145.0,
+      "blackness": 110.0,
+      "fill_pct": 0.4314,
+      "field": "q1",
+      "mark_state": "marked",
+      "threshold_clarity": 0.5,
+      "fill_grayness": 0.8627,
+      "in_confusion_zone": true
+    },
+    {
+      "mean": 148.0,
+      "blackness": 107.0,
+      "fill_pct": 0.4196,
+      "field": "q1",
+      "mark_state": "marked",
+      "threshold_clarity": 0.2,
+      "fill_grayness": 0.8392,
+      "in_confusion_zone": true
+    },
+    {
+      "mean": 152.0,
+      "blackness": 103.0,
+      "fill_pct": 0.4039,
+      "field": "q1",
+      "mark_state": "unmarked",
+      "threshold_clarity": 0.2,
+      "fill_grayness": 0.8078,
+      "in_confusion_zone": true
+    },
+    {
+      "mean": 155.0,
+      "blackness": 100.0,
+      "fill_pct": 0.3922,
+      "field": "q1",
+      "mark_state": "unmarked",
+      "threshold_clarity": 0.5,
+      "fill_grayness": 0.7843,
+      "in_confusion_zone": true
+    }
+  ],
+  "confusion_cutoff": 10.0
+}

@@ -1,0 +1,26 @@
+# Naming violations that predate the source-wide naming test.
+# Fix a name, then delete its line; new violations fail test_naming.py.
+src/algorithm/template/detection/barcode/lib/pyzbar.py: method PyZBar.initialize must be ≥2 words
+src/algorithm/template/detection/ocr/lib/easyocr.py: method EasyOCR.initialize must be ≥2 words
+src/algorithm/template/layout/field/base.py: class 'Field' must be ≥2 CamelCase words
+src/algorithm/template/template.py: class 'Template' must be ≥2 CamelCase words
+src/processors/Contrast.py: class 'Contrast' must be ≥2 CamelCase words
+src/processors/Levels.py: class 'Levels' must be ≥2 CamelCase words
+src/processors/internal/Processor.py: class 'Processor' must be ≥2 CamelCase words
+src/utils/env.py: class 'Env' must be ≥2 CamelCase words
+src/utils/image.py: method ImageUtils.normalize must be ≥2 words
+src/utils/image.py: method ImageUtils.rotate must be ≥2 words
+src/utils/interaction.py: method InteractionUtils.show must be ≥2 words
+src/utils/interaction.py: method SelectROI.show must be ≥2 words
+src/utils/logger.py: class 'Logger' must be ≥2 CamelCase words
+src/utils/logger.py: method Logger.critical must be ≥2 words
+src/utils/logger.py: method Logger.debug must be ≥2 words
+src/utils/logger.py: method Logger.error must be ≥2 words
+src/utils/logger.py: method Logger.info must be ≥2 words
+src/utils/logger.py: method Logger.logutil must be ≥2 words
+src/utils/logger.py: method Logger.warning must be ≥2 words
+src/utils/math.py: method MathUtils.chunks must be ≥2 words
+src/utils/math.py: method MathUtils.distance must be ≥2 words
+src/utils/stats.py: method NumberAggregate.merge must be ≥2 words
+src/utils/stats.py: method NumberAggregate.push must be ≥2 words
+src/utils/stats.py: method StatsByLabel.push must be ≥2 words

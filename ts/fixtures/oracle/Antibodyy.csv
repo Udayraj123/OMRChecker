@@ -1,0 +1,2 @@
+"file_id","input_path","output_path","score","q1","q2","q3","q4","q5","q6"
+"simple_omr_sheet.jpg","samples/community/Antibodyy/simple_omr_sheet.jpg","/tmp/oracle_run/community_Antibodyy/CheckedOMRs/simple_omr_sheet.jpg","0","A","C","B","D","E","B"
